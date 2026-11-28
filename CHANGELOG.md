@@ -4,11 +4,11 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
-## [2.2.4] — sviluppo, collaudo richiesto
+## [2.2.4] — 2026-11-29 (collaudo approvato)
 
 - Homepage Standard: separatore bordeaux di 4 px sopra la fascia editoriale, per distinguere chiaramente la sezione dalla precedente senza aumentare la spaziatura. Documentata la verifica del chrome modulo Joomla per la visibilità del titolo.
 
-## [2.2.3] — sviluppo, collaudo richiesto
+## [2.2.3] — versione intermedia, inclusa nella 2.2.4
 
 - Homepage: chrome Joomla `html5` nella posizione featured, così il titolo configurato del modulo viene mostrato quando abilitato; fascia editoriale rosa cipria e titolo serif bordeaux con filetto dorato. Nessuna modifica ai dati o ai layout Magazine.
 

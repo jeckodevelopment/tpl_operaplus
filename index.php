@@ -16,14 +16,8 @@ if ($isMagazine) {
 $brand = htmlspecialchars((string) $this->params->get('brandText', 'Opera+'), ENT_QUOTES, 'UTF-8');
 $tagline = htmlspecialchars((string) $this->params->get('tagline', "L'opera lirica raccontata al grande pubblico"), ENT_QUOTES, 'UTF-8');
 $e = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-$footerText = $e($this->params->get('footerText', 'Opera+ · L’opera lirica raccontata al grande pubblico'));
-$footerHeading = $e($this->params->get('footerHeading', 'Associazione Opera+'));
-$footerTaxId = $e($this->params->get('footerTaxId', '97925160018'));
-$footerAddress = $e($this->params->get('footerAddress', 'via Federico Patetta 12, 10155 Torino'));
-$footerEmailRaw = trim((string) $this->params->get('footerEmail', 'info@opera.plus'));
-$footerPecRaw = trim((string) $this->params->get('footerPec', 'operaplus@pec.it'));
-$footerEmail = $e($footerEmailRaw);
-$footerPec = $e($footerPecRaw);
+require_once __DIR__ . '/html/footer.php';
+$footer = opFooterValues($this->params);
 $footerTopLabel = $e($this->params->get('footerTopLabel', 'Torna all’inizio ↑'));
 $accent = (string) $this->params->get('accent', '#b78e63');
 $background = (string) $this->params->get('background', '#171316');
@@ -175,14 +169,12 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
         <?php else : ?><span class="op-footer-wordmark"><?php echo $brand; ?></span><?php endif; ?>
         <jdoc:include type="modules" name="footer-brand" style="none" />
       </div>
+      <?php if (opFooterHasDetails($footer) || $this->countModules('footer-legal')) : ?>
       <div class="op-footer-details">
-        <strong><?php echo $footerHeading; ?></strong>
-        <?php if ($footerTaxId !== '') : ?><p>C.F. <?php echo $footerTaxId; ?></p><?php endif; ?>
-        <?php if ($footerAddress !== '') : ?><p>Sede legale: <?php echo $footerAddress; ?></p><?php endif; ?>
-        <?php if (filter_var($footerEmailRaw, FILTER_VALIDATE_EMAIL)) : ?><p><a href="mailto:<?php echo $footerEmail; ?>"><?php echo $footerEmail; ?></a></p><?php endif; ?>
-        <?php if (filter_var($footerPecRaw, FILTER_VALIDATE_EMAIL)) : ?><p>PEC: <a href="mailto:<?php echo $footerPec; ?>"><?php echo $footerPec; ?></a></p><?php endif; ?>
+        <?php echo opFooterDetailsHtml($footer); ?>
         <jdoc:include type="modules" name="footer-legal" style="none" />
       </div>
+      <?php endif; ?>
       <div class="op-footer-extras">
         <jdoc:include type="modules" name="footer" style="none" />
         <jdoc:include type="modules" name="footer-links" style="none" />
@@ -190,7 +182,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
         <a class="op-backtop" href="#top"><?php echo $footerTopLabel; ?></a>
       </div>
     </div>
-    <div class="op-footer-bottom"><?php echo $footerText; ?></div>
+    <?php if ($footer['footerText'] !== '') : ?><div class="op-footer-bottom"><?php echo $e($footer['footerText']); ?></div><?php endif; ?>
   </div>
 </footer>
 <jdoc:include type="modules" name="debug" style="none" />

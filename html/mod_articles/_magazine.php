@@ -7,7 +7,15 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Uri\Uri;
 
 // Native Joomla continues to own selection, ordering, access and filtering.
-if ($app->getTemplate(true)->params->get('presentationMode', 'standard') !== 'magazine'
+$isMagazineMode = $app->getTemplate(true)->params->get('presentationMode', 'standard') === 'magazine';
+$isHomepageLayout = $opMagazineLayout === 'homepage-grid';
+$isHomepageGrid = false;
+if ($isHomepageLayout && !$isMagazineMode) {
+    require_once __DIR__ . '/../magazine/context.php';
+    $homeMenu = $app->getMenu();
+    $isHomepageGrid = opMagazineLanding($homeMenu->getActive(), $homeMenu->getDefault(), 0, $app->getInput());
+}
+if (($isHomepageLayout ? !$isHomepageGrid : !$isMagazineMode)
     || !empty($grouped) || $params->get('title_only', 0) || !$params->get('item_title', 1)) {
     $params = clone $params;
     $params->set('layout', 'default');
@@ -34,7 +42,7 @@ $safeUrl = static function ($value): string {
     }
     return $url;
 };
-$mode = $opMagazineLayout;
+$mode = $isHomepageGrid ? 'grid' : $opMagazineLayout;
 $columns = max(2, min(4, (int) $params->get('layout_columns', 3)));
 $heading = (string) $params->get('item_heading', 'h3');
 if (!in_array($heading, ['h2', 'h3', 'h4', 'h5', 'h6'], true)) {
@@ -57,7 +65,7 @@ $compact = in_array($mode, ['sidebar', 'latest', 'ranked', 'topics', 'related-si
         <button type="button" data-op-mag-next aria-label="<?php echo $e(Text::_('TPL_OPERAPLUS_MAG_CAROUSEL_NEXT')); ?>">&#8594;</button>
     </div>
 <?php endif; ?>
-<div <?php if ($mode === 'carousel') : ?>tabindex="0" role="region" aria-label="<?php echo $e(Text::_('TPL_OPERAPLUS_MAG_CAROUSEL')); ?>" <?php endif; ?>class="op-mag-articles op-mag-articles--<?php echo $e($mode); ?> op-mag-cols-<?php echo $columns; ?>">
+<div <?php if ($mode === 'carousel') : ?>tabindex="0" role="region" aria-label="<?php echo $e(Text::_('TPL_OPERAPLUS_MAG_CAROUSEL')); ?>" <?php endif; ?>class="op-mag-articles<?php echo $isHomepageGrid ? ' op-home-articles' : ''; ?> op-mag-articles--<?php echo $e($mode); ?> op-mag-cols-<?php echo $columns; ?>">
 <?php foreach (array_values($items) as $index => $item) :
     $link = $safeUrl($item->link ?? '');
     $title = $plain($item->title ?? '');

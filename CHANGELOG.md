@@ -4,6 +4,11 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.2.2] — sviluppo, collaudo richiesto
+
+- Homepage Standard: layout Articoli `homepage-grid` con card editoriali del Magazine e griglia responsive, mantenendo selezione e ACL Joomla.
+- Footer comune: campi associativi e claim facoltativi, senza valori predefiniti ripristinati; righe vuote omesse. Tipografia più compatta su entrambi gli stili.
+
 ## [2.2.1] — 2026-11-28 (collaudo approvato)
 
 - Homepage Standard: fasce compatte, alternanza avorio/antracite con pannelli bordeaux, contrasto di soprattitoli, numeri e pulsanti outline, icone decorative per scuole e territorio. CSS separato, caricato solo sulla Home; Magazine e pagine interne invariati.

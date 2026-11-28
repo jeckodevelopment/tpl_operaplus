@@ -37,6 +37,11 @@ try{
   assert.equal(await prop('.op-association','backgroundColor'),await prop('.op-highlights','backgroundColor'));
   await page.setViewportSize({width:1280,height:900});
   await page.goto(pathToFileURL(process.cwd()+'/dist/magazine/home-articles.html').href);
+  assert.equal(await page.locator('.op-home-featured .moduletable>h2').textContent(),'Dal Magazine');
+  assert.ok(await page.locator('.op-home-featured .moduletable>h2').isVisible());
+  assert.equal(await prop('.op-home-featured','backgroundColor'),'rgb(245, 232, 232)');
+  assert.ok(contrast(await prop('.op-home-featured h2','color'),await prop('.op-home-featured','backgroundColor'))>=4.5);
+  assert.equal(await page.locator('.op-home-featured h2').evaluate(e=>getComputedStyle(e,'::before').height),'3px');
   assert.equal(await page.locator('.op-home-articles>.op-mag-card').count(),3);
   assert.equal((await prop('.op-home-articles','gridTemplateColumns')).split(' ').length,3);
   assert.equal(await prop('.op-mag-card__visual','aspectRatio'),'16 / 10');

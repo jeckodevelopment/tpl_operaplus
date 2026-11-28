@@ -72,3 +72,18 @@ body.operaplus.is-home:not(.op-magazine) .op-home-articles :is(.op-mag-card__cat
 body.operaplus.is-home:not(.op-magazine) section:has(.op-home-articles) :is(.moduletable-card,.card):has(.op-home-articles){border:0;background:transparent;box-shadow:none;padding:0}
 @media(max-width:720px){body.operaplus.is-home:not(.op-magazine) .op-home-articles:is(.op-mag-cols-2,.op-mag-cols-3,.op-mag-cols-4){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){body.operaplus.is-home:not(.op-magazine) .op-home-articles:is(.op-mag-cols-2,.op-mag-cols-3,.op-mag-cols-4){grid-template-columns:minmax(0,1fr)}}
+
+/* Dedicated editorial band: respect native Joomla module title visibility. */
+body.operaplus.is-home:not(.op-magazine)>section.op-section.op-home-featured{
+  --op-home-bg:#f5e8e8;
+  border-block:1px solid #e4cecf;
+}
+body.operaplus.is-home:not(.op-magazine) .op-home-featured .moduletable:has(.op-home-articles)>:is(h2,h3,h4,h5,h6){
+  position:relative;padding-top:.7rem;margin:0 0 1.3rem;
+  font:400 clamp(1.7rem,3.2vw,2.55rem)/1.2 Georgia,serif;color:#632b3a;letter-spacing:-.025em;
+}
+body.operaplus.is-home:not(.op-magazine) .op-home-featured .moduletable:has(.op-home-articles)>:is(h2,h3,h4,h5,h6)::before{
+  content:"";position:absolute;top:0;left:0;width:3rem;height:3px;background:#b78e63;
+}
+body.operaplus.is-home:not(.op-magazine) .op-home-featured .moduletable:has(.op-home-articles){padding:0;border:0;background:transparent;box-shadow:none}
+body.operaplus.is-home:not(.op-magazine) .op-home-featured .op-home-magazine-link{text-align:center;margin:1.5rem 0 0}

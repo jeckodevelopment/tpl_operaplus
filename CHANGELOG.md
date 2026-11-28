@@ -4,6 +4,10 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.2.0] — sviluppo, non rilasciata
+
+- Magazine: box editoriali semantici (Opera+ Editorial Box 1.0.0), sfondo CTA chiara condiviso, tipografia compatta, allineamento destro con flusso del testo e layout a tutta larghezza nei contenitori stretti. Richiede il corrispondente aggiornamento delle estensioni. Collaudo in corso.
+
 ## [2.1.2] — 2026-11-28
 
 - Magazine: fallback configurabile dall’immagine introduttiva nell’articolo completo, attivo per default. Conserva alt e didascalia, precedenza della copertina dedicata e rendering nativo, senza modificare i dati o il core Joomla.

@@ -1,0 +1,53 @@
+/* Standard homepage only. Section-local palettes keep foregrounds and nested panels coherent. */
+body.operaplus.is-home:not(.op-magazine)>section.op-section{
+  --op-home-bg:#f8f5f0;--op-home-fg:#30272c;--op-home-accent:#78394c;--op-home-card:#fff;
+  --op-text:var(--op-home-fg);--op-muted:var(--op-home-fg);--op-line:#d8c9c3;
+  padding:clamp(1.8rem,3.2vw,3.25rem) 0;
+  background:var(--op-home-bg);color:var(--op-home-fg);color-scheme:light;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section:is(.op-mission,.op-contacts){
+  --op-home-bg:#eee6dc;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section:is(.op-association,.op-story){
+  --op-home-bg:#251a20;--op-home-fg:#f8f1e9;--op-home-accent:#efc39f;--op-home-card:#382a32;
+  --op-line:#78646d;color-scheme:dark;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section.op-section-alt{
+  --op-home-bg:#f0e7e3;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section :is(.op-panel-bordeaux,.op-panel-dark){
+  --op-home-fg:#fff5ef;--op-home-accent:#f2c7a8;--op-home-card:#382a32;
+  --op-text:var(--op-home-fg);--op-muted:var(--op-home-fg);--op-line:#b58a95;
+  color:var(--op-home-fg);color-scheme:dark;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-panel-light{
+  --op-home-fg:#30272c;--op-home-accent:#78394c;--op-home-card:#fff;
+  --op-text:var(--op-home-fg);--op-muted:var(--op-home-fg);--op-line:#d8c9c3;
+  color:var(--op-home-fg);color-scheme:light;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section :is(h2,h3,h4,h5,h6){color:var(--op-home-fg);margin-block:.5em .65em}
+body.operaplus.is-home:not(.op-magazine)>section.op-section :is(.op-eyebrow,.op-kicker,.op-overline,.op-number,.op-stat,.op-tag){color:var(--op-home-accent)}
+body.operaplus.is-home:not(.op-magazine)>section.op-section a:not(.op-button):not(.op-cta__button):not(.op-atlas-link){color:var(--op-home-accent)}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-card{
+  background:var(--op-home-card);padding:clamp(1rem,2vw,1.65rem);border-color:var(--op-line);
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-card>img{display:block;width:100%;height:auto}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-section-heading{margin-bottom:1.35rem}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-rule{margin:1.4rem 0}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-button--outline{
+  background:transparent;color:var(--op-home-fg);border-color:var(--op-home-accent);
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-button--outline:hover{
+  background:#632b3a;color:#fff;border-color:#b78e63;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-section .op-button:focus-visible{
+  outline:2px solid var(--op-home-accent);outline-offset:3px;
+}
+body.operaplus.is-home:not(.op-magazine)>section.op-prefooter{padding:clamp(1.5rem,3vw,2.5rem) 0}
+body.operaplus.is-home:not(.op-magazine)>section.op-schools :is(.op-icon-education,.op-icon-creativity,.op-icon-collaboration)::before{
+  content:"";display:block;width:2.3rem;height:2.3rem;margin-bottom:.85rem;
+  background:var(--op-home-accent);mask:var(--op-home-icon) center/contain no-repeat;
+}
+.op-icon-education{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7'/%3E%3C/svg%3E")}
+.op-icon-creativity{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-4-6-9-6Z'/%3E%3Ccircle cx='7' cy='10' r='1'/%3E%3Ccircle cx='10' cy='6' r='1'/%3E%3Ccircle cx='15' cy='7' r='1'/%3E%3C/svg%3E")}
+.op-icon-collaboration{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M2 21v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3'/%3E%3C/svg%3E")}

@@ -70,6 +70,9 @@ $hasLeftSidebar = (bool) $this->countModules('sidebar-left');
 $hasRightSidebar = (bool) $this->countModules('sidebar-right');
 require_once __DIR__ . '/html/magazine/context.php';
 $isHome = opMagazineLanding($activeMenu, $defaultMenu, 0, $app->getInput());
+if (!$isMagazine && $isHome) {
+    $wa->useStyle('template.operaplus.homepage');
+}
 $magazineClasses = '';
 $pageTheme = $this->params->get('pageTheme', 'light') === 'light' ? 'light' : 'dark';
 $showHomeComponent = (bool) $this->params->get('showHomeComponent', 0);

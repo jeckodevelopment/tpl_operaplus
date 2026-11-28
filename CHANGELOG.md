@@ -4,6 +4,10 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.2.1] — sviluppo, collaudo richiesto
+
+- Homepage Standard: fasce compatte, alternanza avorio/antracite con pannelli bordeaux, contrasto di soprattitoli, numeri e pulsanti outline, icone decorative per scuole e territorio. CSS separato, caricato solo sulla Home; Magazine e pagine interne invariati.
+
 ## [2.2.0] — sviluppo, non rilasciata
 
 - Magazine: box editoriali semantici (Opera+ Editorial Box 1.0.0), sfondo CTA chiara condiviso, tipografia compatta, allineamento destro con flusso del testo e layout a tutta larghezza nei contenitori stretti. Richiede il corrispondente aggiornamento delle estensioni. Collaudo in corso.

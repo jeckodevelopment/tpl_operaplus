@@ -5,6 +5,7 @@ function opSeoText($value, int $limit = 0): string
 {
     $value = preg_replace('~</?(?:p|div|li|br|h[1-6]|blockquote|section|article)\b[^>]*>~i', ' ', (string) $value) ?? '';
     $text = html_entity_decode(strip_tags(preg_replace('~<(script|style)\b[^>]*>.*?</\1\s*>~is', ' ', (string) $value) ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('~\{operabox:[a-f0-9]{32}\}~', ' ', $text) ?? '';
     $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
     return $limit && mb_strlen($text, 'UTF-8') > $limit ? rtrim(mb_substr($text, 0, $limit - 1, 'UTF-8')) . '…' : $text;
 }

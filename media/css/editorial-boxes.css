@@ -1,0 +1,68 @@
+/* Editorial boxes: shared light CTA palette, independent of theme chrome.
+   Use the article's actual inline size rather than the viewport or grid. */
+body.operaplus.op-magazine {
+  --op-highlight-bg: #f5e8e8;
+  --op-highlight-ink: #42252c;
+}
+.op-magazine .op-mag-article .com-content-article__body {
+  display: flow-root;
+  container-type: inline-size;
+}
+.op-magazine .op-mag-article .com-content-article__body .op-editorial-box {
+  box-sizing: border-box;
+  display: flow-root;
+  float: none;
+  clear: right;
+  width: 100%;
+  max-width: 100%;
+  margin: .5em 0 1.25em;
+  padding: 18px;
+  background: var(--op-highlight-bg, #f5e8e8);
+  color: var(--op-highlight-ink, #42252c);
+  border: 0;
+  border-top: 2px solid #b78e63;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: .9em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.op-magazine .op-mag-article .com-content-article__body .op-editorial-box .op-editorial-box__type {
+  margin: 0 0 .55em;
+  font: 700 .72em/1.4 Manrope,system-ui,sans-serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: #632b3a;
+}
+.op-magazine .op-mag-article .com-content-article__body .op-editorial-box .op-editorial-box__title {
+  margin: 0 0 .65em !important;
+  font: 600 1.16em/1.2 Georgia,serif !important;
+  color: var(--op-highlight-ink, #42252c) !important;
+}
+.op-magazine .op-mag-article .op-editorial-box__body :is(p,ul,ol,blockquote) { margin: 0 0 .7em; }
+.op-magazine .op-mag-article .op-editorial-box__body > :last-child { margin-bottom: 0; }
+.op-magazine .op-mag-article .op-editorial-box__body :is(h3,h4,h5,h6) {
+  font: 600 1.05em/1.3 Georgia,serif !important;
+  color: var(--op-highlight-ink, #42252c) !important;
+}
+.op-magazine .op-mag-article .op-editorial-box__body blockquote {
+  font: italic 1em/1.5 Georgia,serif;
+  padding: 0 0 0 .75em;
+  color: inherit;
+}
+.op-magazine .op-mag-article .op-editorial-box a { color: #632b3a !important; text-decoration: underline; }
+.op-magazine .op-mag-article .op-editorial-box a:focus-visible { outline: 2px solid #632b3a; outline-offset: 2px; }
+.op-magazine .op-mag-article .op-editorial-box__signature { font-style: italic; font-size: .85em; margin: .9em 0 0; }
+.op-magazine .op-mag-article .com-content-article__body > :is(.op-photo-gallery,figure,table,pre) { clear: both; }
+@container (min-width: 680px) {
+  .op-magazine .op-mag-article .com-content-article__body .op-editorial-box {
+    float: right;
+    width: 36%;
+    margin: .25em 0 1.1em 1.25em;
+  }
+}
+@media print {
+  .op-magazine .op-mag-article .com-content-article__body .op-editorial-box {
+    float: none; width: 100%; margin: .5em 0; break-inside: avoid;
+  }
+}

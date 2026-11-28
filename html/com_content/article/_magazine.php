@@ -21,6 +21,9 @@ try {
     $opEvent = $this->item->event;
     $opAfterTitle = $opEvent->afterDisplayTitle ?? '';
     $opArticleText = $this->item->text;
+    if ($this->item->params->get('access-view') && str_contains((string) $opArticleText, 'class="op-editorial-box"')) {
+        $this->getDocument()->getWebAssetManager()->useStyle('template.operaplus.editorial-boxes');
+    }
     $opOriginalMinutes = $this->item->opMagazineReadingMinutes ?? null;
     $opOriginalByline = $this->item->opMagazineArticleByline ?? null;
     $this->item->opMagazineArticleByline = true;

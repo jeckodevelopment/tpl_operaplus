@@ -40,6 +40,8 @@ try{
   assert.equal(await page.locator('.op-home-featured .moduletable>h2').textContent(),'Dal Magazine');
   assert.ok(await page.locator('.op-home-featured .moduletable>h2').isVisible());
   assert.equal(await prop('.op-home-featured','backgroundColor'),'rgb(245, 232, 232)');
+  assert.equal(await prop('.op-home-featured','borderTopWidth'),'4px');
+  assert.equal(await prop('.op-home-featured','borderTopColor'),'rgb(99, 43, 58)');
   assert.ok(contrast(await prop('.op-home-featured h2','color'),await prop('.op-home-featured','backgroundColor'))>=4.5);
   assert.equal(await page.locator('.op-home-featured h2').evaluate(e=>getComputedStyle(e,'::before').height),'3px');
   assert.equal(await page.locator('.op-home-articles>.op-mag-card').count(),3);

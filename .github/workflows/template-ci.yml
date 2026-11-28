@@ -32,6 +32,7 @@ jobs:
           php tools/render_article_layouts.php
           node tools/test_article_layouts.mjs
           node tools/test_editorial_boxes.mjs
+          node tools/test_homepage.mjs
           node tools/test_design_boards.mjs
       - name: Archive offline design gallery
         run: |

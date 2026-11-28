@@ -51,3 +51,24 @@ body.operaplus.is-home:not(.op-magazine)>section.op-schools :is(.op-icon-educati
 .op-icon-education{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7'/%3E%3C/svg%3E")}
 .op-icon-creativity{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-4-6-9-6Z'/%3E%3Ccircle cx='7' cy='10' r='1'/%3E%3Ccircle cx='10' cy='6' r='1'/%3E%3Ccircle cx='15' cy='7' r='1'/%3E%3C/svg%3E")}
 .op-icon-collaboration{--op-home-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M2 21v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3m1-17a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3'/%3E%3C/svg%3E")}
+
+/* Editorial card grid: same markup as Magazine, no Magazine page stylesheet. */
+body.operaplus.is-home:not(.op-magazine) .op-home-articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;min-width:0;color:#30272c}
+body.operaplus.is-home:not(.op-magazine) .op-home-articles.op-mag-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.operaplus.is-home:not(.op-magazine) .op-home-articles.op-mag-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.op-home-articles .op-mag-card{min-width:0;position:relative}
+.op-home-articles .op-mag-card__visual{aspect-ratio:16/10;background:#e4d9ce;overflow:hidden}
+.op-home-articles .op-mag-card__visual img{display:block;width:100%;height:100%;object-fit:cover}
+.op-home-articles .op-mag-card__body{min-width:0;padding:12px 0 4px;overflow-wrap:anywhere}
+.op-home-articles .op-mag-card__category{font:700 11px/1.4 Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#78394c;margin:0 0 6px}
+body.operaplus.is-home:not(.op-magazine) .op-home-articles .op-mag-card__title{font:500 clamp(20px,2.1vw,27px)/1.17 Georgia,serif!important;letter-spacing:-.02em;margin:0 0 7px!important;color:#30272c!important;text-wrap:pretty}
+body.operaplus.is-home:not(.op-magazine) .op-home-articles .op-mag-card__title>a{font:inherit!important;color:inherit!important;text-decoration:none}
+.op-home-articles .op-mag-card__title>a:hover{text-decoration:underline;text-underline-offset:3px}
+body.operaplus.is-home:not(.op-magazine) .op-home-articles :is(.op-mag-card__category a,.op-mag-card__readmore){color:#78394c!important}
+.op-home-articles .op-mag-card__meta{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 12px/1.5 Manrope,system-ui,sans-serif;color:#685a60}
+.op-home-articles .op-mag-card__meta span+span::before{content:'·';margin-inline-end:10px}
+.op-home-articles .op-mag-card__intro{font:400 15px/1.6 Manrope,system-ui,sans-serif;color:#685a60;margin:8px 0}
+.op-home-articles .op-mag-card__readmore{font:600 13px/1.4 Manrope,system-ui,sans-serif;display:inline-block;margin-top:8px}
+body.operaplus.is-home:not(.op-magazine) section:has(.op-home-articles) :is(.moduletable-card,.card):has(.op-home-articles){border:0;background:transparent;box-shadow:none;padding:0}
+@media(max-width:720px){body.operaplus.is-home:not(.op-magazine) .op-home-articles:is(.op-mag-cols-2,.op-mag-cols-3,.op-mag-cols-4){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.operaplus.is-home:not(.op-magazine) .op-home-articles:is(.op-mag-cols-2,.op-mag-cols-3,.op-mag-cols-4){grid-template-columns:minmax(0,1fr)}}

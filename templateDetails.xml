@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <extension type="template" client="site" method="upgrade">
   <name>operaplus</name>
-  <version>2.2.1</version>
+  <version>2.2.2</version>
   <creationDate>2026-11-28</creationDate>
   <author>Jecko Development</author>
   <authorUrl>https://jeckodevelopment.com</authorUrl>
@@ -98,13 +98,13 @@
         <field name="tagline" type="text" label="TPL_OPERAPLUS_TAGLINE" default="L'opera lirica raccontata al grande pubblico" filter="string" />
         <field name="heroLogo" type="media" label="TPL_OPERAPLUS_ADMIN_HERO_LOGO" description="TPL_OPERAPLUS_ADMIN_HERO_LOGO_DESC" directory="images" />
         <field name="footerLogo" type="media" label="TPL_OPERAPLUS_ADMIN_FOOTER_LOGO" description="TPL_OPERAPLUS_ADMIN_FOOTER_LOGO_DESC" directory="images" />
-        <field name="footerHeading" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_HEADING" default="Associazione Opera+" filter="string" />
-        <field name="footerTaxId" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_TAX_ID" default="97925160018" filter="string" />
-        <field name="footerAddress" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_ADDRESS" default="via Federico Patetta 12, 10155 Torino" filter="string" />
-        <field name="footerEmail" type="email" label="TPL_OPERAPLUS_ADMIN_FOOTER_EMAIL" default="info@opera.plus" />
-        <field name="footerPec" type="email" label="TPL_OPERAPLUS_ADMIN_FOOTER_PEC" default="operaplus@pec.it" />
+        <field name="footerHeading" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_HEADING" filter="string" />
+        <field name="footerTaxId" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_TAX_ID" filter="string" />
+        <field name="footerAddress" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_ADDRESS" filter="string" />
+        <field name="footerEmail" type="email" label="TPL_OPERAPLUS_ADMIN_FOOTER_EMAIL" />
+        <field name="footerPec" type="email" label="TPL_OPERAPLUS_ADMIN_FOOTER_PEC" />
         <field name="footerTopLabel" type="text" label="TPL_OPERAPLUS_ADMIN_FOOTER_TOP_LABEL" default="Torna all’inizio ↑" filter="string" />
-        <field name="footerText" type="textarea" label="TPL_OPERAPLUS_ADMIN_FOOTER_TEXT" default="Opera+ · L’opera lirica raccontata al grande pubblico" filter="string" />
+        <field name="footerText" type="textarea" label="TPL_OPERAPLUS_ADMIN_FOOTER_TEXT" filter="string" />
       </fieldset>
       <fieldset name="appearance" label="TPL_OPERAPLUS_APPEARANCE">
         <field name="externalFont" type="list" label="TPL_OPERAPLUS_FONT_MODE" description="TPL_OPERAPLUS_FONT_MODE_DESC" default="auto" validate="options"><option value="auto">TPL_OPERAPLUS_FONT_AUTO</option><option value="system">TPL_OPERAPLUS_FONT_SYSTEM</option><option value="google">TPL_OPERAPLUS_FONT_GOOGLE</option></field>

@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -34,5 +35,22 @@ try{
   assert.equal(await prop('.op-association','backgroundColor'),await prop('.op-highlights','backgroundColor'));
   await page.locator('body').evaluate(e=>e.className='operaplus is-home op-magazine theme-light');
   assert.equal(await prop('.op-association','backgroundColor'),await prop('.op-highlights','backgroundColor'));
-  console.log('Standard homepage rhythm, contrast, icons and scope OK');
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto(pathToFileURL(process.cwd()+'/dist/magazine/home-articles.html').href);
+  assert.equal(await page.locator('.op-home-articles>.op-mag-card').count(),3);
+  assert.equal((await prop('.op-home-articles','gridTemplateColumns')).split(' ').length,3);
+  assert.equal(await prop('.op-mag-card__visual','aspectRatio'),'16 / 10');
+  assert.equal(await prop('.op-mag-card__visual img','objectFit'),'cover');
+  assert.equal(await prop('.op-mag-card__title a','color'),await prop('.op-mag-card__title','color'));
+  for(const cls of ['operaplus is-home theme-light','operaplus op-magazine theme-light']){
+    await page.locator('body').evaluate((e,c)=>e.className=c,cls);
+    assert.ok(parseFloat(await prop('.op-footer-details strong','fontSize'))<=16);
+    assert.ok(parseFloat(await prop('.op-footer-details p','fontSize'))<15);
+    assert.ok(parseFloat(await prop('.op-footer-extras a','fontSize'))<15);
+  }
+  await page.locator('body').evaluate(e=>e.className='operaplus is-home theme-light');
+  await page.setViewportSize({width:375,height:800});
+  assert.equal((await prop('.op-home-articles','gridTemplateColumns')).split(' ').length,1);
+  assert.ok(await page.locator('body').evaluate(e=>e.scrollWidth<=window.innerWidth));
+  console.log('Standard homepage rhythm, contrast, icons, editorial grid, footer and scope OK');
 }finally{await browser.close()}

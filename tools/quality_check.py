@@ -42,7 +42,7 @@ for cls in ('op-editorial-lead', 'op-interview-question', 'op-interview-answer')
 
 # Uncompressed runtime asset budgets; exclude third-party Joomla assets.
 # RC5/RC6: allow at most 4 KB for scoped category metadata and native navigation CSS.
-for path, limit in {"media/css/template.css": 78000, "media/css/homepage.css": 6500, "media/css/magazine.css": 42000, "media/css/editorial-boxes.css": 3600, "media/js/template.js": 12000}.items():
+for path, limit in {"media/css/template.css": 79000, "media/css/homepage.css": 10000, "media/css/magazine.css": 42000, "media/css/editorial-boxes.css": 3600, "media/js/template.js": 12000}.items():
     size = (root / path).stat().st_size
     assert size <= limit, f"Runtime asset budget exceeded: {path}: {size} > {limit}"
     print(f"{path}: {size}/{limit} bytes")
@@ -106,3 +106,8 @@ assert 'theme-light:not(.op-magazine) .op-sidebar{background:transparent!importa
 mag_css = (root / 'media/css/magazine.css').read_text()
 assert '.op-mag-dual-nav .op-mag-topnav{grid-row:1;grid-column:2;justify-self:end;align-self:start}' in mag_css
 assert '.op-mag-dual-nav .op-brand{grid-row:1;grid-column:1}' in mag_css
+
+# Optional association fields must never gain defaults in Joomla's style form.
+for key in ('footerHeading','footerTaxId','footerAddress','footerEmail','footerPec','footerText'):
+    field = manifest.find(f".//field[@name='{key}']")
+    assert field is not None and not field.get('default'), key

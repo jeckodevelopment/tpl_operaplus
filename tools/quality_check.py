@@ -115,3 +115,14 @@ for key in ('footerHeading','footerTaxId','footerAddress','footerEmail','footerP
 # Homepage editorial module uses the native title-aware chrome.
 assert 'name="featured" style="html5"' in header
 assert 'op-home-featured' in header
+
+# Local Manrope: no provider connections even with legacy style settings.
+assert not re.search(r'fonts\.(googleapis|gstatic)\.com', header)
+assert "$fontMode === 'google' || ($fontMode === 'auto' && !$isMagazine)" in header
+assert "$wa->useStyle('template.operaplus.manrope')" in header
+assert manifest.find("./media/folder[.='fonts']") is not None
+assert any(a['name'] == 'template.operaplus.manrope' and a['uri'] == 'manrope.css' for a in assets['assets'])
+font = (root / 'media/fonts/manrope-variable.woff2').read_bytes()
+assert font.startswith(b'wOF2') and 10000 < len(font) < 100000
+assert 'SIL OPEN FONT LICENSE Version 1.1' in (root / 'media/fonts/OFL-Manrope.txt').read_text()
+assert "url('../fonts/manrope-variable.woff2')" in (root / 'media/css/manrope.css').read_text()

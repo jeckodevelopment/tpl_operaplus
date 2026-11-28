@@ -10,6 +10,11 @@ $app = Factory::getApplication();
 $wa = $this->getWebAssetManager();
 $wa->useStyle('template.operaplus')->useScript('template.operaplus');
 $isMagazine = $this->params->get('presentationMode', 'standard') === 'magazine';
+// Preserve the legacy saved value 'google', but never connect to a font provider.
+$fontMode = $this->params->get('externalFont', 'auto');
+if ($fontMode === 'google' || ($fontMode === 'auto' && !$isMagazine)) {
+    $wa->useStyle('template.operaplus.manrope');
+}
 if ($isMagazine) {
     $wa->useStyle('template.operaplus.magazine');
 }
@@ -92,11 +97,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <head>
 <jdoc:include type="metas" />
 <?php if ($faviconUrl !== '') : ?><link rel="icon" href="<?php echo $e($faviconUrl); ?>" type="<?php echo $e($faviconMime); ?>" /><?php endif; ?>
-<?php $fontMode = $this->params->get('externalFont', 'auto'); if ($fontMode === 'google' || ($fontMode === 'auto' && !$isMagazine)) : ?>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<?php endif; ?>
 <jdoc:include type="styles" />
 <jdoc:include type="scripts" />
 <style>:root{--op-accent:<?php echo $accent; ?>;--op-bg:<?php echo $background; ?>;--op-max:<?php echo $width; ?>px;--op-mega-width:<?php echo $megaWidth; ?>px;--op-mega-cols:<?php echo $megaColumns; ?>;--op-burgundy:<?php echo $burgundy; ?>;--op-ivory:<?php echo $ivory; ?>;<?php foreach (['h1','h2','h3','h4','h5','heroH1'] as $level) : ?>--op-<?php echo strtolower($level); ?>-size:<?php echo $titleSizes[$level]; ?>px;<?php endforeach; ?>}</style>

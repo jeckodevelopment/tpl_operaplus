@@ -150,3 +150,7 @@ Per la fascia Dal Magazine pubblicare un modulo nativo Articoli in `featured`, s
 ## Fascia editoriale Home (2.2.3)
 
 La posizione `featured` della homepage Standard usa il chrome nativo `html5` e una palette rosa cipria dedicata. Nel modulo Dal Magazine con layout `homepage-grid` impostare Mostra titolo = Sì, tag intestazione H2 (scheda Avanzate) e tag modulo div. Il titolo non è hardcoded e rispetta la configurazione Joomla; se Mostra titolo = No non viene generato. Per il collegamento finale è possibile aggiungere un modulo Personalizzato nella stessa posizione, ordinato dopo gli articoli, senza titolo, con `<p class="op-home-magazine-link"><a class="op-button" href="/magazine">Esplora il Magazine &rarr;</a></p>` (usare il percorso effettivo del menu Magazine). Nessun link è imposto dal template.
+
+### Rifinitura fascia editoriale (2.2.4)
+
+Un filetto bordeaux di 4 px separa `featured` dalla fascia precedente. Nel modulo Dal Magazine, verificare Mostra titolo = Sì e, in Avanzate, Stile modulo = Ereditato o chrome `html5`, tag intestazione H2 e tag modulo div. Lo stile modulo esplicito di Joomla può sovrascrivere il chrome della posizione. Non confondere Stile modulo e Layout (`homepage-grid`).

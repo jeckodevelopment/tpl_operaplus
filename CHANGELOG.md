@@ -4,7 +4,7 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
-## [2.2.5] — sviluppo, collaudo richiesto
+## [2.2.5] — 2026-11-29 (collaudo approvato)
 
 - Privacy: Manrope variabile WOFF2 ospitato localmente, licenza SIL OFL 1.1 inclusa. Rimosse tutte le richieste Google Fonts del template. Modalità Automatico e Solo sistema invariate; la scelta Manrope già salvata ora carica il font locale senza migrazione.
 

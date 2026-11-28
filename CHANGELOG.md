@@ -4,7 +4,11 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
-## [2.2.2] — sviluppo, collaudo richiesto
+## [2.2.3] — sviluppo, collaudo richiesto
+
+- Homepage: chrome Joomla `html5` nella posizione featured, così il titolo configurato del modulo viene mostrato quando abilitato; fascia editoriale rosa cipria e titolo serif bordeaux con filetto dorato. Nessuna modifica ai dati o ai layout Magazine.
+
+## [2.2.2] — 2026-11-28 (13/13 controlli manuali superati; rifinitura fascia nella 2.2.3)
 
 - Homepage Standard: layout Articoli `homepage-grid` con card editoriali del Magazine e griglia responsive, mantenendo selezione e ACL Joomla.
 - Footer comune: campi associativi e claim facoltativi, senza valori predefiniti ripristinati; righe vuote omesse. Tipografia più compatta su entrambi gli stili.

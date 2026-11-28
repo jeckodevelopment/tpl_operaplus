@@ -111,3 +111,7 @@ assert '.op-mag-dual-nav .op-brand{grid-row:1;grid-column:1}' in mag_css
 for key in ('footerHeading','footerTaxId','footerAddress','footerEmail','footerPec','footerText'):
     field = manifest.find(f".//field[@name='{key}']")
     assert field is not None and not field.get('default'), key
+
+# Homepage editorial module uses the native title-aware chrome.
+assert 'name="featured" style="html5"' in header
+assert 'op-home-featured' in header

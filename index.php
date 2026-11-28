@@ -137,7 +137,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <?php if ($this->countModules('intro')) : ?><section class="op-section"><div class="op-container"><jdoc:include type="modules" name="intro" style="card" /></div></section><?php endif; ?>
 <?php if ($this->countModules('content-highlights')) : ?><section class="op-section op-highlights"><div class="op-container"><jdoc:include type="modules" name="content-highlights" style="none" /></div></section><?php endif; ?>
 <?php if ($this->countModules('mission')) : ?><section class="op-section op-mission" id="progetto"><div class="op-container"><jdoc:include type="modules" name="mission" style="none" /></div></section><?php endif; ?>
-<?php if ($this->countModules('featured')) : ?><section class="op-section op-section-alt"><div class="op-container"><jdoc:include type="modules" name="featured" style="card" /></div></section><?php endif; ?>
+<?php if ($this->countModules('featured')) : ?><section class="op-section op-section-alt op-home-featured"><div class="op-container"><jdoc:include type="modules" name="featured" style="html5" /></div></section><?php endif; ?>
 <?php if ($this->countModules('story')) : ?><section class="op-section op-story" id="contenuti"><div class="op-container"><jdoc:include type="modules" name="story" style="none" /></div></section><?php endif; ?>
 <?php if ($this->countModules('courses')) : ?><section class="op-section"><div class="op-container"><jdoc:include type="modules" name="courses" style="card" /></div></section><?php endif; ?>
 <?php if ($this->countModules('partners')) : ?><section class="op-section op-partners"><div class="op-container"><jdoc:include type="modules" name="partners" style="none" /></div></section><?php endif; ?>

@@ -1,5 +1,5 @@
 /* Standard homepage only. Section-local palettes keep foregrounds and nested panels coherent. */
-body.operaplus.is-home:not(.op-magazine)>section.op-section{
+body.operaplus.is-home:not(.op-magazine):is(.theme-light,.theme-dark)>section.op-section{
   --op-home-bg:#f8f5f0;--op-home-fg:#30272c;--op-home-accent:#78394c;--op-home-card:#fff;
   --op-text:var(--op-home-fg);--op-muted:var(--op-home-fg);--op-line:#d8c9c3;
   padding:clamp(1.8rem,3.2vw,3.25rem) 0;

@@ -20,3 +20,9 @@ Compilare i campi spettacolo facoltativi (opera, compositore, teatro, città, da
 
 ## Prima di pubblicare
 Verificare titolo, descrizione, foto, crediti, gerarchia H2/H3, link, data, lingua, ACL, layout e resa su mobile. Controllare che l'articolo sia collegato alla sezione prevista: i moduli selezionano articoli con i filtri Joomla, non duplicano contenuti. Segnalare anomalie all'amministratore, senza intervenire sui file template o modificare i permessi.
+
+## Box editoriali
+
+Negli articoli delle sottocategorie Magazine, aprire la scheda Box editoriali e compilare tipologia, titolo, testo e firma facoltativa. Tornare in Contenuto, posizionare il cursore e inserire il riferimento da CMS Content → Box editoriale. Salvare e verificare l'anteprima. È possibile inserire più box prima del salvataggio; riordinare i campi non cambia le posizioni nel testo. Un riferimento eliminato non elimina i dati del box; un riferimento orfano o duplicato non produce una seconda visualizzazione. Desktop: box laterale; mobile: box nel flusso a tutta larghezza. Non usare i marker nelle anteprime o nei metadati.
+
+[Documentazione e accettazione Editorial Box 1.0.0](https://github.com/jeckodevelopment/operaplus-extensions/blob/main/docs/EDITORIAL_BOXES.md).

@@ -24,6 +24,14 @@
       "dependencies": [
         "template.operaplus"
       ]
+    },
+    {
+      "name": "template.operaplus.editorial-boxes",
+      "type": "style",
+      "uri": "editorial-boxes.css",
+      "dependencies": [
+        "template.operaplus.magazine"
+      ]
     }
   ]
 }

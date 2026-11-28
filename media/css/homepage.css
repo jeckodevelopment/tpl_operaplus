@@ -74,7 +74,7 @@ body.operaplus.is-home:not(.op-magazine) section:has(.op-home-articles) :is(.mod
 @media(max-width:480px){body.operaplus.is-home:not(.op-magazine) .op-home-articles:is(.op-mag-cols-2,.op-mag-cols-3,.op-mag-cols-4){grid-template-columns:minmax(0,1fr)}}
 
 /* Dedicated editorial band: respect native Joomla module title visibility. */
-body.operaplus.is-home:not(.op-magazine)>section.op-home-featured{
+body.operaplus.is-home:not(.op-magazine)>section.op-section.op-home-featured{
   --op-home-bg:#f5e8e8;
   border-block:1px solid #e4cecf;
 }

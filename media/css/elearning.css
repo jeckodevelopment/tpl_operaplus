@@ -704,3 +704,235 @@
   #jlms-pathway-cover { grid-column: 1; grid-row: auto; }
   #jlms-teacher-profile > img { width: min(9rem, 38%); }
 }
+
+/* Fidelity corrections for the approved Opera+ JD Learn screens. */
+:is(#jlms-courses, #jlms-course, #jlms-classroom) {
+  width: min(100% - 2rem, 78rem);
+  max-width: 78rem;
+  margin-inline: auto;
+}
+#jlms-catalog-header {
+  align-items: start;
+  margin-block-end: .75rem;
+}
+#jlms-catalog-header h1 {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+}
+.op-jdlearn-catalog-intro { max-width: 58rem; }
+.op-jdlearn-catalog-kicker {
+  margin: 0 0 .6rem;
+  color: #795b32;
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.op-jdlearn-catalog-lead {
+  max-width: 62ch;
+  margin: .75rem 0 0;
+  color: #62575b;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+}
+.op-jdlearn-catalog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  align-self: end;
+  padding-block: .5rem;
+}
+.op-jdlearn-catalog-links a { margin: 0 !important; }
+.op-jdlearn-catalog-count {
+  margin: 1.25rem 0 .2rem;
+  color: #71676a;
+  font-size: .88rem;
+  font-weight: 650;
+}
+#jlms-courses .jlms-course-grid:not(.jlms-course-grid--list) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#jlms-courses .jlms-course-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+#jlms-courses .jlms-course-card__cover {
+  height: 10.5rem;
+  aspect-ratio: auto;
+  flex: 0 0 10.5rem;
+}
+#jlms-courses .jlms-course-card__cover img,
+#jlms-courses .jlms-course-card__cover-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#jlms-courses .jlms-course-card__content { gap: .5rem; padding: 1rem 1.1rem 1.15rem; }
+#jlms-courses .jlms-course-card__summary { font-size: .92rem; }
+#jlms-courses .jlms-course-card__title { font-size: 1.28rem; }
+#op-jlms-course-filter-panel { margin-block: 1rem 1.15rem; }
+#jlms-catalog-filters {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  align-items: end;
+  gap: .35rem .85rem;
+}
+#jlms-catalog-filters > label {
+  display: block;
+  align-self: end;
+  margin: 0;
+}
+#jlms-catalog-filters > :is(input:not([type="hidden"]):not([type="checkbox"]), select) {
+  display: block;
+  min-height: 2.55rem;
+}
+#jlms-catalog-filters label[for="jlms-catalog-category"] { grid-column: 1; grid-row: 1; }
+#jlms-catalog-filters #jlms-catalog-category { grid-column: 1; grid-row: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-search"] { grid-column: 2; grid-row: 1; }
+#jlms-catalog-filters #jlms-catalog-search { grid-column: 2; grid-row: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-order"] { grid-column: 3; grid-row: 1; }
+#jlms-catalog-filters #jlms-catalog-order { grid-column: 3; grid-row: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-tag"] { grid-column: 4; grid-row: 1; }
+#jlms-catalog-filters #jlms-catalog-tag { grid-column: 4; grid-row: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-difficulty"] { grid-column: 1; grid-row: 3; }
+#jlms-catalog-filters #jlms-catalog-difficulty { grid-column: 1; grid-row: 4; }
+#jlms-catalog-filters label[for="jlms-catalog-duration"] { grid-column: 2; grid-row: 3; }
+#jlms-catalog-filters #jlms-catalog-duration { grid-column: 2; grid-row: 4; }
+#jlms-catalog-filters label[for="jlms-catalog-available"] { grid-column: 3; grid-row: 3; }
+#jlms-catalog-filters #jlms-catalog-available { grid-column: 3; grid-row: 4; justify-self: start; width: 1.15rem; height: 1.15rem; }
+#jlms-catalog-filters label[for="jlms-catalog-layout"] { grid-column: 4; grid-row: 3; }
+#jlms-catalog-filters #jlms-catalog-layout { grid-column: 4; grid-row: 4; }
+#jlms-catalog-filters label[for="jlms-catalog-teacher"] { grid-column: 1; grid-row: 5; }
+#jlms-catalog-filters #jlms-catalog-teacher { grid-column: 1; grid-row: 6; }
+#jlms-catalog-filters label[for="jlms-catalog-pathway"] { grid-column: 2; grid-row: 5; }
+#jlms-catalog-filters #jlms-catalog-pathway { grid-column: 2; grid-row: 6; }
+#jlms-catalog-filters > button[type="submit"] { grid-column: 4; grid-row: 6; min-height: 2.55rem; }
+#jlms-category-catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: .35rem .85rem;
+}
+#jlms-category-catalog-filters > label { margin: 0; }
+#jlms-category-catalog-filters > :is(input:not([type="hidden"]), select) { max-width: none; }
+#jlms-course .op-jdlearn-course-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+  align-items: stretch;
+  overflow: hidden;
+  margin-block: 0 1.7rem;
+  border-radius: 10px;
+  background: #20201d;
+  color: #fff;
+}
+#jlms-course .op-jdlearn-course-hero--no-art .op-jdlearn-course-hero__copy { grid-column: 1 / -1; }
+#jlms-course .op-jdlearn-course-hero__copy {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+#jlms-course .op-jdlearn-course-hero__copy :is(h1, h2, a) { color: #fff; }
+#jlms-course-header {
+  margin: 0 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+#jlms-course-title { max-width: 15ch; font-size: clamp(2.3rem, 5vw, 4rem); }
+#jlms-course-category { display: inline-block; margin-top: .2rem; color: #d9bd8c !important; }
+#jlms-course-fields-after-title { margin-block: .75rem; }
+#jlms-course-summary {
+  margin: 1rem 0 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+#jlms-course-summary h2 { color: #d9bd8c !important; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+#jlms-course-summary p { max-width: 58ch; margin: 0; color: #f3eee7; font-size: 1.02rem; line-height: 1.65; }
+#jlms-course-cover {
+  min-width: 0;
+  height: 100%;
+  max-height: none;
+  min-height: 23rem;
+  margin: 0;
+  border-radius: 0;
+  background: #171316;
+}
+#jlms-course-cover img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+#jlms-course-layout {
+  display: grid !important;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  align-items: start;
+}
+#jlms-course-main, #jlms-course-sidebar, #jlms-course-supplemental {
+  float: none !important;
+  min-width: 0;
+  width: auto !important;
+  max-width: 100%;
+}
+#jlms-course-main { grid-area: main; }
+#jlms-course-sidebar { grid-area: sidebar; }
+#jlms-course-sidebar .jlms-course-sidebar__inner { position: static; }
+#jlms-course-supplemental { margin-block: 1.75rem; }
+#jlms-classroom-layout {
+  display: grid !important;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+}
+#jlms-classroom-layout > :is(#jlms-classroom-outline-toggle, #jlms-classroom-outline) {
+  float: none !important;
+  width: auto !important;
+  min-width: 0;
+  max-width: 100%;
+}
+#jlms-lesson-content {
+  float: none !important;
+  width: auto !important;
+  max-width: 100%;
+}
+#jlms-lesson-body, #jlms-lesson-body * { max-width: 100%; }
+#jlms-lesson-body :is(img, video, iframe, table) { max-width: 100%; }
+@media (max-width: 64rem) {
+  #jlms-course .op-jdlearn-course-hero { grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr); }
+  #jlms-courses .jlms-course-grid:not(.jlms-course-grid--list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #jlms-category-catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  #jlms-catalog-header { display: block; }
+  .op-jdlearn-catalog-links { margin-top: .8rem; }
+  #jlms-catalog-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(10, auto);
+  }
+  #jlms-catalog-filters > label,
+  #jlms-catalog-filters > :is(input:not([type="hidden"]), select, button) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  #jlms-catalog-filters > button[type="submit"] { grid-column: 1 / -1 !important; }
+  #jlms-category-catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  #jlms-course .op-jdlearn-course-hero { grid-template-columns: minmax(0, 1fr); }
+  #jlms-course-cover { grid-row: 1; min-height: 14rem; max-height: 18rem; }
+  #jlms-course .op-jdlearn-course-hero__copy { grid-row: 2; }
+  #jlms-course-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sidebar" "main"; }
+  #jlms-classroom-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toggle" "outline" "lesson"; }
+}
+@media (max-width: 36rem) {
+  #jlms-courses .jlms-course-grid:not(.jlms-course-grid--list) { grid-template-columns: minmax(0, 1fr); }
+  #jlms-courses .jlms-course-card__cover { height: 11.5rem; flex-basis: 11.5rem; }
+}

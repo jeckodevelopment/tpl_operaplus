@@ -8,6 +8,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 $item = $this->item;
 $selected = $item['lesson'];
+$completionRule = (string) ($selected->completion_rule
+    ?? ((string) ($selected->kind ?? '') === 'video' ? 'video_coverage' : 'manual'));
 $materialRegions = [
     'course' => 'jlms-classroom-course-materials',
     'lesson' => 'jlms-lesson-resources',
@@ -162,7 +164,7 @@ foreach ($item['outline'] as $entry) {
             <?php endif; ?>
    <p id="jlms-player-status" role="status" aria-live="polite"></p>
    <div id="jlms-player" class="jlms-player" data-title="<?= $this->escape($selected->title) ?>"></div>
-            <?php if ($selected->provider_key === 'youtube' && $selected->completion_rule === 'video_coverage') : ?>
+            <?php if ($selected->provider_key === 'youtube' && $completionRule === 'video_coverage') : ?>
                 <?php $nextVideoLessonAvailable = $nextLesson !== null
                     && $nextLesson->schedule_state === 'available'
                     && empty($nextLesson->prerequisite_blocked); ?>
@@ -183,7 +185,7 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-lesson-transcript__content"><?= $selected->video_transcript ?></div>
                   </details><?php
             endif; ?>
-            <?php if ($item['progress_applicable'] && $selected->completion_rule === 'manual') : ?>
+            <?php if ($item['progress_applicable'] && $completionRule === 'manual') : ?>
    <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">

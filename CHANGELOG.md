@@ -4,6 +4,13 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.3.0-rc.4] — viste docente, aula, quiz e attestati
+
+- Profilo docente riorganizzato in una testata con immagine, biografia, campi del profilo e corsi associati; i dati e le etichette restano gestiti da Joomla.
+- Aula disposta su due colonne con programma in alto e sticky su desktop; l’impaginazione torna a una colonna su schermi stretti e riduce la dimensione dei titoli.
+- Pulsanti del quiz resi leggibili con contrasto esplicito sul colore di sfondo.
+- Pagina attestati organizzata in schede e conteggio localizzato; dati e azioni continuano a provenire da JD Learn.
+
 ## [2.3.0-rc.3] — correzioni catalogo, scheda e aula
 
 - Rimosso il copy editoriale aggiunto al catalogo: titolo e link usano le stringhe native di JD Learn/Joomla; riepiloghi e descrizioni provengono esclusivamente dai contenuti configurati in Joomla.

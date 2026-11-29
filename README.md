@@ -2,14 +2,15 @@
 
 Template responsive per il sito di **Opera+**, progetto di divulgazione dell’opera lirica. Sviluppato da [Jecko Development](https://jeckodevelopment.com).
 
-**Versione:** 2.2.5 (approvata per il rilascio stabile) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
+**Versione:** 2.3.0-rc.1 (release candidate) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
 
 ## Funzionalità
 
 - Branding configurabile, favicon e immagine Open Graph di fallback.
 - Layout editoriale chiaro/scuro, hero e moduli Joomla nelle posizioni del template.
 - Navigazione multilivello e mega menu con gestione da tastiera.
-- Override nativi `com_content` per il catalogo e i dettagli dei corsi (categoria con alias `corsi`).
+- Integrazione visuale delle viste pubbliche JD Learn, con filtri richiudibili tramite override Joomla e aula responsive.
+- Override nativi `com_content` per il catalogo e i dettagli editoriali (categoria con alias `corsi`).
 - Stringhe lingua traducibili attraverso le sostituzioni lingua di Joomla.
 - Documentazione di moduli e classi direttamente nelle impostazioni del template.
 

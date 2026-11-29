@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "operaplus",
-  "version": "2.2.5",
+  "version": "2.3.0-rc.1",
   "description": "Opera+ Joomla template assets",
   "assets": [
     {
@@ -45,6 +45,14 @@
       "name": "template.operaplus.manrope",
       "type": "style",
       "uri": "manrope.css"
+    },
+    {
+      "name": "template.operaplus.elearning",
+      "type": "style",
+      "uri": "elearning.css",
+      "dependencies": [
+        "template.operaplus"
+      ]
     }
   ]
 }

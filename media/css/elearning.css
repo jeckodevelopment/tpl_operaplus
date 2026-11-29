@@ -1,0 +1,706 @@
+/* Opera+ presentation layer for JD Learn. Loaded only on com_jlms pages. */
+.op-jdlearn-page {
+  --jlms-color-primary: #632b3a;
+  --jlms-color-text: #30272c;
+  --jlms-color-surface: #fff;
+  --jlms-content-width: 100%;
+  --jlms-radius: 10px;
+  color-scheme: light;
+  color: var(--jlms-color-text);
+  font-family: inherit;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.op-jdlearn-page :where(h1, h2, h3, h4) {
+  color: #302126;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+.op-jdlearn-page a { text-underline-offset: .2em; }
+.op-jdlearn-page :focus-visible { outline: 3px solid #8c6a3e; outline-offset: 3px; }
+
+:where(
+  #jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard,
+  #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
+  #jlms-teachers, #jlms-teacher-profile, #jlms-my-certificates-view,
+  #jlms-preferences-view, #jlms-quiz, #jlms-public-lesson-preview
+) {
+  color-scheme: light;
+  --jlms-color-primary: #632b3a;
+  --jlms-color-text: #30272c;
+  --jlms-color-surface: #fff;
+  --jlms-content-width: 100%;
+  --jlms-radius: 10px;
+  color: var(--jlms-color-text);
+  font-family: inherit;
+}
+:where(
+  #jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard,
+  #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
+  #jlms-teachers, #jlms-teacher-profile, #jlms-my-certificates-view,
+  #jlms-preferences-view, #jlms-quiz, #jlms-public-lesson-preview
+) :where(h1, h2, h3, h4) {
+  color: #302126;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+:where(#jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard) a {
+  text-underline-offset: .2em;
+}
+:where(#jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard) :focus-visible {
+  outline: 3px solid #8c6a3e;
+  outline-offset: 3px;
+}
+
+/* Catalog */
+#jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard,
+#jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
+#jlms-teachers, #jlms-teacher-profile, #jlms-my-certificates-view,
+#jlms-preferences-view, #jlms-quiz, #jlms-public-lesson-preview {
+  max-width: 100%;
+  margin-inline: auto;
+}
+#jlms-catalog-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-block: 0 1.25rem;
+}
+#jlms-catalog-header h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.12;
+}
+#jlms-catalog-header a {
+  display: inline-block;
+  margin: 0 0 .25rem .75rem;
+  color: #632b3a;
+  font-size: .9rem;
+  font-weight: 650;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-grid:not(.jlms-course-grid--list) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card {
+  overflow: hidden;
+  border: 1px solid #e5ddd7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(40, 25, 28, .045);
+  color: #30272c;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(40, 25, 28, .1);
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover {
+  aspect-ratio: 5 / 3;
+  background: linear-gradient(135deg, #38212b, #9c764e);
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover-placeholder {
+  background: linear-gradient(135deg, #432b35, #b18b56);
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .6rem;
+  padding: clamp(1rem, 2vw, 1.25rem);
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__category {
+  color: #795b32;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__title {
+  margin: 0;
+  color: #302126;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.25;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__title a { color: inherit; text-decoration: none; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__title a:hover { color: #632b3a; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__summary { margin: 0; color: #62575b; line-height: 1.55; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__teachers,
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__meta,
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__learning-state { color: #71676a; font-size: .82rem; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__action,
+#jlms-course :is(.btn-primary, #jlms-course-login, #jlms-course-resume) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid #632b3a;
+  border-radius: 5px;
+  background: #632b3a;
+  color: #fff;
+  padding: .65rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__action:hover,
+#jlms-course :is(.btn-primary, #jlms-course-login, #jlms-course-resume):hover {
+  border-color: #4c202d; background: #4c202d;
+}
+#jlms-catalog-pagination { margin-block: 1.5rem 3rem; }
+#jlms-catalog-pagination :is(a, span) {
+  display: inline-flex;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  margin: .2rem;
+  border: 1px solid #e5ddd7;
+  border-radius: 6px;
+  background: #fff;
+  color: #632b3a;
+}
+#jlms-catalog-empty, #jlms-catalog-load-error {
+  border: 1px solid #e5ddd7; border-radius: 9px; background: #fff; padding: 1.25rem;
+}
+
+/* Compact progressive disclosure around the existing native GET form. */
+.op-jdlearn-filters {
+  margin-block: 1.35rem 1.5rem;
+  border: 1px solid #e5ddd7;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(40, 25, 28, .035);
+}
+.op-jdlearn-filters__summary {
+  display: flex;
+  min-height: 3.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  color: #302126;
+  cursor: pointer;
+  list-style: none;
+}
+.op-jdlearn-filters__summary::-webkit-details-marker { display: none; }
+.op-jdlearn-filters__summary::after {
+  width: .55rem; height: .55rem; flex: 0 0 auto;
+  border-right: 1.5px solid #795b32; border-bottom: 1.5px solid #795b32;
+  content: ""; transform: rotate(45deg); transition: transform .18s ease;
+}
+.op-jdlearn-filters[open] .op-jdlearn-filters__summary::after { transform: rotate(225deg); }
+.op-jdlearn-filters__label { font-weight: 700; }
+#jlms-catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: .55rem .85rem;
+  margin: 0;
+  padding: 0 1rem 1rem;
+}
+#jlms-catalog-filters > input[type="hidden"] { display: none; }
+#jlms-catalog-filters > label { align-self: end; color: #50464a; font-size: .78rem; font-weight: 700; }
+#jlms-catalog-filters > :is(input:not([type="hidden"]):not([type="checkbox"]), select) {
+  width: 100%; min-width: 0; min-height: 2.7rem;
+  border: 1px solid #d9d0ca; border-radius: 6px; background: #fff;
+  color: #30272c; padding: .55rem .7rem;
+}
+#jlms-catalog-filters > :is(input, select, button):focus-visible { outline: 3px solid #8c6a3e; outline-offset: 2px; }
+#jlms-catalog-filters label[for="jlms-catalog-category"], #jlms-catalog-filters #jlms-catalog-category { grid-column: 1; }
+#jlms-catalog-filters label[for="jlms-catalog-search"], #jlms-catalog-filters #jlms-catalog-search { grid-column: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-order"], #jlms-catalog-filters #jlms-catalog-order { grid-column: 3; }
+#jlms-catalog-filters label[for="jlms-catalog-tag"], #jlms-catalog-filters #jlms-catalog-tag { grid-column: 4; }
+#jlms-catalog-filters label[for="jlms-catalog-difficulty"], #jlms-catalog-filters #jlms-catalog-difficulty { grid-column: 1; }
+#jlms-catalog-filters label[for="jlms-catalog-duration"], #jlms-catalog-filters #jlms-catalog-duration { grid-column: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-available"] { grid-column: 3; }
+#jlms-catalog-filters #jlms-catalog-available { grid-column: 3; justify-self: start; width: 1.1rem; height: 1.1rem; accent-color: #632b3a; }
+#jlms-catalog-filters label[for="jlms-catalog-layout"], #jlms-catalog-filters #jlms-catalog-layout { grid-column: 4; }
+#jlms-catalog-filters label[for="jlms-catalog-teacher"], #jlms-catalog-filters #jlms-catalog-teacher { grid-column: 1; }
+#jlms-catalog-filters label[for="jlms-catalog-pathway"], #jlms-catalog-filters #jlms-catalog-pathway { grid-column: 2; }
+#jlms-catalog-filters > button[type="submit"] {
+  grid-column: 4; grid-row: 6; min-height: 2.7rem;
+  border: 1px solid #632b3a; border-radius: 5px;
+  background: #632b3a; color: #fff; padding: .6rem 1rem; font-weight: 700; cursor: pointer;
+}
+#jlms-catalog-clear-filters { margin: -.4rem 1rem 1.15rem; font-size: .85rem; }
+#jlms-catalog-clear-filters a { color: #632b3a; }
+#jlms-category-filter { margin-block: 1rem; border-left: 3px solid #b78e63; background: #fff; padding: .8rem 1rem; }
+
+/* Course detail */
+#jlms-course-header {
+  margin-block: 0 1.25rem; border-radius: 10px;
+  background: #632b3a; color: #fff; padding: clamp(1.4rem, 4vw, 2.5rem);
+}
+#jlms-course-header :is(h1, a) { color: #fff; }
+#jlms-course-title { max-width: 22ch; margin: 0 0 .75rem; font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.1; }
+#jlms-course-category { color: #f0dfc9 !important; font-size: .85rem; }
+#jlms-course-cover {
+  overflow: hidden; max-height: 28rem; margin-block: 0 1.4rem;
+  border-radius: 10px; background: #3d2931;
+}
+#jlms-course-cover img { display: block; width: 100%; max-height: 28rem; object-fit: cover; }
+#jlms-course-summary, #jlms-course-description,
+#jlms-course-objectives, #jlms-course-audience, #jlms-course-prerequisite-text,
+#jlms-course-outline, #jlms-course-teachers, #jlms-course-calendar,
+#jlms-course-completion, #jlms-course-supplemental > section { margin-block: 1.25rem; }
+#jlms-course-summary {
+  border: 1px solid #e8e0d9; border-radius: 9px; background: #fff;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+#jlms-course-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(17rem, .9fr);
+  grid-template-areas: "main sidebar";
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+#jlms-course-sidebar .jlms-course-sidebar__inner { top: 1.5rem; }
+#jlms-course-facts, #jlms-course-access {
+  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1.15rem;
+}
+#jlms-course-facts h2, #jlms-course-access p:first-child {
+  margin-top: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem;
+}
+#jlms-course-access { color: #30272c; }
+#jlms-course-access form { display: grid; gap: .85rem; }
+#jlms-course-access .jlms-course-consent { color: #5b5155; font-size: .88rem; }
+#jlms-course-access :is(.btn, a) { max-width: 100%; }
+#jlms-course-outline .jlms-module {
+  margin-block: .75rem; border: 1px solid #e7ded8; border-radius: 8px; background: #fff;
+}
+#jlms-course-outline .jlms-module__summary { padding: 1rem 1.1rem; color: #302126; }
+#jlms-course-outline .jlms-module__lessons { padding-bottom: 1rem; }
+#jlms-course-teachers .jlms-course-teacher {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 1rem;
+  align-items: start; border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1rem;
+}
+#jlms-course-teachers .jlms-course-teacher img { grid-row: span 3; width: 4.5rem; border-radius: 50%; }
+
+/* Classroom */
+#jlms-classroom-header {
+  display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-block: 0 1rem;
+}
+#jlms-classroom-header h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+#jlms-classroom-dashboard { flex: 0 0 auto; color: #632b3a; font-size: .85rem; }
+#jlms-classroom-teachers { color: #6e6266; font-size: .88rem; }
+#jlms-learning-progress {
+  display: flex; align-items: center; gap: .8rem; margin-block: 1rem 1.35rem;
+  padding: .8rem 1rem; border: 1px solid #e8e0d9; border-radius: 8px; background: #fff;
+}
+#jlms-learning-progress label { font-size: .8rem; font-weight: 700; }
+#jlms-progress-meter { flex: 1; height: .55rem; accent-color: #b78e63; }
+#jlms-classroom-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  grid-template-areas: "lesson toggle" "lesson outline";
+  align-items: start; gap: .6rem 1.25rem;
+}
+#jlms-classroom-outline-toggle { grid-area: toggle; }
+#jlms-classroom-outline {
+  grid-area: outline; max-height: min(72vh, 52rem); overflow: auto;
+  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: .3rem .85rem;
+}
+#jlms-classroom-outline .jlms-classroom-module {
+  margin: 0; border: 0; border-bottom: 1px solid #eee8e3; border-radius: 0; background: transparent;
+}
+#jlms-classroom-outline .jlms-classroom-module__summary { padding: .85rem .2rem; color: #302126; cursor: pointer; font-weight: 700; }
+#jlms-classroom-outline .jlms-classroom-module ol { padding-left: 1.35rem; }
+#jlms-classroom-outline .jlms-classroom-lesson { padding-block: .45rem .75rem; color: #70666a; }
+#jlms-classroom-outline .jlms-classroom-lesson a { color: #5c4b4f; text-decoration: none; }
+#jlms-classroom-outline .jlms-classroom-lesson a:hover { color: #632b3a; text-decoration: underline; }
+#jlms-classroom-outline .jlms-classroom-lesson a[aria-current="page"] { color: #632b3a; font-weight: 700; }
+#jlms-lesson-content {
+  grid-area: lesson; min-width: 0; border: 1px solid #e7ded8; border-radius: 9px;
+  background: #fff; padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+#jlms-lesson-title { margin: 0 0 .5rem; font-size: clamp(1.45rem, 3vw, 2.1rem); }
+#jlms-video-region { margin-block: 1.1rem; }
+#jlms-video-region #jlms-player:not(:empty) { overflow: hidden; border-radius: 7px; background: #171316; }
+#jlms-video-region #jlms-player :is(iframe, video) { width: 100%; height: 100%; }
+#jlms-audio-region audio { accent-color: #632b3a; }
+#jlms-lesson-body { line-height: 1.72; }
+#jlms-lesson-body img { border-radius: 6px; }
+#jlms-material-groups { margin-block: 1.25rem; }
+#jlms-material-groups .jlms-material { border: 1px solid #e7ded8; border-radius: 8px; background: #fff; padding: 1rem; }
+#jlms-lesson-navigation {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.4rem 0;
+}
+#jlms-lesson-navigation .jlms-lesson-navigation__link {
+  display: block; height: 100%; border: 1px solid #e7ded8; border-radius: 8px;
+  background: #faf8f5; padding: .85rem; text-decoration: none;
+}
+#jlms-lesson-navigation .jlms-lesson-navigation__label {
+  display: block; color: #795b32; font-size: .76rem; font-weight: 700; text-transform: uppercase;
+}
+
+/* Supporting views share Opera+ card and form treatment without affecting other Joomla pages. */
+:where(#jlms-dashboard, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
+       #jlms-teachers, #jlms-teacher-profile, #jlms-my-certificates-view, #jlms-preferences-view,
+       #jlms-quiz, #jlms-public-lesson-preview) :where(.jlms-card, .jlms-my-course, .jlms-module,
+       .jlms-pathway-timeline__card, .jlms-material, .jlms-quiz-question) {
+  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; color: #30272c;
+  box-shadow: 0 6px 20px rgba(40, 25, 28, .035);
+}
+:where(#jlms-dashboard, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
+       #jlms-teachers, #jlms-teacher-profile, #jlms-my-certificates-view, #jlms-preferences-view,
+       #jlms-quiz, #jlms-public-lesson-preview) :is(button, .btn-primary, input[type="submit"]) { border-radius: 5px; }
+#jlms-dashboard .jlms-my-course__progress { accent-color: #b78e63; }
+#jlms-quiz .jlms-quiz-question { padding: 1rem; }
+#jlms-quiz #jlms-quiz-actions { gap: .65rem; }
+#jlms-quiz :is(input, select, textarea, button):focus-visible { outline: 3px solid #8c6a3e; outline-offset: 2px; }
+
+@media (max-width: 64rem) {
+  :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-grid:not(.jlms-course-grid--list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  #jlms-catalog-header { align-items: start; }
+  #jlms-catalog-filters { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  #jlms-catalog-filters > label,
+  #jlms-catalog-filters > :is(input, select, button) { grid-column: auto !important; grid-row: auto !important; }
+  #jlms-catalog-filters > button[type="submit"] { grid-column: 1 / -1 !important; }
+  :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-grid:not(.jlms-course-grid--list) { grid-template-columns: minmax(0, 1fr); }
+  #jlms-course-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sidebar" "main"; }
+  #jlms-course-sidebar .jlms-course-sidebar__inner { position: static; }
+  #jlms-classroom-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toggle" "outline" "lesson"; }
+  #jlms-classroom-outline { max-height: 60vh; }
+  #jlms-learning-progress { flex-wrap: wrap; }
+  #jlms-learning-progress label { flex: 1 1 100%; }
+  #jlms-lesson-navigation { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  #jlms-catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  #jlms-catalog-filters > button[type="submit"] { grid-column: 1 !important; }
+  #jlms-course-header { border-radius: 7px; }
+  #jlms-course-cover { max-height: 17rem; border-radius: 7px; }
+  #jlms-course-cover img { max-height: 17rem; }
+  #jlms-course-teachers .jlms-course-teacher { grid-template-columns: 1fr; }
+  #jlms-course-teachers .jlms-course-teacher img { grid-row: auto; }
+  #jlms-classroom-header { display: block; }
+  #jlms-classroom-dashboard { display: inline-block; margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-jdlearn-filters__summary::after, :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card { transition: none; }
+}
+
+
+/* Learning dashboard and personal navigation */
+#jlms-dashboard-header, #jlms-my-certificates-view > header, #jlms-preferences-view > header {
+  margin-block: 0 1.25rem;
+}
+#jlms-dashboard-header h1, #jlms-my-certificates-view h1, #jlms-preferences-view h1 {
+  margin: 0 0 .45rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+#jlms-dashboard-header p { max-width: 66ch; color: #6b6064; }
+#jlms-personal-navigation {
+  margin-block: 0 1.5rem;
+  border-bottom: 1px solid #e7ded8;
+  overflow-x: auto;
+}
+#jlms-personal-navigation .jlms-personal-navigation__list {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#jlms-personal-navigation :is(.jlms-personal-navigation__current, .jlms-personal-navigation__link) {
+  display: block;
+  padding: .7rem .95rem;
+  border-bottom: 2px solid transparent;
+  color: #65595e;
+  font-size: .88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#jlms-personal-navigation .jlms-personal-navigation__current {
+  border-color: #b78e63;
+  color: #632b3a;
+  font-weight: 700;
+}
+#jlms-personal-navigation .jlms-personal-navigation__link:hover { color: #632b3a; }
+#jlms-dashboard-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#jlms-dashboard-summary > .jlms-my-course {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+}
+#jlms-dashboard-summary h2 { margin: 0; font-size: 1.25rem; }
+#jlms-dashboard-summary a, #jlms-dashboard-resume {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  margin-top: auto;
+  border: 1px solid #632b3a;
+  border-radius: 5px;
+  background: #632b3a;
+  color: #fff;
+  padding: .55rem .85rem;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+#jlms-dashboard-summary a:hover, #jlms-dashboard-resume:hover { background: #4c202d; }
+#jlms-dashboard-summary .jlms-summary-stats {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+}
+#jlms-dashboard-summary .jlms-summary-stats > div {
+  min-width: 0;
+  border-left: 2px solid #d4bd99;
+  padding-left: .55rem;
+}
+#jlms-dashboard-summary .jlms-summary-stats dt { color: #776c70; font-size: .72rem; }
+#jlms-dashboard-summary .jlms-summary-stats dd {
+  margin: .1rem 0 0;
+  color: #302126;
+  font: 500 1.5rem/1.1 Georgia, "Times New Roman", serif;
+}
+#jlms-dashboard-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem 1rem;
+  border: 1px solid #e7ded8;
+  border-left: 4px solid #b78e63;
+  border-radius: 9px;
+  background: #fff;
+  padding: 1.2rem 1.35rem;
+}
+#jlms-dashboard-latest h2, #jlms-dashboard-latest p { margin: 0; }
+#jlms-dashboard-latest h2 { grid-column: 1 / -1; font-size: 1.45rem; }
+#jlms-dashboard-latest p { color: #6b6064; }
+#jlms-dashboard-latest #jlms-dashboard-resume { grid-column: 2; grid-row: 2 / span 2; }
+#jlms-dashboard-catalog, #jlms-dashboard-catalog:hover {
+  display: inline-block;
+  margin-block: 1rem;
+  color: #632b3a;
+  font-weight: 700;
+}
+#jlms-dashboard .jlms-dashboard-group { margin-block: 2rem; }
+#jlms-dashboard .jlms-dashboard-group > h2 { margin-bottom: 1rem; font-size: 1.65rem; }
+#jlms-dashboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-block: 1rem 1.4rem;
+  border: 1px solid #e7ded8;
+  border-radius: 9px;
+  background: #fff;
+  padding: 1rem;
+}
+#jlms-dashboard-filters label { color: #51464a; font-size: .8rem; font-weight: 700; }
+#jlms-dashboard-filters :is(select, input, button) {
+  min-height: 2.65rem;
+  border: 1px solid #d9d0ca;
+  border-radius: 6px;
+  background: #fff;
+  color: #30272c;
+  padding: .5rem .7rem;
+}
+#jlms-dashboard-filters button[type="submit"] {
+  border-color: #632b3a;
+  background: #632b3a;
+  color: #fff;
+  font-weight: 700;
+}
+#jlms-dashboard-pagination, #jlms-pathways-pagination, #jlms-teachers-pagination {
+  margin-block: 1.4rem 2.5rem;
+}
+
+/* Pathways, categories and teacher profiles */
+#jlms-pathways-header, #jlms-teachers-header, #jlms-categories-header, #jlms-category-header {
+  margin-block: 0 1.25rem;
+}
+#jlms-pathways-header h1, #jlms-teachers-header h1,
+#jlms-categories-header h1, #jlms-category-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+#jlms-pathways .jlms-pathway-card__cover,
+#jlms-teachers .jlms-teacher-card__cover {
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, #432b35, #b18b56);
+}
+#jlms-pathways .jlms-pathway-card__cover img,
+#jlms-teachers .jlms-teacher-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#jlms-pathways .jlms-pathway-card__content,
+#jlms-teachers .jlms-teacher-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1rem 1.15rem 1.2rem;
+}
+#jlms-pathways .jlms-pathway-card__category {
+  margin: 0;
+  color: #795b32;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#jlms-pathways .jlms-pathway-card__title,
+#jlms-teachers .jlms-teacher-card__title {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+#jlms-pathways .jlms-pathway-card__title a,
+#jlms-teachers .jlms-teacher-card__title a { color: #302126; text-decoration: none; }
+#jlms-pathways .jlms-pathway-card__summary,
+#jlms-teachers .jlms-teacher-card__summary { margin: 0; color: #665b5f; }
+#jlms-pathway-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 0 2rem;
+  border-radius: 10px;
+  background: #632b3a;
+  color: #fff;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+#jlms-pathway-header h1 { margin: 0 0 .75rem; color: #fff; font-size: clamp(2rem, 4vw, 2.8rem); }
+#jlms-pathway-header :is(p, a, label) { color: #f0e5db; }
+#jlms-pathway-cover { grid-column: 2; grid-row: 1 / span 3; overflow: hidden; border-radius: 8px; }
+#jlms-pathway-cover img { display: block; width: 100%; height: auto; object-fit: cover; }
+#jlms-pathway-progress, #jlms-pathway-course-progress-0 { accent-color: #d1b077; }
+#jlms-pathway-sequence { margin-block: 2rem; }
+#jlms-pathway-courses {
+  display: grid;
+  gap: .9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#jlms-pathway-courses .jlms-pathway-timeline__card {
+  padding: 1.1rem 1.25rem;
+}
+#jlms-pathway-courses .jlms-pathway-timeline__step {
+  margin: 0 0 .35rem;
+  color: #795b32;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#jlms-pathway-courses .jlms-pathway-timeline__title { margin: 0; font-size: 1.25rem; }
+#jlms-pathway-courses .jlms-pathway-timeline__title a { color: #302126; text-decoration: none; }
+#jlms-pathway-courses .jlms-pathway-timeline__summary { color: #665b5f; }
+#jlms-teacher-profile > h1 { margin-block: 0 1rem; font-size: clamp(2rem, 4vw, 2.8rem); }
+#jlms-teacher-profile > img {
+  float: right;
+  width: min(13rem, 33%);
+  aspect-ratio: 1;
+  margin: 0 0 1rem 1.5rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 5px 20px rgba(40, 25, 28, .12);
+  object-fit: cover;
+}
+#jlms-teacher-presentation { max-width: 72ch; line-height: 1.7; }
+#jlms-teacher-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1rem; max-width: 48rem; }
+#jlms-teacher-fields dt { color: #6d6266; font-weight: 700; }
+#jlms-teacher-fields dd { margin: 0; }
+#jlms-teacher-courses { padding-left: 1.2rem; }
+#jlms-teacher-courses li { padding-block: .45rem; }
+
+/* Category catalog filters keep the component's existing fields and query parameters. */
+#jlms-category-catalog-filters {
+  display: block;
+  margin-block: 1rem 1.5rem;
+  border: 1px solid #e7ded8;
+  border-radius: 8px;
+  background: #fff;
+  padding: 1rem;
+}
+#jlms-category-catalog-filters > input[type="hidden"] { display: none; }
+#jlms-category-catalog-filters > label {
+  display: block;
+  margin-block: .55rem .25rem;
+  color: #51464a;
+  font-size: .78rem;
+  font-weight: 700;
+}
+#jlms-category-catalog-filters > :is(input:not([type="hidden"]), select) {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 2.65rem;
+  border: 1px solid #d9d0ca;
+  border-radius: 6px;
+  background: #fff;
+  color: #30272c;
+  padding: .5rem .7rem;
+}
+#jlms-category-catalog-filters > button[type="submit"] {
+  min-height: 2.65rem;
+  margin-top: .9rem;
+  border: 1px solid #632b3a;
+  border-radius: 5px;
+  background: #632b3a;
+  color: #fff;
+  padding: .55rem .9rem;
+  font-weight: 700;
+}
+#jlms-category-clear-filters { margin-block: 0 1rem; }
+#jlms-category-clear-filters a { color: #632b3a; }
+#jlms-preferences-view form {
+  max-width: 52rem;
+  border: 1px solid #e7ded8;
+  border-radius: 9px;
+  background: #fff;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+#jlms-preferences-view form :is(fieldset, .control-group) { margin-block: 1rem; }
+#jlms-preferences-view form :is(input, select, textarea, button) { accent-color: #632b3a; }
+#jlms-quiz-header h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 2.7rem); }
+#jlms-quiz-rules, #jlms-quiz-result, #jlms-quiz-history {
+  margin-block: 1rem;
+  border: 1px solid #e7ded8;
+  border-radius: 9px;
+  background: #fff;
+  padding: 1rem 1.2rem;
+}
+#jlms-quiz-timer {
+  position: sticky;
+  top: .5rem;
+  z-index: 2;
+  width: max-content;
+  margin-inline-start: auto;
+  border: 1px solid #e7ded8;
+  border-radius: 99px;
+  background: #fff;
+  padding: .45rem .8rem;
+  color: #632b3a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 48rem) {
+  #jlms-dashboard-summary { grid-template-columns: minmax(0, 1fr); }
+  #jlms-dashboard-latest { grid-template-columns: minmax(0, 1fr); }
+  #jlms-dashboard-latest #jlms-dashboard-resume { grid-column: 1; grid-row: auto; }
+  #jlms-pathway-header { grid-template-columns: minmax(0, 1fr); }
+  #jlms-pathway-cover { grid-column: 1; grid-row: auto; }
+  #jlms-teacher-profile > img { width: min(9rem, 38%); }
+}

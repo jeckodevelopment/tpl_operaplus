@@ -4,6 +4,12 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.3.0-rc.3] — correzioni catalogo, scheda e aula
+
+- Rimosso il copy editoriale aggiunto al catalogo: titolo e link usano le stringhe native di JD Learn/Joomla; riepiloghi e descrizioni provengono esclusivamente dai contenuti configurati in Joomla.
+- Copertina della scheda corso resa interamente visibile senza ritaglio e separata dal testo descrittivo.
+- Griglie della scheda corso e dell’aula rese esplicite con priorità rispetto agli stili legacy; il syllabus resta nella colonna laterale su desktop e si dispone sopra la lezione su mobile.
+
 ## [2.3.0-rc.2] — correzioni JD Learn
 
 - Corretto il catalogo: intestazione editoriale, numero dei corsi, card compatte e filtri in accordion chiuso per default con griglia ordinata all’apertura.

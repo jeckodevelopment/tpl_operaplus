@@ -31,15 +31,37 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
       Text::_('COM_JLMS_CATALOG_RETRY') ?></a>
  </div>
  <?php else : ?>
-     <?php if ($this->showFilters) : ?>
- <details id="op-jlms-course-filter-panel" class="op-jdlearn-filters"<?= $opJlmsFiltersOpen ? ' open' : '' ?>>
-  <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
- <form id="jlms-catalog-filters" method="get" action="<?=
+<?php if ($this->showFilters || $this->showOrder) : ?>
+<form id="jlms-catalog-filters" method="get" action="<?=
      Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
             <?php if ($this->categoryId) :
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>
+<div id="jlms-catalog-toolbar">
+ <p id="jlms-catalog-results-count"><strong><?= (int) $this->pagination->getTotal() ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>
+            <?php if ($this->showOrder) : ?>
+  <label for="jlms-catalog-order"><?= Text::_('COM_JLMS_CATALOG_ORDER') ?></label>
+  <select id="jlms-catalog-order" name="filter[order]"><option value="editorial"<?=
+      $this->order === 'editorial' ? ' selected' : '' ?>><?=
+      Text::_('COM_JLMS_CATALOG_ORDER_EDITORIAL') ?></option><option value="recent"<?=
+      $this->order === 'recent' ? ' selected' : '' ?>><?=
+      Text::_('COM_JLMS_CATALOG_ORDER_RECENT') ?></option><option value="title"<?=
+      $this->order === 'title' ? ' selected' : '' ?>><?=
+      Text::_('COM_JLMS_CATALOG_ORDER_TITLE') ?></option><option value="duration"<?=
+      $this->order === 'duration' ? ' selected' : '' ?>><?=
+      Text::_('COM_JLMS_CATALOG_ORDER_DURATION') ?></option><option value="published"<?=
+      $this->order === 'published' ? ' selected' : '' ?>><?=
+      Text::_('COM_JLMS_CATALOG_ORDER_PUBLISHED') ?></option></select>
+            <?php endif; ?>
+ <?php if ($this->showOrder) : ?>
+  <button id="jlms-catalog-sort-submit" type="submit"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button>
+ <?php endif; ?>
+</div>
+<?php if ($this->showFilters) : ?>
+ <details id="op-jlms-course-filter-panel" class="op-jdlearn-filters"<?= $opJlmsFiltersOpen ? ' open' : '' ?>>
+  <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
+  <div id="jlms-catalog-filter-fields">
             <?php if ($this->showCategory) : ?>
   <label for="jlms-catalog-category"><?= Text::_('COM_JLMS_CATALOG_CATEGORY') ?></label>
   <select id="jlms-catalog-category" name="filter[category_id]">
@@ -58,20 +80,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     name="filter[search]"
     value="<?= $this->escape($this->search) ?>"
     maxlength="100">
-            <?php if ($this->showOrder) : ?>
-  <label for="jlms-catalog-order"><?= Text::_('COM_JLMS_CATALOG_ORDER') ?></label>
-  <select id="jlms-catalog-order" name="filter[order]"><option value="editorial"<?=
-      $this->order === 'editorial' ? ' selected' : '' ?>><?=
-      Text::_('COM_JLMS_CATALOG_ORDER_EDITORIAL') ?></option><option value="recent"<?=
-      $this->order === 'recent' ? ' selected' : '' ?>><?=
-      Text::_('COM_JLMS_CATALOG_ORDER_RECENT') ?></option><option value="title"<?=
-      $this->order === 'title' ? ' selected' : '' ?>><?=
-      Text::_('COM_JLMS_CATALOG_ORDER_TITLE') ?></option><option value="duration"<?=
-      $this->order === 'duration' ? ' selected' : '' ?>><?=
-      Text::_('COM_JLMS_CATALOG_ORDER_DURATION') ?></option><option value="published"<?=
-      $this->order === 'published' ? ' selected' : '' ?>><?=
-      Text::_('COM_JLMS_CATALOG_ORDER_PUBLISHED') ?></option></select>
-            <?php endif; ?>
+
   <label for="jlms-catalog-tag"><?= Text::_('COM_JLMS_CATALOG_TAG') ?></label>
   <select id="jlms-catalog-tag" name="filter[tag_id]"><option value="0"><?=
        Text::_('COM_JLMS_CATALOG_ALL_TAGS') ?></option><?php foreach ($this->tags as $tag) :
@@ -121,9 +130,15 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     ?><option value="<?= (int) $pathway->id ?>"<?= $this->pathwayId === (int) $pathway->id ? ' selected'
             : '' ?>><?= $this->escape($pathway->title) ?></option><?php
        endforeach; ?></select>
-  <button type="submit"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button>
- </form>
+
+   <?php if (!$this->showOrder) : ?>  <button type="submit"><?= Text::_('COM_JLMS_CATALOG_APPLY') ?></button><?php endif; ?>
+  </div>
  </details>
+<?php endif; ?>
+<?php if ($this->showFilters || $this->showOrder) : ?>
+</form>
+<?php endif; ?>
+
      <?php endif; ?>
      <?php if ($this->categoryId) :
             ?><p id="jlms-category-filter"><?= Text::_('COM_JLMS_CATEGORY_FILTER_ACTIVE') ?> <a href="<?=

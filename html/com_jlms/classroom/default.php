@@ -11,8 +11,8 @@ $selected = $item['lesson'];
 $completionRule = (string) ($selected->completion_rule
     ?? ((string) ($selected->kind ?? '') === 'video' ? 'video_coverage' : 'manual'));
 $materialRegions = [
-    'course' => 'jlms-classroom-course-materials',
     'lesson' => 'jlms-lesson-resources',
+    'course' => 'jlms-classroom-course-materials',
 ];
 $inlineMimeTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 $orderedLessons = array_values($item['outline']);

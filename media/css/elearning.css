@@ -94,6 +94,23 @@
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__teachers,
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__meta,
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__learning-state { color: #71676a; font-size: .82rem; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__teacher {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-inline-start: .3rem;
+  color: #632b3a;
+  font-weight: 600;
+  text-decoration: none;
+}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__teacher:hover { text-decoration: underline; }
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__teacher img {
+  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__action,
 #jlms-course :is(.btn-primary, #jlms-course-login, #jlms-course-resume) {
   display: inline-flex;
@@ -245,7 +262,29 @@
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 1rem; align-items: start;
   border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1rem;
 }
-#jlms-course-teachers .jlms-course-teacher img { grid-row: span 3; width: 4.5rem; border-radius: 50%; }
+#jlms-course-teachers .jlms-course-teacher {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+}
+#jlms-course-teachers .jlms-course-teacher img {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#jlms-course-teachers .jlms-course-teacher h3 {
+  grid-column: 2;
+  margin: 0;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+#jlms-course-teachers .jlms-course-teacher h3 a { color: #632b3a; }
+#jlms-course-teachers .jlms-course-teacher:not(:has(img)) h3 { grid-column: 1 / -1; }
 
 /* Classroom */
 #jlms-classroom-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-block: 0 1rem; }

@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.7] — catalogo e materiali dell’aula
+
+- Porta ordinamento e conteggio dei risultati nella barra sopra i filtri; resta un accordion compatto e usa esclusivamente le stringhe e i dati di Joomla/JD Learn.
+- Rende più coerenti proporzioni delle copertine, spaziatura e gerarchia delle schede corso con il mockup.
+- Mostra prima i materiali della lezione e poi quelli del corso nell’aula.
+
+
 ## [2.3.0-rc.6] — ordine delle colonne nell’aula
 
 - Assegna esplicitamente le aree della griglia dell’aula con direzione sinistra-destra: contenuto della lezione a sinistra e syllabus a destra; su mobile il syllabus precede il contenuto.

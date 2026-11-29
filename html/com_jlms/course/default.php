@@ -132,6 +132,63 @@ foreach ([1, 2, 3] as $position) {
  <?php if (trim($fieldOutput[3]) !== '') :
         ?><div id="jlms-course-fields-after-content" class="jlms-course-fields"><?= $fieldOutput[3] ?></div><?php
  endif; ?>
+<section id="jlms-course-outline"><h2><?= Text::_('COM_JLMS_CURRICULUM') ?></h2>
+ <?php $moduleIndex = 0; foreach ($this->item['modules'] as $module) : ?>
+  <details id="jlms-module-<?=
+      (int) $module->id ?>" class="jlms-module"<?=
+      $moduleIndex++ === 0 ? ' open' : '' ?>><summary class="jlms-module__summary"><h3 class="jlms-module__title"><?=
+      $this->escape($module->title) ?></h3></summary>
+   <ol class="jlms-module__lessons"><?php foreach ($this->item['lessons'][(int) $module->id] ?? [] as $lesson) :
+        $lessonRequirementLabel = Text::_($lesson->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL');
+        $canPreviewLesson = !empty($this->item['public_previews'])
+            && (string) $lesson->kind === 'text'
+            && (int) $lesson->preview === 1;
+        $lessonPreviewUrl = Route::_(
+            'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $course->id
+                . '&lesson_id=' . (int) $lesson->id
+        );
+        ?>
+    <li id="jlms-lesson-<?= (int) $lesson->id ?>" class="jlms-lesson">
+    <span class="jlms-lesson__title"><?= $this->escape($lesson->title) ?></span>
+    <span class="jlms-lesson__requirement"><?= $lessonRequirementLabel ?></span><?php if ($canPreviewLesson) :
+        ?> <a class="jlms-lesson__public-preview" href="<?= $lessonPreviewUrl ?>"><?= $previewActionLabel ?></a><?php
+                                           endif; ?></li>
+                                    <?php endforeach; ?></ol>
+  </details>
+ <?php endforeach; ?></section>
+<?php if (!empty($this->item['public_materials']['items'])) :
+    ?><section id="jlms-course-materials"><h2><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></h2>
+ <ul class="jlms-material-list"><?php foreach ($this->item['public_materials']['items'] as $material) :
+        $materialPreviewUrl = Route::_(
+            'index.php?option=com_jlms&task=attachment.publicpreview&format=raw&course_id='
+            . (int) $course->id . '&id=' . (int) $material->id
+        );
+        ?><li id="jlms-material-<?= (int) $material->id ?>" class="jlms-material">
+  <span class="jlms-material__title"><?= $this->escape($material->title) ?></span>
+        <?php if (trim((string) $material->description) !== '') :
+            ?><p class="jlms-material__meta"><?= nl2br($this->escape($material->description)) ?></p><?php
+        endif; ?>
+  <span class="jlms-material__meta"><?=
+      $this->escape($material->original_name) ?> · <?=
+      $this->escape($material->mime_type) ?> · <?=
+      number_format((int) $material->byte_size / 1048576, 2) ?> MiB</span>
+  <a class="jlms-material__action" href="<?= $materialPreviewUrl ?>"><?= $materialActionLabel ?></a>
+ </li>
+                                <?php endforeach; ?></ul>
+    <?php if ($hasPreviousMaterialPage || $hasNextMaterialPage) :
+        ?><nav aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>">
+        <?php if ($hasPreviousMaterialPage) :
+            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
+    '&course_material_page=' . ($this->item['public_materials']['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a><?php
+        endif; ?>
+        <?php if ($hasNextMaterialPage) :
+            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
+    '&course_material_page=' . ($this->item['public_materials']['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
+        endif; ?>
+ </nav>
+    <?php endif; ?></section><?php
+endif; ?>
+
  </div>
  <div id="jlms-course-sidebar" class="jlms-course-sidebar"><div class="jlms-course-sidebar__inner">
  <?php if (!empty($presentation['difficulty']) || !empty($presentation['estimated_minutes'])) : ?>
@@ -188,9 +245,7 @@ foreach ([1, 2, 3] as $position) {
                                                               <?php elseif ($this->hasContentAccess) :
                                                                     ?><p><?= $pendingLabel ?></p><?php
                                                               endif; ?></aside>
- </div></div>
- <div id="jlms-course-supplemental" class="jlms-course-supplemental">
- <?php if (!empty($this->item['teachers'])) :
+<?php if (!empty($this->item['teachers'])) :
         ?><section id="jlms-course-teachers"><h2><?= Text::_('COM_JLMS_TEACHERS') ?></h2>
         <?php foreach ($this->item['teachers'] as $teacher) :
             ?><article id="jlms-course-teacher-<?=
@@ -208,6 +263,9 @@ foreach ([1, 2, 3] as $position) {
     endif; ?></article><?php
         endforeach; ?></section><?php
  endif; ?>
+ 
+ </div></div>
+ <div id="jlms-course-supplemental" class="jlms-course-supplemental">
  <?php if (!empty($this->item['calendar'])) :
         $calendar = $this->item['calendar']; ?>
  <section id="jlms-course-calendar"><h2><?=
@@ -245,62 +303,7 @@ foreach ([1, 2, 3] as $position) {
         <?php endif; ?>
  </section>
  <?php endif; ?>
- <section id="jlms-course-outline"><h2><?= Text::_('COM_JLMS_CURRICULUM') ?></h2>
- <?php $moduleIndex = 0; foreach ($this->item['modules'] as $module) : ?>
-  <details id="jlms-module-<?=
-      (int) $module->id ?>" class="jlms-module"<?=
-      $moduleIndex++ === 0 ? ' open' : '' ?>><summary class="jlms-module__summary"><h3 class="jlms-module__title"><?=
-      $this->escape($module->title) ?></h3></summary>
-   <ol class="jlms-module__lessons"><?php foreach ($this->item['lessons'][(int) $module->id] ?? [] as $lesson) :
-        $lessonRequirementLabel = Text::_($lesson->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL');
-        $canPreviewLesson = !empty($this->item['public_previews'])
-            && (string) $lesson->kind === 'text'
-            && (int) $lesson->preview === 1;
-        $lessonPreviewUrl = Route::_(
-            'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $course->id
-                . '&lesson_id=' . (int) $lesson->id
-        );
-        ?>
-    <li id="jlms-lesson-<?= (int) $lesson->id ?>" class="jlms-lesson">
-    <span class="jlms-lesson__title"><?= $this->escape($lesson->title) ?></span>
-    <span class="jlms-lesson__requirement"><?= $lessonRequirementLabel ?></span><?php if ($canPreviewLesson) :
-        ?> <a class="jlms-lesson__public-preview" href="<?= $lessonPreviewUrl ?>"><?= $previewActionLabel ?></a><?php
-                                           endif; ?></li>
-                                    <?php endforeach; ?></ol>
-  </details>
- <?php endforeach; ?></section>
-<?php if (!empty($this->item['public_materials']['items'])) :
-    ?><section id="jlms-course-materials"><h2><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></h2>
- <ul class="jlms-material-list"><?php foreach ($this->item['public_materials']['items'] as $material) :
-        $materialPreviewUrl = Route::_(
-            'index.php?option=com_jlms&task=attachment.publicpreview&format=raw&course_id='
-            . (int) $course->id . '&id=' . (int) $material->id
-        );
-        ?><li id="jlms-material-<?= (int) $material->id ?>" class="jlms-material">
-  <span class="jlms-material__title"><?= $this->escape($material->title) ?></span>
-        <?php if (trim((string) $material->description) !== '') :
-            ?><p class="jlms-material__meta"><?= nl2br($this->escape($material->description)) ?></p><?php
-        endif; ?>
-  <span class="jlms-material__meta"><?=
-      $this->escape($material->original_name) ?> · <?=
-      $this->escape($material->mime_type) ?> · <?=
-      number_format((int) $material->byte_size / 1048576, 2) ?> MiB</span>
-  <a class="jlms-material__action" href="<?= $materialPreviewUrl ?>"><?= $materialActionLabel ?></a>
- </li>
-                                <?php endforeach; ?></ul>
-    <?php if ($hasPreviousMaterialPage || $hasNextMaterialPage) :
-        ?><nav aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>">
-        <?php if ($hasPreviousMaterialPage) :
-            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
-    '&course_material_page=' . ($this->item['public_materials']['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a><?php
-        endif; ?>
-        <?php if ($hasNextMaterialPage) :
-            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
-    '&course_material_page=' . ($this->item['public_materials']['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
-        endif; ?>
- </nav>
-    <?php endif; ?></section><?php
-endif; ?>
+ 
  </div>
 
  </div>

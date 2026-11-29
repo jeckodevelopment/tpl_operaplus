@@ -35,7 +35,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
  <?php else : ?>
      <?php if ($this->showFilters) : ?>
  <details id="op-jlms-course-filter-panel" class="op-jdlearn-filters"<?= $opJlmsFiltersOpen ? ' open' : '' ?>>
-  <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::$('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
+  <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
  <form id="jlms-catalog-filters" method="get" action="<?=
      Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">

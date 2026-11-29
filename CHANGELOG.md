@@ -1,5 +1,10 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.6] — ordine delle colonne nell’aula
+
+- Assegna esplicitamente le aree della griglia dell’aula con direzione sinistra-destra: contenuto della lezione a sinistra e syllabus a destra; su mobile il syllabus precede il contenuto.
+
+
 ## [2.3.0-rc.5] — allineamento strutturale delle viste JD Learn
 
 - La pagina del corso presenta programma e materiali accanto al testo e mantiene i dati del docente nella colonna informativa.

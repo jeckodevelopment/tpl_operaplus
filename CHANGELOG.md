@@ -1,5 +1,10 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.8] — avatar dei docenti nelle viste JD Learn
+
+- Aggiunge le foto del profilo docente accanto ai nomi nelle schede del catalogo.
+- Compatta la sezione docente nella pagina del corso, senza ripetere la biografia già disponibile nel profilo.
+
 ## [2.3.0-rc.7] — catalogo e materiali dell’aula
 
 - Porta ordinamento e conteggio dei risultati nella barra sopra i filtri; resta un accordion compatto e usa esclusivamente le stringhe e i dati di Joomla/JD Learn.

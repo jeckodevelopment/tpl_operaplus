@@ -18,7 +18,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->teacherId > 0
     || $this->pathwayId > 0;
 ?>
-<section id="jlms-courses" class="jlms-catalog">
+<section id="jlms-courses" class="jlms-catalog op-jdlearn-page op-jdlearn-page--courses">
  <header id="jlms-catalog-header"><h1><?=
      Text::_('COM_JLMS_COURSES') ?></h1><a id="jlms-catalog-categories" href="<?=
      Route::_('index.php?option=com_jlms&view=categories') ?>"><?=

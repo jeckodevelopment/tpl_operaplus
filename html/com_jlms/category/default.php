@@ -18,7 +18,7 @@ $hasActiveCategoryFilters = $this->search !== ''
     || $this->order !== 'editorial'
     || $this->layout !== 'grid';
 ?>
-<section id="jlms-category" class="jlms-category" data-category-id="<?= (int) $this->category->id ?>">
+<section id="jlms-category" class="jlms-category op-jdlearn-page op-jdlearn-page--category" data-category-id="<?= (int) $this->category->id ?>">
  <header id="jlms-category-header">
    <h1 id="jlms-category-title"><?= $this->escape($this->category->title) ?></h1></header>
  <div id="jlms-category-description"><?= (string) ($this->category->description ?? '') ?></div>

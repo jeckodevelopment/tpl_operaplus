@@ -1,4 +1,24 @@
 /* Opera+ presentation layer for JD Learn. Loaded only on com_jlms pages. */
+.op-jdlearn-page {
+  --jlms-color-primary: #632b3a;
+  --jlms-color-text: #30272c;
+  --jlms-color-surface: #fff;
+  --jlms-content-width: 100%;
+  --jlms-radius: 10px;
+  color-scheme: light;
+  color: var(--jlms-color-text);
+  font-family: inherit;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.op-jdlearn-page :where(h1, h2, h3, h4) {
+  color: #302126;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+.op-jdlearn-page a { text-underline-offset: .2em; }
+.op-jdlearn-page :focus-visible { outline: 3px solid #8c6a3e; outline-offset: 3px; }
+
 :where(
   #jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard,
   #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,

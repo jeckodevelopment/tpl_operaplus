@@ -15,21 +15,14 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->available === '1'
     || $this->teacherId > 0
     || $this->pathwayId > 0;
-$courseCount = (int) ($this->pagination->total ?? count($this->items));
 ?>
 <section id="jlms-courses" class="jlms-catalog op-jdlearn-page op-jdlearn-page--courses">
- <header id="jlms-catalog-header">
-  <div class="op-jdlearn-catalog-intro">
-   <p class="op-jdlearn-catalog-kicker"><?= Text::_('TPL_OPERAPLUS_JDLEARN_CATALOG_KICKER') ?></p>
-   <h1><?= Text::_('TPL_OPERAPLUS_JDLEARN_CATALOG_TITLE') ?></h1>
-   <p class="op-jdlearn-catalog-lead"><?= Text::_('TPL_OPERAPLUS_JDLEARN_CATALOG_INTRO') ?></p>
-  </div>
-  <nav class="op-jdlearn-catalog-links" aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
+ <header id="jlms-catalog-header"><h1><?= Text::_('COM_JLMS_COURSES') ?></h1>
+  <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
    <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
    <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
   </nav>
  </header>
- <p class="op-jdlearn-catalog-count"><?= Text::sprintf('TPL_OPERAPLUS_JDLEARN_COURSES_COUNT', $courseCount) ?></p>
  <?php if ($this->loadFailed) : ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">
   <p><?= Text::_('COM_JLMS_CATALOG_LOAD_ERROR') ?></p>

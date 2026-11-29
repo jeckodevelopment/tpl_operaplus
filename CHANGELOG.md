@@ -4,6 +4,12 @@ Cronologia delle modifiche al template, dalla versione più recente alla meno re
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).
 
+## [2.3.0-rc.2] — correzioni JD Learn
+
+- Corretto il catalogo: intestazione editoriale, numero dei corsi, card compatte e filtri in accordion chiuso per default con griglia ordinata all’apertura.
+- Ricostruito l’hero della scheda corso con titolo e presentazione affiancati alla copertina; layout contenuti/informazioni e aula con griglie esplicite e float legacy neutralizzati.
+- Aggiunto il fallback del template per `completion_rule` assente nel DTO delle versioni di JD Learn presenti su staging.
+
 ## [2.3.0-rc.1] — release candidate
 
 - Area corsi Opera+: stile coerente con il tema Standard per catalogo, scheda, aula e viste correlate.

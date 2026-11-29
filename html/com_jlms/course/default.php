@@ -88,6 +88,8 @@ foreach ([1, 2, 3] as $position) {
 }
 ?>
 <article id="jlms-course" class="jlms-course op-jdlearn-page op-jdlearn-page--course" data-course-id="<?= (int) $course->id ?>">
+ <section class="op-jdlearn-course-hero<?= empty($presentation['image']) ? ' op-jdlearn-course-hero--no-art' : '' ?>" aria-labelledby="jlms-course-title">
+  <div class="op-jdlearn-course-hero__copy">
  <header id="jlms-course-header"><h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
   <a id="jlms-course-category" href="<?=
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
@@ -97,10 +99,6 @@ foreach ([1, 2, 3] as $position) {
         ?><div id="jlms-course-fields-after-title" class="jlms-course-fields"><?=
             $fieldOutput[1] /* Prepared and rendered by native com_fields layouts. */ ?></div><?php
  endif; ?>
- <?php if (!empty($presentation['image'])) : ?>
- <div id="jlms-course-cover" class="jlms-course-cover"><img src="<?= $coverImageSrc ?>"
-    alt="<?= $this->escape($presentation['image_alt']) ?>" loading="lazy" decoding="async"></div>
- <?php endif; ?>
  <?php if (trim($fieldOutput[2]) !== '') :
         ?><div id="jlms-course-fields-before-content" class="jlms-course-fields"><?= $fieldOutput[2] ?></div><?php
  endif; ?>
@@ -109,6 +107,12 @@ foreach ([1, 2, 3] as $position) {
      Text::_('COM_JLMS_COURSE_PRESENTATION') ?></h2><p><?=
      nl2br($this->escape((string) $course->summary)) ?></p></section>
  <?php endif; ?>
+  </div>
+  <?php if (!empty($presentation['image'])) : ?>
+ <div id="jlms-course-cover" class="jlms-course-cover"><img src="<?= $coverImageSrc ?>"
+    alt="<?= $this->escape($presentation['image_alt']) ?>" loading="lazy" decoding="async"></div>
+ <?php endif; ?>
+ </section>
  <div id="jlms-course-layout" class="jlms-course-layout">
 
  <div id="jlms-course-main" class="jlms-course-main">

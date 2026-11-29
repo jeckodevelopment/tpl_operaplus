@@ -52,6 +52,8 @@
   outline-offset: 3px;
 }
 
+:is(#jlms-courses, #jlms-course, #jlms-classroom) { max-width: 78rem; margin-inline: auto; }
+
 /* Catalog */
 #jlms-courses, #jlms-course, #jlms-classroom, #jlms-dashboard,
 #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
@@ -69,6 +71,7 @@
   margin-block: 0 1.25rem;
 }
 #jlms-catalog-header h1 {
+  max-width: 24ch;
   margin: 0;
   max-width: 18ch;
   font-size: clamp(2rem, 4vw, 2.9rem);
@@ -82,11 +85,10 @@
   font-weight: 650;
 }
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-grid:not(.jlms-course-grid--list) {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.4rem);
 }
-:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card {
-  overflow: hidden;
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden;
   border: 1px solid #e5ddd7;
   border-radius: 10px;
   background: #fff;
@@ -99,16 +101,12 @@
   box-shadow: 0 14px 32px rgba(40, 25, 28, .1);
 }
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover {
-  aspect-ratio: 5 / 3;
+  height: 10.5rem; flex: 0 0 10.5rem; overflow: hidden;
   background: linear-gradient(135deg, #38212b, #9c764e);
 }
-:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+:is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__cover-placeholder {
-  background: linear-gradient(135deg, #432b35, #b18b56);
+  display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #432b35, #b18b56);
 }
 :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-card__content {
   display: flex;
@@ -199,93 +197,90 @@
 .op-jdlearn-filters[open] .op-jdlearn-filters__summary::after { transform: rotate(225deg); }
 .op-jdlearn-filters__label { font-weight: 700; }
 #jlms-catalog-filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: .55rem .85rem;
-  margin: 0;
-  padding: 0 1rem 1rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, auto);
+  align-items: end; gap: .35rem .85rem; margin: 0; padding: 0 1rem 1rem;
 }
 #jlms-catalog-filters > input[type="hidden"] { display: none; }
-#jlms-catalog-filters > label { align-self: end; color: #50464a; font-size: .78rem; font-weight: 700; }
+#jlms-catalog-filters > label { display: block; align-self: end; margin: 0; color: #50464a; font-size: .78rem; font-weight: 700; }
 #jlms-catalog-filters > :is(input:not([type="hidden"]):not([type="checkbox"]), select) {
-  width: 100%; min-width: 0; min-height: 2.7rem;
-  border: 1px solid #d9d0ca; border-radius: 6px; background: #fff;
-  color: #30272c; padding: .55rem .7rem;
+  display: block; width: 100%; min-width: 0; min-height: 2.55rem;
+  border: 1px solid #d9d0ca; border-radius: 6px; background: #fff; color: #30272c; padding: .5rem .7rem;
 }
 #jlms-catalog-filters > :is(input, select, button):focus-visible { outline: 3px solid #8c6a3e; outline-offset: 2px; }
-#jlms-catalog-filters label[for="jlms-catalog-category"], #jlms-catalog-filters #jlms-catalog-category { grid-column: 1; }
-#jlms-catalog-filters label[for="jlms-catalog-search"], #jlms-catalog-filters #jlms-catalog-search { grid-column: 2; }
-#jlms-catalog-filters label[for="jlms-catalog-order"], #jlms-catalog-filters #jlms-catalog-order { grid-column: 3; }
-#jlms-catalog-filters label[for="jlms-catalog-tag"], #jlms-catalog-filters #jlms-catalog-tag { grid-column: 4; }
-#jlms-catalog-filters label[for="jlms-catalog-difficulty"], #jlms-catalog-filters #jlms-catalog-difficulty { grid-column: 1; }
-#jlms-catalog-filters label[for="jlms-catalog-duration"], #jlms-catalog-filters #jlms-catalog-duration { grid-column: 2; }
-#jlms-catalog-filters label[for="jlms-catalog-available"] { grid-column: 3; }
-#jlms-catalog-filters #jlms-catalog-available { grid-column: 3; justify-self: start; width: 1.1rem; height: 1.1rem; accent-color: #632b3a; }
-#jlms-catalog-filters label[for="jlms-catalog-layout"], #jlms-catalog-filters #jlms-catalog-layout { grid-column: 4; }
-#jlms-catalog-filters label[for="jlms-catalog-teacher"], #jlms-catalog-filters #jlms-catalog-teacher { grid-column: 1; }
-#jlms-catalog-filters label[for="jlms-catalog-pathway"], #jlms-catalog-filters #jlms-catalog-pathway { grid-column: 2; }
+#jlms-catalog-filters label[for="jlms-catalog-category"] { grid-area: 1 / 1; }
+#jlms-catalog-filters #jlms-catalog-category { grid-area: 2 / 1; }
+#jlms-catalog-filters label[for="jlms-catalog-search"] { grid-area: 1 / 2; }
+#jlms-catalog-filters #jlms-catalog-search { grid-area: 2 / 2; }
+#jlms-catalog-filters label[for="jlms-catalog-order"] { grid-area: 1 / 3; }
+#jlms-catalog-filters #jlms-catalog-order { grid-area: 2 / 3; }
+#jlms-catalog-filters label[for="jlms-catalog-tag"] { grid-area: 1 / 4; }
+#jlms-catalog-filters #jlms-catalog-tag { grid-area: 2 / 4; }
+#jlms-catalog-filters label[for="jlms-catalog-difficulty"] { grid-area: 3 / 1; }
+#jlms-catalog-filters #jlms-catalog-difficulty { grid-area: 4 / 1; }
+#jlms-catalog-filters label[for="jlms-catalog-duration"] { grid-area: 3 / 2; }
+#jlms-catalog-filters #jlms-catalog-duration { grid-area: 4 / 2; }
+#jlms-catalog-filters label[for="jlms-catalog-available"] { grid-area: 3 / 3; }
+#jlms-catalog-filters #jlms-catalog-available { grid-area: 4 / 3; justify-self: start; width: 1.15rem; height: 1.15rem; }
+#jlms-catalog-filters label[for="jlms-catalog-layout"] { grid-area: 3 / 4; }
+#jlms-catalog-filters #jlms-catalog-layout { grid-area: 4 / 4; }
+#jlms-catalog-filters label[for="jlms-catalog-teacher"] { grid-area: 5 / 1; }
+#jlms-catalog-filters #jlms-catalog-teacher { grid-area: 6 / 1; }
+#jlms-catalog-filters label[for="jlms-catalog-pathway"] { grid-area: 5 / 2; }
+#jlms-catalog-filters #jlms-catalog-pathway { grid-area: 6 / 2; }
 #jlms-catalog-filters > button[type="submit"] {
-  grid-column: 4; grid-row: 6; min-height: 2.7rem;
-  border: 1px solid #632b3a; border-radius: 5px;
-  background: #632b3a; color: #fff; padding: .6rem 1rem; font-weight: 700; cursor: pointer;
+  grid-area: 6 / 4; min-height: 2.55rem; border: 1px solid #632b3a; border-radius: 5px;
+  background: #632b3a; color: #fff; padding: .55rem .9rem; font-weight: 700; cursor: pointer;
 }
 #jlms-catalog-clear-filters { margin: -.4rem 1rem 1.15rem; font-size: .85rem; }
 #jlms-catalog-clear-filters a { color: #632b3a; }
 #jlms-category-filter { margin-block: 1rem; border-left: 3px solid #b78e63; background: #fff; padding: .8rem 1rem; }
 
 /* Course detail */
-#jlms-course-header {
-  margin-block: 0 1.25rem; border-radius: 10px;
-  background: #632b3a; color: #fff; padding: clamp(1.4rem, 4vw, 2.5rem);
+#jlms-course .op-jdlearn-course-hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+  align-items: stretch; overflow: hidden; margin-block: 0 1.7rem; border-radius: 10px; background: #20201d; color: #fff;
 }
-#jlms-course-header :is(h1, a) { color: #fff; }
-#jlms-course-title { max-width: 22ch; margin: 0 0 .75rem; font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.1; }
-#jlms-course-category { color: #f0dfc9 !important; font-size: .85rem; }
-#jlms-course-cover {
-  overflow: hidden; max-height: 28rem; margin-block: 0 1.4rem;
-  border-radius: 10px; background: #3d2931;
-}
-#jlms-course-cover img { display: block; width: 100%; max-height: 28rem; object-fit: cover; }
-#jlms-course-summary, #jlms-course-description,
-#jlms-course-objectives, #jlms-course-audience, #jlms-course-prerequisite-text,
-#jlms-course-outline, #jlms-course-teachers, #jlms-course-calendar,
+#jlms-course .op-jdlearn-course-hero--no-art .op-jdlearn-course-hero__copy { grid-column: 1 / -1; }
+#jlms-course .op-jdlearn-course-hero__copy { min-width: 0; align-self: center; padding: clamp(1.5rem, 4vw, 3.25rem); }
+#jlms-course .op-jdlearn-course-hero__copy :is(h1, h2, a) { color: #fff; }
+#jlms-course-header { margin: 0 0 1rem; border: 0; border-radius: 0; background: transparent; padding: 0; }
+#jlms-course-title { max-width: 15ch; margin: 0 0 .75rem; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.1; }
+#jlms-course-category { display: inline-block; margin-top: .2rem; color: #d9bd8c !important; font-size: .85rem; }
+#jlms-course-fields-after-title { margin-block: .75rem; }
+#jlms-course-cover { min-width: 0; min-height: 23rem; height: 100%; margin: 0; overflow: hidden; background: #171316; }
+#jlms-course-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#jlms-course-summary, #jlms-course-description, #jlms-course-objectives, #jlms-course-audience,
+#jlms-course-prerequisite-text, #jlms-course-outline, #jlms-course-teachers, #jlms-course-calendar,
 #jlms-course-completion, #jlms-course-supplemental > section { margin-block: 1.25rem; }
-#jlms-course-summary {
-  border: 1px solid #e8e0d9; border-radius: 9px; background: #fff;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-}
+#jlms-course-summary { margin: 1rem 0 0; border: 0; background: transparent; padding: 0; }
+#jlms-course-summary h2 { color: #d9bd8c !important; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+#jlms-course-summary p { max-width: 58ch; margin: 0; color: #f3eee7; font-size: 1.02rem; line-height: 1.65; }
 #jlms-course-layout {
-  grid-template-columns: minmax(0, 2fr) minmax(17rem, .9fr);
-  grid-template-areas: "main sidebar";
-  gap: clamp(1rem, 2.5vw, 2rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  grid-template-areas: "main sidebar"; align-items: start; gap: clamp(1rem, 2.5vw, 2rem);
 }
-#jlms-course-sidebar .jlms-course-sidebar__inner { top: 1.5rem; }
-#jlms-course-facts, #jlms-course-access {
-  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1.15rem;
-}
-#jlms-course-facts h2, #jlms-course-access p:first-child {
-  margin-top: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem;
-}
+#jlms-course-main, #jlms-course-sidebar { float: none !important; min-width: 0; width: auto !important; max-width: 100%; }
+#jlms-course-main { grid-area: main; }
+#jlms-course-sidebar { grid-area: sidebar; }
+#jlms-course-sidebar .jlms-course-sidebar__inner { position: static; }
+#jlms-course-supplemental { clear: both; margin-block: 1.75rem; }
+#jlms-course-facts, #jlms-course-access { border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1.15rem; }
+#jlms-course-facts h2, #jlms-course-access p:first-child { margin-top: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; }
 #jlms-course-access { color: #30272c; }
 #jlms-course-access form { display: grid; gap: .85rem; }
 #jlms-course-access .jlms-course-consent { color: #5b5155; font-size: .88rem; }
 #jlms-course-access :is(.btn, a) { max-width: 100%; }
-#jlms-course-outline .jlms-module {
-  margin-block: .75rem; border: 1px solid #e7ded8; border-radius: 8px; background: #fff;
-}
+#jlms-course-outline .jlms-module { margin-block: .75rem; border: 1px solid #e7ded8; border-radius: 8px; background: #fff; }
 #jlms-course-outline .jlms-module__summary { padding: 1rem 1.1rem; color: #302126; }
 #jlms-course-outline .jlms-module__lessons { padding-bottom: 1rem; }
 #jlms-course-teachers .jlms-course-teacher {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 1rem;
-  align-items: start; border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1rem;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 1rem; align-items: start;
+  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: 1rem;
 }
 #jlms-course-teachers .jlms-course-teacher img { grid-row: span 3; width: 4.5rem; border-radius: 50%; }
 
 /* Classroom */
-#jlms-classroom-header {
-  display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-block: 0 1rem;
-}
+#jlms-classroom-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-block: 0 1rem; }
 #jlms-classroom-header h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
 #jlms-classroom-dashboard { flex: 0 0 auto; color: #632b3a; font-size: .85rem; }
 #jlms-classroom-teachers { color: #6e6266; font-size: .88rem; }
@@ -296,18 +291,15 @@
 #jlms-learning-progress label { font-size: .8rem; font-weight: 700; }
 #jlms-progress-meter { flex: 1; height: .55rem; accent-color: #b78e63; }
 #jlms-classroom-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
-  grid-template-areas: "lesson toggle" "lesson outline";
-  align-items: start; gap: .6rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  grid-template-areas: "lesson toggle" "lesson outline"; align-items: start; gap: .6rem 1.25rem;
 }
-#jlms-classroom-outline-toggle { grid-area: toggle; }
+#jlms-classroom-outline-toggle { grid-area: toggle; float: none !important; width: auto !important; }
 #jlms-classroom-outline {
-  grid-area: outline; max-height: min(72vh, 52rem); overflow: auto;
-  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: .3rem .85rem;
+  grid-area: outline; float: none !important; width: auto !important; min-width: 0; max-width: 100%;
+  max-height: min(72vh, 52rem); overflow: auto; border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: .3rem .85rem;
 }
-#jlms-classroom-outline .jlms-classroom-module {
-  margin: 0; border: 0; border-bottom: 1px solid #eee8e3; border-radius: 0; background: transparent;
-}
+#jlms-classroom-outline .jlms-classroom-module { margin: 0; border: 0; border-bottom: 1px solid #eee8e3; border-radius: 0; background: transparent; }
 #jlms-classroom-outline .jlms-classroom-module__summary { padding: .85rem .2rem; color: #302126; cursor: pointer; font-weight: 700; }
 #jlms-classroom-outline .jlms-classroom-module ol { padding-left: 1.35rem; }
 #jlms-classroom-outline .jlms-classroom-lesson { padding-block: .45rem .75rem; color: #70666a; }
@@ -315,28 +307,24 @@
 #jlms-classroom-outline .jlms-classroom-lesson a:hover { color: #632b3a; text-decoration: underline; }
 #jlms-classroom-outline .jlms-classroom-lesson a[aria-current="page"] { color: #632b3a; font-weight: 700; }
 #jlms-lesson-content {
-  grid-area: lesson; min-width: 0; border: 1px solid #e7ded8; border-radius: 9px;
-  background: #fff; padding: clamp(1rem, 2.5vw, 1.5rem);
+  grid-area: lesson; float: none !important; width: auto !important; min-width: 0; max-width: 100%;
+  border: 1px solid #e7ded8; border-radius: 9px; background: #fff; padding: clamp(1rem, 2.5vw, 1.5rem);
 }
 #jlms-lesson-title { margin: 0 0 .5rem; font-size: clamp(1.45rem, 3vw, 2.1rem); }
 #jlms-video-region { margin-block: 1.1rem; }
 #jlms-video-region #jlms-player:not(:empty) { overflow: hidden; border-radius: 7px; background: #171316; }
 #jlms-video-region #jlms-player :is(iframe, video) { width: 100%; height: 100%; }
 #jlms-audio-region audio { accent-color: #632b3a; }
-#jlms-lesson-body { line-height: 1.72; }
+#jlms-lesson-body { max-width: 100%; line-height: 1.72; }
+#jlms-lesson-body :is(img, video, iframe, table) { max-width: 100%; }
 #jlms-lesson-body img { border-radius: 6px; }
 #jlms-material-groups { margin-block: 1.25rem; }
 #jlms-material-groups .jlms-material { border: 1px solid #e7ded8; border-radius: 8px; background: #fff; padding: 1rem; }
-#jlms-lesson-navigation {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.4rem 0;
-}
+#jlms-lesson-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.4rem 0; }
 #jlms-lesson-navigation .jlms-lesson-navigation__link {
-  display: block; height: 100%; border: 1px solid #e7ded8; border-radius: 8px;
-  background: #faf8f5; padding: .85rem; text-decoration: none;
+  display: block; height: 100%; border: 1px solid #e7ded8; border-radius: 8px; background: #faf8f5; padding: .85rem; text-decoration: none;
 }
-#jlms-lesson-navigation .jlms-lesson-navigation__label {
-  display: block; color: #795b32; font-size: .76rem; font-weight: 700; text-transform: uppercase;
-}
+#jlms-lesson-navigation .jlms-lesson-navigation__label { display: block; color: #795b32; font-size: .76rem; font-weight: 700; text-transform: uppercase; }
 
 /* Supporting views share Opera+ card and form treatment without affecting other Joomla pages. */
 :where(#jlms-dashboard, #jlms-pathways, #jlms-pathway, #jlms-categories, #jlms-category,
@@ -364,6 +352,10 @@
   #jlms-catalog-filters > :is(input, select, button) { grid-column: auto !important; grid-row: auto !important; }
   #jlms-catalog-filters > button[type="submit"] { grid-column: 1 / -1 !important; }
   :is(#jlms-courses, #jlms-pathways, #jlms-teachers) .jlms-course-grid:not(.jlms-course-grid--list) { grid-template-columns: minmax(0, 1fr); }
+  #jlms-course .op-jdlearn-course-hero { grid-template-columns: minmax(0, 1fr); }
+  #jlms-course-cover { grid-row: 1; min-height: 14rem; max-height: 18rem; }
+  #jlms-course .op-jdlearn-course-hero__copy { grid-row: 2; }
+  #jlms-course .op-jdlearn-course-hero--no-art .op-jdlearn-course-hero__copy { grid-row: 1; }
   #jlms-course-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sidebar" "main"; }
   #jlms-course-sidebar .jlms-course-sidebar__inner { position: static; }
   #jlms-classroom-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toggle" "outline" "lesson"; }
@@ -373,7 +365,7 @@
   #jlms-lesson-navigation { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 36rem) {
-  #jlms-catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  #jlms-catalog-filters { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(20, auto); }
   #jlms-catalog-filters > button[type="submit"] { grid-column: 1 !important; }
   #jlms-course-header { border-radius: 7px; }
   #jlms-course-cover { max-height: 17rem; border-radius: 7px; }
@@ -625,6 +617,16 @@
 #jlms-teacher-courses { padding-left: 1.2rem; }
 #jlms-teacher-courses li { padding-block: .45rem; }
 
+.op-jdlearn-catalog-intro { max-width: 58rem; }
+.op-jdlearn-catalog-kicker { margin: 0 0 .6rem; color: #795b32; font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.op-jdlearn-catalog-lead { max-width: 62ch; margin: .75rem 0 0; color: #62575b; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; }
+.op-jdlearn-catalog-links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-self: end; padding-block: .5rem; }
+.op-jdlearn-catalog-links a { margin: 0 !important; }
+.op-jdlearn-catalog-count { margin: 1.25rem 0 .2rem; color: #71676a; font-size: .88rem; font-weight: 650; }
+#jlms-courses .jlms-course-card__content { gap: .5rem; padding: 1rem 1.1rem 1.15rem; }
+#jlms-courses .jlms-course-card__summary { font-size: .92rem; }
+#jlms-courses .jlms-course-card__title { font-size: 1.28rem; }
+#op-jlms-course-filter-panel { margin-block: 1rem 1.15rem; }
 /* Category catalog filters keep the component's existing fields and query parameters. */
 #jlms-category-catalog-filters {
   display: block;

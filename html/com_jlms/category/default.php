@@ -14,9 +14,7 @@ $hasActiveCategoryFilters = $this->search !== ''
     || $this->duration !== ''
     || $this->available === '1'
     || $this->teacherId > 0
-    || $this->pathwayId > 0
-    || $this->order !== 'editorial'
-    || $this->layout !== 'grid';
+    || $this->pathwayId > 0;
 ?>
 <section id="jlms-category" class="jlms-category op-jdlearn-page op-jdlearn-page--category" data-category-id="<?= (int) $this->category->id ?>">
  <header id="jlms-category-header">

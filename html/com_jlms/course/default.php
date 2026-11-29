@@ -248,10 +248,12 @@ endif; ?>
 <?php if (!empty($this->item['teachers'])) :
         ?><section id="jlms-course-teachers"><h2><?= Text::_('COM_JLMS_TEACHERS') ?></h2>
         <?php foreach ($this->item['teachers'] as $teacher) :
+            $teacherImage = trim((string) ($teacher['contact_image'] ?? ''))
+                ?: (string) ($teacher['image'] ?? '');
             ?><article id="jlms-course-teacher-<?=
-                (int) $teacher['id'] ?>" class="jlms-course-teacher"><?php if ($teacher['image'] !== '') :
+                (int) $teacher['id'] ?>" class="jlms-course-teacher"><?php if ($teacherImage !== '') :
                 ?><img src="<?= $this->escape(Uri::root() .
-    implode('/', array_map('rawurlencode', explode('/', $teacher['image'])))) ?>"
+    implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
     alt="" loading="lazy" decoding="async"><?php
             endif; ?><h3><a href="<?=
                 Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=

@@ -1,5 +1,13 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.5] — allineamento strutturale delle viste JD Learn
+
+- La pagina del corso presenta programma e materiali accanto al testo e mantiene i dati del docente nella colonna informativa.
+- Il profilo docente, l’aula, il riepilogo corsi e gli attestati ricevono una gerarchia e una spaziatura coerenti con il mockup, usando soltanto dati e stringhe native.
+- Le pagine JD Learn usano tutta la larghezza del layout principale; eventuali moduli laterali vengono disposti sotto il contenuto.
+- Il programma dell’aula resta nella colonna laterale durante lo scorrimento e sopra la lezione sui dispositivi stretti.
+
+
 Cronologia delle modifiche al template, dalla versione più recente alla meno recente.
 
 Le date sono riportate solo quando documentate con certezza. Per installazione e utilizzo consulta il [README](README.md) e la [guida agli stili](GUIDA_STILI.md).

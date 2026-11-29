@@ -6,7 +6,7 @@ use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 ?>
 <section id="jlms-teacher-profile" class="op-jdlearn-page op-jdlearn-page--teacher">
  <?php if ($this->getLayout() !== 'courses') : ?>
- <header class="jlms-teacher-profile__hero">
+ <header class="jlms-teacher-profile__hero<?= empty($this->profile->image) ? ' jlms-teacher-profile__hero--no-image' : '' ?>">
   <div class="jlms-teacher-profile__identity">
    <h1><?= $this->escape($this->profile->title) ?></h1>
    <?php if ($this->canEditProfile) : ?>

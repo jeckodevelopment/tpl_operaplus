@@ -11,7 +11,8 @@ $wa = $this->getWebAssetManager();
 $wa->useStyle('template.operaplus')->useScript('template.operaplus');
 $isJlms = $app->input->getCmd('option') === 'com_jlms';
 if ($isJlms) {
-    $wa->useStyle('template.operaplus.elearning');
+    $wa->useStyle('template.operaplus.elearning')
+        ->useStyle('template.operaplus.elearning-fidelity');
 }
 $isMagazine = $this->params->get('presentationMode', 'standard') === 'magazine';
 // Preserve the legacy saved value 'google', but never connect to a font provider.
@@ -155,7 +156,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <main id="main-content" class="op-main"><div class="op-container">
 <?php if ($this->countModules('breadcrumb')) : ?><div class="op-breadcrumb"><jdoc:include type="modules" name="breadcrumb" style="none" /></div><?php endif; ?>
 <?php if ($this->countModules('main-top')) : ?><jdoc:include type="modules" name="main-top" style="card" /><?php endif; ?>
-<div class="op-content-grid <?php echo ($hasLeftSidebar && $hasRightSidebar ? 'has-both-sidebars' : ($hasLeftSidebar ? 'has-left-sidebar' : ($hasRightSidebar ? 'has-right-sidebar' : ''))); ?>">
+<div class="op-content-grid<?php echo $isJlms ? ' op-jdlearn-layout' : ''; ?> <?php echo ($hasLeftSidebar && $hasRightSidebar ? 'has-both-sidebars' : ($hasLeftSidebar ? 'has-left-sidebar' : ($hasRightSidebar ? 'has-right-sidebar' : ''))); ?>">
 <?php if ($this->countModules('sidebar-left')) : ?><aside class="op-sidebar"><jdoc:include type="modules" name="sidebar-left" style="html5" /></aside><?php endif; ?>
 <div class="op-content"><jdoc:include type="message" /><?php if (!$isHome || $showHomeComponent) : ?><jdoc:include type="component" /><?php endif; ?></div>
 <?php if ($this->countModules('sidebar-right')) : ?><aside class="op-sidebar"><jdoc:include type="modules" name="sidebar-right" style="html5" /></aside><?php endif; ?>

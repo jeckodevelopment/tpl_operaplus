@@ -154,3 +154,12 @@ La posizione `featured` della homepage Standard usa il chrome nativo `html5` e u
 ### Rifinitura fascia editoriale (2.2.4)
 
 Un filetto bordeaux di 4 px separa `featured` dalla fascia precedente. Nel modulo Dal Magazine, verificare Mostra titolo = Sì e, in Avanzate, Stile modulo = Ereditato o chrome `html5`, tag intestazione H2 e tag modulo div. Lo stile modulo esplicito di Joomla può sovrascrivere il chrome della posizione. Non confondere Stile modulo e Layout (`homepage-grid`).
+
+
+## Formazione con JD Learn
+
+Quando la pagina usa il componente JD Learn (com_jlms), il template carica gli asset dedicati dell’area corsi. Le regole sono circoscritte agli ID e alle classi pubbliche del componente e si accordano con la palette Standard Opera+; le pagine Magazine non ricevono questi asset.
+
+Il catalogo mantiene filtri, invio GET, permessi, paginazione e layout forniti da JD Learn. Con JavaScript attivo, il form #jlms-catalog-filters viene racchiuso in un elemento nativo details: resta chiuso quando non ci sono filtri attivi e si apre quando una ricerca già applicata deve essere resa visibile. Se lo script non è disponibile, il form resta visibile e utilizzabile. Per personalizzazioni, usare gli hook #jlms-courses, #jlms-course-grid, .jlms-course-card e le classi dei relativi contenuti.
+
+La scheda corso usa #jlms-course, #jlms-course-header, #jlms-course-layout, #jlms-course-sidebar e #jlms-course-outline. L’aula usa #jlms-classroom, #jlms-classroom-layout, #jlms-classroom-outline e #jlms-lesson-content; il programma segue il comportamento nativo richiudibile di JD Learn. Il template non rinomina hook, altera ACL o sostituisce i flussi di iscrizione e tracciamento. Le viste restanti (categorie, percorsi, area personale, docenti e quiz) ricevono stili di base circoscritti alle rispettive radici.

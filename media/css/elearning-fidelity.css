@@ -36,10 +36,10 @@
 #jlms-my-courses-view .jlms-my-course-grid{gap:1rem}
 #jlms-classroom-header h1{font-size:1.35rem!important;line-height:1.2}
 #jlms-lesson-title{font-size:1.65rem!important;line-height:1.2}
-#jlms-classroom-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(17rem,19.5rem)!important;grid-template-rows:auto auto!important;grid-template-areas:none!important;align-items:start!important;overflow:visible!important}
-#jlms-lesson-content{grid-column:1!important;grid-row:1!important;grid-area:auto!important;min-width:0}
-#jlms-classroom-outline{grid-column:2!important;grid-row:1!important;grid-area:auto!important;position:sticky!important;top:1rem!important;align-self:start!important;max-height:min(78vh,52rem);overflow:auto}
-#jlms-classroom-outline-toggle{grid-column:2!important;grid-row:2!important;grid-area:auto!important}
+#jlms-classroom-layout{display:grid!important;direction:ltr!important;grid-template-columns:minmax(0,1fr) minmax(17rem,19.5rem)!important;grid-template-rows:auto auto!important;grid-template-areas:"lesson outline" ". toggle"!important;align-items:start!important;overflow:visible!important}
+#jlms-lesson-content{grid-area:lesson!important;min-width:0}
+#jlms-classroom-outline{grid-area:outline!important;position:sticky!important;top:1rem!important;align-self:start!important;max-height:min(78vh,52rem);overflow:auto}
+#jlms-classroom-outline-toggle{grid-area:toggle!important}
 #jlms-quiz :is(#jlms-quiz-start,#jlms-quiz-submit,button[type=submit],input[type=submit]){background:#632b3a!important;color:#fff!important;border-color:#632b3a!important}
 #jlms-quiz :is(#jlms-quiz-start,#jlms-quiz-submit,button[type=submit],input[type=submit]) *{color:#fff!important}
 @media(max-width:48rem){
@@ -47,10 +47,10 @@
  #jlms-course-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "sidebar"!important}
  #jlms-course-sidebar{grid-area:sidebar!important}
  #jlms-course-supplemental{grid-template-columns:minmax(0,1fr)}
- #jlms-classroom-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
- #jlms-classroom-outline{grid-column:1!important;grid-row:1!important;position:static!important;max-height:none}
- #jlms-lesson-content{grid-column:1!important;grid-row:2!important}
- #jlms-classroom-outline-toggle{grid-column:1!important;grid-row:3!important}
+ #jlms-classroom-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"outline" "lesson" "toggle"!important}
+ #jlms-classroom-outline{grid-area:outline!important;position:static!important;max-height:none}
+ #jlms-lesson-content{grid-area:lesson!important}
+ #jlms-classroom-outline-toggle{grid-area:toggle!important}
  #jlms-dashboard-summary{grid-template-columns:minmax(0,1fr)}
  #jlms-dashboard-summary>.jlms-my-course{min-height:0}
  #jlms-my-certificates-list .jlms-certificate-card{grid-template-columns:minmax(0,1fr)}

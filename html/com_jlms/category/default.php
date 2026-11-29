@@ -43,7 +43,7 @@ $hasActiveCategoryFilters = $this->search !== ''
    <p><?= Text::_('COM_JLMS_CATEGORY_DESCENDANT_COURSES') ?></p>
         <?php if ($this->showFilters) : ?>
   <details id="op-jlms-category-filter-panel" class="op-jdlearn-filters"<?= $hasActiveCategoryFilters ? ' open' : '' ?>>
-   <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::$('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
+   <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
   <form id="jlms-category-catalog-filters" method="get" action="<?=
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $this->category->id) ?>">
    <input type="hidden" name="option"

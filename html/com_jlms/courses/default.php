@@ -192,11 +192,13 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             <?php endif; ?>
             <?php if (!empty($this->cardTeachers[(int) $item->id])) : ?>
      <p class="jlms-course-card__teachers"><span><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
-                <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) : ?>
+                <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) :
+                    $teacherImage = trim((string) ($teacher['contact_image'] ?? ''))
+                        ?: (string) ($teacher['image'] ?? ''); ?>
        <a class="jlms-course-card__teacher" href="<?=
            Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
-           if (!empty($teacher['image'])) :
-               ?><img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacher['image'])))) ?>"
+           if ($teacherImage !== '') :
+               ?><img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
                  alt="" loading="lazy" decoding="async"><?php
            endif; ?><?= $this->escape((string) $teacher['title']) ?></a>
                 <?php endforeach; ?>

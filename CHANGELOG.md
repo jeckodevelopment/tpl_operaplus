@@ -1,5 +1,10 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.9] — foto contatto Joomla per i docenti
+
+- Preferisce nelle viste JD Learn la foto del contatto Joomla pubblico associato al docente.
+- Usa la foto del profilo JD Learn quando non è disponibile un’immagine del contatto.
+
 ## [2.3.0-rc.8] — avatar dei docenti nelle viste JD Learn
 
 - Aggiunge le foto del profilo docente accanto ai nomi nelle schede del catalogo.

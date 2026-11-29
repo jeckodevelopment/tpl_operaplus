@@ -22,6 +22,13 @@
   hint.className = "op-jdlearn-filters__hint";
   hint.textContent = isEnglish ? "Show or hide" : "Mostra o nascondi";
   summary.append(label, hint);
+  const updateHint = () => {
+    hint.textContent = disclosure.open
+      ? (isEnglish ? "Hide filters" : "Nascondi i filtri")
+      : (isEnglish ? "Show filters" : "Mostra i filtri");
+  };
+  disclosure.addEventListener("toggle", updateHint);
+  updateHint();
   disclosure.append(summary);
   form.parentNode.insertBefore(disclosure, form);
   disclosure.append(form);

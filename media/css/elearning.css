@@ -340,7 +340,7 @@
 }
 @media (max-width: 48rem) {
   #jlms-catalog-header { align-items: start; }
-  #jlms-catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .7rem; }
+  #jlms-catalog-filters { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
   #jlms-catalog-filters > label,
   #jlms-catalog-filters > :is(input, select, button) { grid-column: auto !important; grid-row: auto !important; }
   #jlms-catalog-filters > button[type="submit"] { grid-column: 1 / -1 !important; }

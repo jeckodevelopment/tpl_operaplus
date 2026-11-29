@@ -178,7 +178,6 @@
 }
 .op-jdlearn-filters[open] .op-jdlearn-filters__summary::after { transform: rotate(225deg); }
 .op-jdlearn-filters__label { font-weight: 700; }
-.op-jdlearn-filters__hint { margin-left: auto; color: #81777a; font-size: .78rem; }
 #jlms-catalog-filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

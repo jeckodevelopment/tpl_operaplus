@@ -9,7 +9,7 @@ Template responsive per il sito di **Opera+**, progetto di divulgazione dell’o
 - Branding configurabile, favicon e immagine Open Graph di fallback.
 - Layout editoriale chiaro/scuro, hero e moduli Joomla nelle posizioni del template.
 - Navigazione multilivello e mega menu con gestione da tastiera.
-- Integrazione visuale delle viste pubbliche JD Learn, con filtri del catalogo richiudibili e aula responsive.
+- Integrazione visuale delle viste pubbliche JD Learn, con filtri richiudibili tramite override Joomla e aula responsive.
 - Override nativi `com_content` per il catalogo e i dettagli editoriali (categoria con alias `corsi`).
 - Stringhe lingua traducibili attraverso le sostituzioni lingua di Joomla.
 - Documentazione di moduli e classi direttamente nelle impostazioni del template.

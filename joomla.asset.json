@@ -53,17 +53,6 @@
       "dependencies": [
         "template.operaplus"
       ]
-    },
-    {
-      "name": "template.operaplus.elearning",
-      "type": "script",
-      "uri": "elearning.js",
-      "dependencies": [
-        "template.operaplus"
-      ],
-      "attributes": {
-        "defer": true
-      }
     }
   ]
 }

@@ -11,7 +11,7 @@ $wa = $this->getWebAssetManager();
 $wa->useStyle('template.operaplus')->useScript('template.operaplus');
 $isJlms = $app->input->getCmd('option') === 'com_jlms';
 if ($isJlms) {
-    $wa->useStyle('template.operaplus.elearning')->useScript('template.operaplus.elearning');
+    $wa->useStyle('template.operaplus.elearning');
 }
 $isMagazine = $this->params->get('presentationMode', 'standard') === 'magazine';
 // Preserve the legacy saved value 'google', but never connect to a font provider.

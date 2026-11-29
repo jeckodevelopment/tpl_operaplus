@@ -7,7 +7,7 @@ Le date sono riportate solo quando documentate con certezza. Per installazione e
 ## [2.3.0-rc.1] — release candidate
 
 - Area corsi Opera+: stile coerente con il tema Standard per catalogo, scheda, aula e viste correlate.
-- Filtri del catalogo racchiusi in un disclosure nativo, progressivo e inizialmente compatto; i filtri già applicati riaprono il pannello.
+- Override Joomla per i cataloghi corsi e categoria: filtri racchiusi in details/summary nativi, inizialmente compatti e aperti se sono già attivi; nessun JavaScript per la disclosure.
 - Asset CSS e JavaScript caricati solo sulle pagine com_jlms. Filtri, paginazione, permessi e logica di apprendimento restano nativi.
 
 ## [2.2.5] — 2026-11-29 (collaudo approvato)

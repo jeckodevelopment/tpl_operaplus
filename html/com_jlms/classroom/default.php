@@ -163,42 +163,8 @@ foreach ($item['outline'] as $entry) {
  </nav>
  </aside>
  <article id="jlms-lesson-content"
-    class="jlms-lesson-content"><h2 id="jlms-lesson-title"><?= $this->escape($selected->title) ?></h2>
-  <p id="jlms-lesson-progress-status" role="status" aria-live="polite"></p>
-  <?php if (!empty($selected->schedule_blocked)) : ?>
-  <div id="jlms-lesson-schedule-notice" class="alert alert-info" role="status">
-        <?php if ($selected->schedule_state === 'upcoming') :
-            ?><p><?=
-    Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($selected->schedule_available_at)) ?></p><?php
-        elseif ($selected->schedule_state === 'awaiting_start') :
-            ?><p><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $selected->schedule_after_days) ?></p><?php
-        else :
-            ?><p><?= Text::_('COM_JLMS_LESSON_CLOSED') ?></p><?php
-        endif; ?>
-  </div>
-  <?php elseif (!empty($selected->prerequisite_blocked)) : ?>
-  <div id="jlms-lesson-prerequisite-notice" class="alert alert-info" role="status">
-   <p><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?></p>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
-    '&lesson_id=' . (int) $selected->blocked_by_id) ?>"><?=
-        $this->escape($selected->blocked_by_title) ?></a>
-  </div>
-  <?php else : ?>
-  <div id="jlms-lesson-body"><?= $selected->body /* HTML cleaned by the server-side core InputFilter. */ ?></div>
-      <?php if (!empty($selected->custom_fields)) :
-            ?><dl id="jlms-lesson-custom-fields" class="jlms-custom-fields">
-            <?php foreach ($selected->custom_fields as $field) :
-                if (!$field['values']) {
-                    continue;
-                } ?>
-    <dt><?= $this->escape($field['label']) ?></dt>
-    <dd><?= ($field['type'] ?? '') === 'editor'
-        ? implode('', $field['values'])
-        : $this->escape(implode(', ', $field['values'])) ?></dd>
-            <?php endforeach; ?>
-  </dl>
-      <?php endif; ?>
-      <?php if ($selected->kind === 'video') : ?>
+    class="jlms-lesson-content">
+      <?php if ($selected->kind === 'video' && empty($selected->schedule_blocked) && empty($selected->prerequisite_blocked)) : ?>
   <section id="jlms-video-region" aria-labelledby="jlms-lesson-title">
             <?php if (!empty($item['video_alternative'])) : ?>
    <aside id="jlms-video-alternative" class="alert alert-info">
@@ -256,7 +222,43 @@ foreach ($item['outline'] as $entry) {
     aria-label="<?= $this->escape(Text::_('COM_JLMS_VIDEO_CAPTIONS_LANGUAGE')) ?>"></select>
    </div>
   </section>
-      <?php elseif ($selected->kind === 'audio' && !empty($selected->audio_attachment)) : ?>
+      <?php endif; ?>
+  <h2 id="jlms-lesson-title"><?= $this->escape($selected->title) ?></h2>
+  <p id="jlms-lesson-progress-status" role="status" aria-live="polite"></p>
+  <?php if (!empty($selected->schedule_blocked)) : ?>
+  <div id="jlms-lesson-schedule-notice" class="alert alert-info" role="status">
+        <?php if ($selected->schedule_state === 'upcoming') :
+            ?><p><?=
+    Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($selected->schedule_available_at)) ?></p><?php
+        elseif ($selected->schedule_state === 'awaiting_start') :
+            ?><p><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $selected->schedule_after_days) ?></p><?php
+        else :
+            ?><p><?= Text::_('COM_JLMS_LESSON_CLOSED') ?></p><?php
+        endif; ?>
+  </div>
+  <?php elseif (!empty($selected->prerequisite_blocked)) : ?>
+  <div id="jlms-lesson-prerequisite-notice" class="alert alert-info" role="status">
+   <p><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?></p>
+   <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
+    '&lesson_id=' . (int) $selected->blocked_by_id) ?>"><?=
+        $this->escape($selected->blocked_by_title) ?></a>
+  </div>
+  <?php else : ?>
+  <div id="jlms-lesson-body"><?= $selected->body /* HTML cleaned by the server-side core InputFilter. */ ?></div>
+      <?php if (!empty($selected->custom_fields)) :
+            ?><dl id="jlms-lesson-custom-fields" class="jlms-custom-fields">
+            <?php foreach ($selected->custom_fields as $field) :
+                if (!$field['values']) {
+                    continue;
+                } ?>
+    <dt><?= $this->escape($field['label']) ?></dt>
+    <dd><?= ($field['type'] ?? '') === 'editor'
+        ? implode('', $field['values'])
+        : $this->escape(implode(', ', $field['values'])) ?></dd>
+            <?php endforeach; ?>
+  </dl>
+      <?php endif; ?>
+      <?php if ($selected->kind === 'audio' && !empty($selected->audio_attachment)) : ?>
   <section id="jlms-audio-region" aria-labelledby="jlms-lesson-title">
    <audio id="jlms-audio-player" controls preload="metadata"
     data-resume-ms="<?= (int) ($selected->resume_ms ?? 0) ?>"

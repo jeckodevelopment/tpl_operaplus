@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 \defined('_JEXEC') or die;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -10,8 +11,60 @@ use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
+use Joomla\Database\DatabaseInterface;
 $course = $this->item['course'];
 $courseTeachers = $this->item['teachers'] ?? [];
+$teacherIds = array_values(array_unique(array_filter(
+    array_map(static fn(array $teacher): int => (int) ($teacher['id'] ?? 0), $courseTeachers),
+    static fn(int $id): bool => $id > 0
+)));
+$contactTeacherImages = [];
+if ($teacherIds) {
+    $app = Factory::getApplication();
+    $viewLevels = array_map('intval', $app->getIdentity()->getAuthorisedViewLevels());
+    if ($viewLevels) {
+        $language = $app->getLanguage()->getTag();
+        $levelList = implode(',', $viewLevels);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $contactQuery = $db->createQuery()
+            ->select('t.id AS teacher_id, c.id AS contact_id, c.image')
+            ->from('#__jlms_teachers AS t')
+            ->innerJoin('#__contact_details AS c ON c.user_id = t.user_id')
+            ->innerJoin('#__categories AS cat ON cat.id = c.catid')
+            ->whereIn('t.id', $teacherIds)
+            ->where('t.user_id > 0')
+            ->where('t.state = 1')
+            ->where('c.published = 1')
+            ->where('c.access IN (' . $levelList . ')')
+            ->where('cat.published = 1')
+            ->where("cat.extension = 'com_contact'")
+            ->where(
+                'NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE ' .
+                'ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND ' .
+                '(ancestor.published <> 1 OR ancestor.access NOT IN (' . $levelList . ')))'
+            )
+            ->where("(c.language = '*' OR c.language = :contactLanguage)")
+            ->bind(':contactLanguage', $language)
+            ->where(
+                "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
+                "ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND " .
+                "ancestor.language <> '*' AND ancestor.language <> :contactCategoryLanguage)"
+            )
+            ->bind(':contactCategoryLanguage', $language)
+            ->order('t.id, c.id');
+        foreach ($db->setQuery($contactQuery, 0, 500)->loadObjectList() as $contact) {
+            $teacherId = (int) $contact->teacher_id;
+            if (isset($contactTeacherImages[$teacherId]) || trim((string) $contact->image) === '') {
+                continue;
+            }
+            try {
+                $contactTeacherImages[$teacherId] = CourseArtwork::path((string) $contact->image);
+            } catch (\InvalidArgumentException) {
+                // Ignore invalid contact media and retain the JD Learn profile image fallback.
+            }
+        }
+    }
+}
 $lessonGroups = $this->item['lessons'] ?? [];
 $lessonCount = 0;
 foreach ($lessonGroups as $lessonGroup) {
@@ -227,7 +280,7 @@ endif; ?>
         endif; ?>
   </dl>
         <?php foreach ($courseTeachers as $teacher) :
-            $teacherImage = trim((string) ($teacher['contact_image'] ?? ''));
+            $teacherImage = $contactTeacherImages[(int) $teacher['id']] ?? '';
             if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
                 try {
                     $teacherImage = CourseArtwork::path((string) $teacher['image']);

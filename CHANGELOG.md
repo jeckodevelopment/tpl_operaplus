@@ -1,3 +1,7 @@
+## [2.3.0-rc.34] — evidenziazione delle risposte al Quiz
+
+- Dopo la consegna, le opzioni selezionate corrette e non corrette riprendono gli avvisi verde e rosso del template, quando il feedback è disponibile.
+
 ## [2.3.0-rc.33] — docente sotto il titolo della lezione
 
 - Spostata la chip con ritratto e nome del docente sotto il titolo della lezione nell’aula, con lo stesso collegamento al profilo.

@@ -207,7 +207,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                         }
                         try {
                             $teacherImage = CourseArtwork::path($candidateImage);
-                        } catch (\\InvalidArgumentException $exception) {
+                        } catch (\InvalidArgumentException $exception) {
                             $teacherImage = '';
                         }
                         if ($teacherImage !== '') {

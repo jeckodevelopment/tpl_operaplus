@@ -90,10 +90,11 @@ foreach ([1, 2, 3] as $position) {
 <article id="jlms-course" class="jlms-course op-jdlearn-page op-jdlearn-page--course" data-course-id="<?= (int) $course->id ?>">
  <section class="op-jdlearn-course-hero<?= empty($presentation['image']) ? ' op-jdlearn-course-hero--no-art' : '' ?>" aria-labelledby="jlms-course-title">
   <div class="op-jdlearn-course-hero__copy">
- <header id="jlms-course-header"><h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
+ <header id="jlms-course-header">
   <a id="jlms-course-category" href="<?=
       Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
       $this->escape($course->category_title) ?></a>
+  <h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
  </header>
  <?php if (trim($fieldOutput[1]) !== '') :
         ?><div id="jlms-course-fields-after-title" class="jlms-course-fields"><?=

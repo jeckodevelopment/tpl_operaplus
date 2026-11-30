@@ -121,27 +121,7 @@ foreach ($item['outline'] as $entry) {
             count($orderedLessons)
         ) ?></p>
    </div>
-   <?php if ($classroomTeachers) : ?>
-    <div class="jlms-classroom-header__teachers">
-     <?php foreach ($classroomTeachers as $teacher) :
-         $teacherImage = $contactTeacherImages[(int) $teacher['id']] ?? '';
-         if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
-             try {
-                 $teacherImage = CourseArtwork::path((string) $teacher['image']);
-             } catch (\InvalidArgumentException) {
-                 $teacherImage = '';
-             }
-         } ?>
-     <a class="jlms-classroom-teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
-      <?php if ($teacherImage !== '') : ?>
-       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-         alt="" loading="lazy" decoding="async">
-      <?php endif; ?>
-      <span><?= $this->escape($teacher['title']) ?></span>
-     </a>
-     <?php endforeach; ?>
-    </div>
-   <?php endif; ?>
+
   </div>
   <?php if ($item['progress_applicable']) : ?>
    <section id="jlms-learning-progress" aria-label="<?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>">
@@ -297,6 +277,27 @@ foreach ($item['outline'] as $entry) {
   </section>
       <?php endif; ?>
   <h2 id="jlms-lesson-title"><?= $this->escape($selected->title) ?></h2>
+   <?php if ($classroomTeachers) : ?>
+    <div class="jlms-lesson-content__teachers">
+     <?php foreach ($classroomTeachers as $teacher) :
+         $teacherImage = $contactTeacherImages[(int) $teacher['id']] ?? '';
+         if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
+             try {
+                 $teacherImage = CourseArtwork::path((string) $teacher['image']);
+             } catch (\InvalidArgumentException) {
+                 $teacherImage = '';
+             }
+         } ?>
+     <a class="jlms-classroom-teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+      <?php if ($teacherImage !== '') : ?>
+       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
+         alt="" loading="lazy" decoding="async">
+      <?php endif; ?>
+      <span><?= $this->escape($teacher['title']) ?></span>
+     </a>
+     <?php endforeach; ?>
+    </div>
+   <?php endif; ?>
   <p id="jlms-lesson-progress-status" role="status" aria-live="polite"></p>
   <?php if (!empty($selected->schedule_blocked)) : ?>
   <div id="jlms-lesson-schedule-notice" class="alert alert-info" role="status">

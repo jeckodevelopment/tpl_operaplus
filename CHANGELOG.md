@@ -1,5 +1,11 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.23] — hotfix query dettaglio corso
+
+- Corretto il binding dei parametri delle query nel template: Joomla riceve variabili locali modificabili per riferimento.
+- Ripristina il rendering del dettaglio corso con date di pubblicazione e durata delle lezioni.
+
+
 ## [2.3.0-rc.22] — rifiniture schede e dettaglio corsi JD Learn
 
 - Le card del catalogo allineano stato e azione in fondo anche quando mancano descrizione o docente.

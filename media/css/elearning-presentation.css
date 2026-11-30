@@ -361,10 +361,14 @@
  box-shadow:0 10px 28px #251a180b
 }
 #jlms-course-facts h2{margin:0 0 .8rem;color:#302126;font:400 1.35rem/1.2 Georgia,"Times New Roman",serif}
-#jlms-course-facts dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}
-#jlms-course-facts dt,#jlms-course-facts dd{margin:0;border-bottom:1px solid #f0ece7;padding:.65rem 0}
+#jlms-course-facts dl{display:grid;gap:0;margin:0}
+#jlms-course-facts .jlms-course-facts__pair{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:1rem;
+ border-bottom:1px solid #f0ece7;padding:.7rem 0
+}
+#jlms-course-facts dt,#jlms-course-facts dd{min-width:0;margin:0;padding:0;border:0}
 #jlms-course-facts dt{color:#71696a;font-size:.82rem}
-#jlms-course-facts dd{max-width:12rem;color:#302126;font-size:.84rem;font-weight:700;text-align:right}
+#jlms-course-facts dd{max-width:12rem;color:#302126;font-size:.84rem;font-weight:700;text-align:right;overflow-wrap:anywhere}
 #jlms-course-facts .jlms-course-facts__teacher{
  display:flex;align-items:center;gap:.75rem;margin:.9rem 0 0;border-top:1px solid #e8e4dc;padding:.9rem 0 0
 }

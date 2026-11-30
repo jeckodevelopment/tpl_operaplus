@@ -924,3 +924,161 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  font-size:.76rem;
  line-height:1.5;
 }
+
+
+/* Compact teacher identity in the classroom header. */
+#jlms-classroom-header .jlms-classroom-header__teachers{
+ display:flex;
+ flex-wrap:wrap;
+ gap:.45rem;
+ margin:.5rem 0 0;
+}
+#jlms-classroom-header .jlms-classroom-teacher{
+ display:inline-flex;
+ align-items:center;
+ gap:.5rem;
+ min-height:2.45rem;
+ border:1px solid #e8e4dc;
+ border-radius:999px;
+ background:#fff;
+ padding:.2rem .75rem .2rem .25rem;
+ color:#5f5759;
+ font-size:.82rem;
+ font-weight:500;
+ text-decoration:none;
+ transition:border-color .15s ease,background-color .15s ease;
+}
+#jlms-classroom-header .jlms-classroom-teacher:hover{
+ border-color:#c3a66d;
+ background:#fcfaf6;
+ color:#632b3a;
+}
+#jlms-classroom-header .jlms-classroom-teacher img{
+ display:block;
+ width:2rem;
+ height:2rem;
+ flex:0 0 2rem;
+ border:1px solid #efe8dc;
+ border-radius:50%;
+ object-fit:cover;
+ background:#f2eee8;
+}
+#jlms-classroom-header .jlms-classroom-header__title-row{font-size:.84rem}
+#jlms-classroom-header h1{font-size:.92rem!important}
+#jlms-course-completed{font-size:.82rem;line-height:1.45}
+
+/* Quiz hierarchy: question work, timing and rules, then a clearly separate history. */
+#jlms-quiz-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:1rem;
+ margin:0 0 1.25rem;
+ border-bottom:1px solid #e8e4dc;
+ padding:0 0 .9rem;
+}
+#jlms-quiz-header h1{
+ margin:0;
+ color:#302126;
+ font:400 clamp(1.8rem,3vw,2.4rem)/1.12 Georgia,"Times New Roman",serif;
+}
+#jlms-quiz-header .jlms-quiz-state{
+ display:inline-flex;
+ align-items:center;
+ min-height:2rem;
+ border:1px solid #ddcda8;
+ border-radius:999px;
+ background:#f4efe4;
+ padding:.35rem .7rem;
+ color:#80633e;
+ font-size:.76rem;
+ font-weight:700;
+ white-space:nowrap;
+}
+#jlms-quiz-layout{
+ grid-template-columns:minmax(0,1fr) 17.5rem;
+ align-items:start;
+ gap:1.25rem;
+}
+#jlms-quiz-sidebar{gap:.75rem}
+#jlms-quiz-sidebar #jlms-quiz-timing,
+#jlms-quiz-sidebar #jlms-quiz-rules,
+#jlms-quiz-sidebar #jlms-quiz-result{
+ margin:0;
+ border:1px solid #e7ded8;
+ border-radius:9px;
+ background:#fff;
+ padding:1rem;
+ box-shadow:0 8px 22px #251a1808;
+}
+#jlms-quiz-timing .jlms-quiz-timing__label{
+ margin:0;
+ color:#80633e;
+ font-size:.68rem;
+ font-weight:700;
+ letter-spacing:.09em;
+ text-transform:uppercase;
+}
+#jlms-quiz-timing #jlms-quiz-timer{
+ min-height:2.3rem;
+ margin:.35rem 0 .7rem;
+ color:#632b3a;
+ font:400 2rem/1.1 Georgia,"Times New Roman",serif;
+ font-variant-numeric:tabular-nums;
+}
+#jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer):empty{display:none}
+#jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer){
+ margin:.45rem 0 0;
+ color:#71696a;
+ font-size:.74rem;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+#jlms-quiz-rules p{margin:.3rem 0;color:#71696a;font-size:.76rem;line-height:1.45}
+#jlms-quiz-result h2{margin:0 0 .6rem;color:#302126;font:400 1.25rem/1.2 Georgia,"Times New Roman",serif}
+#jlms-quiz-result p{margin:.35rem 0;color:#71696a;font-size:.78rem}
+#jlms-quiz-actions{
+ margin:1.35rem 0 0;
+ border-top:1px solid #e8e4dc;
+ padding-top:1rem;
+}
+#jlms-quiz-history{
+ width:min(100%,56rem);
+ margin:2rem 0 0!important;
+ border:1px solid #e7ded8;
+ border-radius:9px;
+ background:#fff;
+ padding:1rem 1.15rem;
+ box-shadow:0 8px 22px #251a1808;
+}
+#jlms-quiz-history h2{font-size:1.35rem}
+#jlms-quiz-history>p{margin:.55rem 0;color:#71696a;font-size:.8rem}
+#jlms-quiz-history ol{display:grid;gap:.45rem;margin:.75rem 0 0;padding:0;list-style:none}
+#jlms-quiz-history li{
+ margin:0;
+ border-top:1px solid #f0ede8;
+ padding:.65rem .15rem 0;
+ color:#71696a;
+ font-size:.8rem;
+}
+#jlms-quiz-history a{color:#632b3a;text-underline-offset:2px}
+#jlms-quiz-back{
+ display:inline-flex;
+ align-items:center;
+ min-height:2.5rem;
+ margin:1.25rem 0 0;
+ border:1px solid #d9cfc5;
+ border-radius:5px;
+ background:#fff;
+ padding:.5rem .85rem;
+ color:#632b3a;
+ font-size:.8rem;
+ text-decoration:none;
+}
+#jlms-quiz-back:hover{border-color:#b78e63;background:#fcfaf6}
+@media(max-width:48rem){
+ #jlms-quiz-layout{grid-template-columns:minmax(0,1fr)}
+ #jlms-quiz-header{align-items:flex-start;flex-direction:column}
+ #jlms-quiz-sidebar{position:static}
+ #jlms-quiz-history{width:100%}
+}

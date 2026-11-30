@@ -1,5 +1,11 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.20] — ritratto docente dal contatto Joomla
+
+- Il dettaglio corso usa direttamente l’immagine del contatto Joomla già filtrata e validata dal modello pubblico di JD Learn.
+- L’immagine del profilo docente JD Learn resta il fallback quando il contatto non ha un ritratto.
+
+
 ## [2.3.0-rc.19] — correzione riepilogo corso
 
 - Le informazioni del corso sono organizzate in righe complete, con separatori continui e spaziatura uniforme.

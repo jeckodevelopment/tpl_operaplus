@@ -227,19 +227,12 @@ endif; ?>
         endif; ?>
   </dl>
         <?php foreach ($courseTeachers as $teacher) :
-            $teacherImage = '';
-            foreach (['contact_image', 'image'] as $imageField) {
-                $candidateImage = trim((string) ($teacher[$imageField] ?? ''));
-                if ($candidateImage === '') {
-                    continue;
-                }
+            $teacherImage = trim((string) ($teacher['contact_image'] ?? ''));
+            if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
                 try {
-                    $teacherImage = CourseArtwork::path($candidateImage);
+                    $teacherImage = CourseArtwork::path((string) $teacher['image']);
                 } catch (\InvalidArgumentException) {
                     $teacherImage = '';
-                }
-                if ($teacherImage !== '') {
-                    break;
                 }
             }
             ?>

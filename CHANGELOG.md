@@ -1,3 +1,9 @@
+## [2.3.0-rc.25] — programma del corso nell’aula JD Learn
+
+- L’aula presenta il programma in una scheda dedicata con moduli espandibili, conteggio localizzato delle lezioni e stati visivi per le lezioni completate e in corso.
+- Il programma resta in alto e segue lo scorrimento su desktop; sui dispositivi stretti mantiene il controllo di apertura e chiusura previsto da JD Learn.
+- La lezione e i materiali mantengono i dati e i collegamenti originali di JD Learn.
+
 ## [2.3.0-rc.24] — pulsanti arrotondati e ritorno al catalogo
 
 - Il collegamento “Tutti i corsi” nel dettaglio del corso usa lo stesso stile a pulsante degli altri ritorni al catalogo.

@@ -1,5 +1,10 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.10] — robustezza catalogo JD Learn
+
+- Evita il blocco di com_jlms se il registro Web Asset non contiene gli stili e-learning del template.
+- Protegge il catalogo da paginazione non disponibile e valida le immagini docente come nel componente JD Learn.
+
 ## [2.3.0-rc.9] — foto contatto Joomla per i docenti
 
 - Preferisce nelle viste JD Learn la foto del contatto Joomla pubblico associato al docente.

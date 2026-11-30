@@ -6,7 +6,13 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
+$opJlmsPagination = $this->pagination ?? null;
+$opJlmsCatalogTotal = is_object($opJlmsPagination) && method_exists($opJlmsPagination, 'getTotal')
+    ? (int) $opJlmsPagination->getTotal() : count($this->items ?? []);
+$opJlmsPaginationLinks = is_object($opJlmsPagination) && method_exists($opJlmsPagination, 'getPagesLinks')
+    ? $opJlmsPagination->getPagesLinks() : '';
 $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->categoryChoice > 0
     || $this->tagId > 0
@@ -39,7 +45,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>
 <div id="jlms-catalog-toolbar">
- <p id="jlms-catalog-results-count"><strong><?= (int) $this->pagination->getTotal() ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>
+ <p id="jlms-catalog-results-count"><strong><?= $opJlmsCatalogTotal ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>
             <?php if ($this->showOrder) : ?>
   <label for="jlms-catalog-order"><?= Text::_('COM_JLMS_CATALOG_ORDER') ?></label>
   <select id="jlms-catalog-order" name="filter[order]"><option value="editorial"<?=
@@ -193,8 +199,22 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             <?php if (!empty($this->cardTeachers[(int) $item->id])) : ?>
      <p class="jlms-course-card__teachers"><span><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
                 <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) :
-                    $teacherImage = trim((string) ($teacher['contact_image'] ?? ''))
-                        ?: (string) ($teacher['image'] ?? ''); ?>
+                    $teacherImage = '';
+                    foreach (['contact_image', 'image'] as $imageField) {
+                        $candidateImage = trim((string) ($teacher[$imageField] ?? ''));
+                        if ($candidateImage === '') {
+                            continue;
+                        }
+                        try {
+                            $teacherImage = CourseArtwork::path($candidateImage);
+                        } catch (\InvalidArgumentException $exception) {
+                            $teacherImage = '';
+                        }
+                        if ($teacherImage !== '') {
+                            break;
+                        }
+                    }
+                    ?>
        <a class="jlms-course-card__teacher" href="<?=
            Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
            if ($teacherImage !== '') :
@@ -283,6 +303,6 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
      <?php endif; ?>
  </div>
  <nav id="jlms-catalog-pagination"
-    aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination->getPagesLinks() ?></nav>
+    aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $opJlmsPaginationLinks ?></nav>
  <?php endif; ?>
 </section>

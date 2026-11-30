@@ -927,13 +927,13 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 
 
 /* Compact teacher identity in the classroom header. */
-#jlms-classroom-header .jlms-classroom-header__teachers{
+#jlms-lesson-content .jlms-lesson-content__teachers{
  display:flex;
  flex-wrap:wrap;
  gap:.45rem;
  margin:.5rem 0 0;
 }
-#jlms-classroom-header .jlms-classroom-teacher{
+#jlms-lesson-content .jlms-classroom-teacher{
  display:inline-flex;
  align-items:center;
  gap:.5rem;
@@ -948,12 +948,12 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  text-decoration:none;
  transition:border-color .15s ease,background-color .15s ease;
 }
-#jlms-classroom-header .jlms-classroom-teacher:hover{
+#jlms-lesson-content .jlms-classroom-teacher:hover{
  border-color:#c3a66d;
  background:#fcfaf6;
  color:#632b3a;
 }
-#jlms-classroom-header .jlms-classroom-teacher img{
+#jlms-lesson-content .jlms-classroom-teacher img{
  display:block;
  width:2rem;
  height:2rem;

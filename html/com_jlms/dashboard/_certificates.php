@@ -10,9 +10,12 @@ use Joomla\CMS\Router\Route;
 <div id="jlms-my-certificates-list" class="jlms-my-course-grid">
  <?php foreach ($certificates as $certificate) : ?>
  <article class="jlms-card jlms-my-course jlms-certificate-card">
-  <h3><?= $this->escape($certificate['title']) ?></h3>
-  <p class="jlms-certificate-card__detail"><?= Text::_('COM_JLMS_CERTIFICATE_ISSUED') ?>: <?= $this->escape($certificate['issued_at']) ?></p>
-  <p class="jlms-certificate-card__detail"><?= Text::_('COM_JLMS_CERTIFICATE_CODE') ?>: <?= $this->escape($certificate['serial']) ?></p>
+   <div class="jlms-certificate-card__info">
+   <h3><?= $this->escape($certificate['title']) ?></h3>
+   <p class="jlms-certificate-card__detail"><?= Text::_('COM_JLMS_CERTIFICATE_ISSUED') ?>: <?= $this->escape($certificate['issued_at']) ?></p>
+   <p class="jlms-certificate-card__detail"><?= Text::_('COM_JLMS_CERTIFICATE_CODE') ?>: <?= $this->escape($certificate['serial']) ?></p>
+  </div>
+  <span class="jlms-certificate-card__mark" aria-hidden="true">✓</span>
         <?php if ($certificate['status'] === 'ready' || $certificate['status'] === 'pending_render') : ?>
    <a class="jlms-my-course__action jlms-certificate-card__download" href="<?=
         Route::_('index.php?option=com_jlms&task=certificate.download&enrollment_id='

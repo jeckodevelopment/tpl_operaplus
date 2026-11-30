@@ -33,6 +33,7 @@ use Joomla\CMS\Router\Route;
    <a href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  </div>
+ <div id="jlms-dashboard-feature-grid">
  <?php if ($this->summary['latest'] !== null) : ?>
         <?php $recent = $this->summary['latest']; ?>
   <section id="jlms-dashboard-latest" class="jlms-dashboard-group" aria-labelledby="jlms-dashboard-latest-title">
@@ -47,6 +48,13 @@ use Joomla\CMS\Router\Route;
         Text::_('COM_JLMS_DASHBOARD_RESUME') ?></a>
   </section>
  <?php endif; ?>
+
+  <section id="jlms-dashboard-certificates" class="jlms-dashboard-group" aria-labelledby="jlms-dashboard-certificates-title">
+   <h2 id="jlms-dashboard-certificates-title"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h2>
+   <p><?= Text::sprintf('COM_JLMS_MY_CERTIFICATES_COUNT', (int) $this->certificateCount) ?></p>
+   <a id="jlms-dashboard-certificates-link" href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
+  </section>
+ </div>
  <?php if (
     (int) $this->summary['not_started'] + (int) $this->summary['in_progress'] + (int) $this
      ->summary['completed'] === 0

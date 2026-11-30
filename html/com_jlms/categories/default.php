@@ -15,10 +15,13 @@ use Joomla\CMS\Router\Route;
  <?php foreach ($this->items as $item) : ?>
   <article id="jlms-category-card-<?= (int) $item
       ->id ?>" class="jlms-card jlms-category-card" data-category-id="<?= (int) $item->id ?>">
+   <span class="jlms-category-card__symbol" aria-hidden="true">♪</span>
    <h2 class="jlms-category-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=category&id='
        . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
    <p class="jlms-category-card__description"><?= $this
        ->escape(\Joomla\String\StringHelper::substr(strip_tags((string) $item->description), 0, 300)) ?></p>
+   <a class="jlms-category-card__link" href="<?= Route::_('index.php?option=com_jlms&view=category&id='
+       . (int) $item->id) ?>"><?= Text::_('COM_JLMS_COURSES') ?> <span aria-hidden="true">→</span></a>
   </article>
  <?php endforeach; ?>
  <?php if (!$this->items) :

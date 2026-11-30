@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.18] — dettaglio corso JD Learn allineato al mockup
+
+- Programma didattico in righe numerate, con moduli, requisiti e anteprime preservati; descrizione e programma precedono gli altri dettagli del corso.
+- Scheda “Informazioni sul corso” resa compatta e affiancata al contenuto, con conteggio localizzato delle lezioni e profili docenti collegati, inclusa la foto locale Joomla quando disponibile.
+- Nessun testo editoriale aggiunto alle viste.
+
+
 ## [2.3.0-rc.17] — spaziatura naturale delle schede catalogo
 
 - Rimuove l’altezza minima artificiale delle schede e i margini automatici che creavano vuoti tra descrizione, docente e stato.

@@ -271,21 +271,25 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             <?php endif; ?>
             <?php
             $enrollment = $this->cardEnrollmentStates[(int) $item->id] ?? null;
-            $learningLabel = $enrollment !== null ? [
-                'not_started' => 'COM_JLMS_DASHBOARD_NOT_STARTED',
-                'in_progress' => 'COM_JLMS_DASHBOARD_IN_PROGRESS',
-                'completed' => 'COM_JLMS_DASHBOARD_COMPLETED',
-            ][$enrollment['learning_state']] ?? 'COM_JLMS_DASHBOARD_NOT_STARTED' : '';
-            $accessLabel = $enrollment !== null ? [
-                'language' => 'COM_JLMS_DASHBOARD_ACCESS_LANGUAGE',
-                'unavailable' => 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE',
-                'access' => 'COM_JLMS_DASHBOARD_ACCESS_ACCESS',
-                'suspended' => 'COM_JLMS_DASHBOARD_ACCESS_SUSPENDED',
-                'expired' => 'COM_JLMS_DASHBOARD_ACCESS_EXPIRED',
-                'cancelled' => 'COM_JLMS_DASHBOARD_ACCESS_CANCELLED',
-                'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
-                'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
-            ][$enrollment['access']] ?? 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE' : '';
+            $learningLabel = '';
+            $accessLabel = '';
+            if ($enrollment !== null) {
+                $learningLabel = [
+                    'not_started' => 'COM_JLMS_DASHBOARD_NOT_STARTED',
+                    'in_progress' => 'COM_JLMS_DASHBOARD_IN_PROGRESS',
+                    'completed' => 'COM_JLMS_DASHBOARD_COMPLETED',
+                ][$enrollment['learning_state']] ?? 'COM_JLMS_DASHBOARD_NOT_STARTED';
+                $accessLabel = [
+                    'language' => 'COM_JLMS_DASHBOARD_ACCESS_LANGUAGE',
+                    'unavailable' => 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE',
+                    'access' => 'COM_JLMS_DASHBOARD_ACCESS_ACCESS',
+                    'suspended' => 'COM_JLMS_DASHBOARD_ACCESS_SUSPENDED',
+                    'expired' => 'COM_JLMS_DASHBOARD_ACCESS_EXPIRED',
+                    'cancelled' => 'COM_JLMS_DASHBOARD_ACCESS_CANCELLED',
+                    'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
+                    'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
+                ][$enrollment['access']] ?? 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE';
+            }
             $hasPendingApproval = $enrollment === null
                 && !empty($this->cardPendingApprovals[(int) $item->id]);
             $canEnroll = $enrollment === null

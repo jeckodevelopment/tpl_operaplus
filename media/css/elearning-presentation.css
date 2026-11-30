@@ -136,6 +136,8 @@
 #jlms-quiz .jlms-quiz-question legend{padding:0 .3rem;color:#80623d;font-size:.76rem;font-weight:700}
 #jlms-quiz .jlms-quiz-question__prompt{margin:.5rem 0;color:#302126;font:400 1.15rem/1.4 Georgia,"Times New Roman",serif}
 #jlms-quiz .jlms-quiz-question__option{display:flex;align-items:flex-start;gap:.65rem;margin:.5rem 0;border:1px solid #ebe6df;border-radius:7px;padding:.65rem .75rem;color:#5f5759}
+#jlms-quiz .jlms-quiz-question__option.alert-success{border:1px solid #c8dcca;border-left:3px solid #507660;background:#edf5ed;color:#284e35}
+#jlms-quiz .jlms-quiz-question__option.alert-danger{border:1px solid #e8caca;border-left:3px solid #ae4c50;background:#f9eaea;color:#722b31}
 #jlms-quiz .jlms-quiz-question__option input{margin-top:.25rem;accent-color:#632b3a}
 #jlms-quiz-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.9rem}
 #jlms-quiz-actions button{min-height:2.5rem;border:1px solid #632b3a;border-radius:5px;background:#632b3a;padding:.55rem .9rem;color:#fff;font-weight:700}

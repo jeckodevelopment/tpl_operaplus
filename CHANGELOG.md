@@ -1,5 +1,13 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.22] — rifiniture schede e dettaglio corsi JD Learn
+
+- Le card del catalogo allineano stato e azione in fondo anche quando mancano descrizione o docente.
+- Il box informazioni mostra disponibilità dal/al con date di pubblicazione; la data finale è omessa se non valorizzata. Rimosso il pannello calendario.
+- Il completamento del corso è raccolto in un accordion chiuso, nella colonna del programma.
+- Il programma mostra la durata registrata per ogni lezione quando disponibile e marca solo le lezioni opzionali.
+
+
 ## [2.3.0-rc.21] — recupero del ritratto contatto nel dettaglio corso
 
 - La vista corso recupera l’immagine pubblica del contatto Joomla associato al docente, applicando stato pubblicato, livelli di accesso e lingua anche alla categoria del contatto.

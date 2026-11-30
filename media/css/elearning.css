@@ -463,7 +463,7 @@
 #jlms-dashboard-filters :is(select, input, button) {
  min-height: 2.65rem;
  border: 1px solid #d9d0ca;
- border-radius: 6px;
+ border-radius: 5px;
  background: #fff;
  color: #30272c;
  padding: .5rem .7rem;

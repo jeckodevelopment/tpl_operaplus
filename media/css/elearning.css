@@ -202,7 +202,7 @@
 #jlms-course .op-jdlearn-course-hero__copy :is(h1, h2, a) { color: #fff; }
 #jlms-course-header { margin: 0 0 1rem; border: 0; border-radius: 0; background: transparent; padding: 0; }
 #jlms-course-title { max-width: 15ch; margin: 0 0 .75rem; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.1; }
-#jlms-course-category { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; margin: 0 0 .65rem; border: 1px solid rgba(209,181,120,.38); border-radius: 4px; background: rgba(209,181,120,.12); padding: .35rem .6rem; color: #e4c98e !important; font-size: .7rem; font-weight: 700; letter-spacing: .1em; line-height: 1.3; text-transform: uppercase; text-decoration: none; }
+#jlms-course-category { display: inline-block; margin-top: .2rem; color: #d9bd8c !important; font-size: .85rem; }
 #jlms-course-fields-after-title { margin-block: .75rem; }
 #jlms-course-cover {
  display: grid; place-items: center; min-width: 0; min-height: 23rem; height: 100%;
@@ -672,7 +672,3 @@
  #jlms-pathway-cover { grid-column: 1; grid-row: auto; }
 }
 
-
-/* Classroom details that follow the approved mockup. */
-#jlms-lesson-quiz,#jlms-lesson-quiz:visited,#jlms-lesson-quiz:hover,#jlms-lesson-quiz:focus-visible{border-color:#632b3a!important;background:#632b3a!important;color:#fff!important}
-#jlms-classroom-outline .jlms-classroom-lesson__status--completed{color:#9d8b66;font-size:.85rem;font-weight:700}

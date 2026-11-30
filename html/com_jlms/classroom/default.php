@@ -29,7 +29,12 @@ foreach ($orderedLessons as $position => $outlineLesson) {
     break;
 }
 $moduleLessonCounts = [];
+$totalLessonCount = count($item['outline']);
+$completedLessonCount = 0;
 foreach ($item['outline'] as $outlineEntry) {
+    if ($outlineEntry->state === 'completed') {
+        $completedLessonCount++;
+    }
     $moduleId = (int) $outlineEntry->module_id;
     $moduleLessonCounts[$moduleId] = ($moduleLessonCounts[$moduleId] ?? 0) + 1;
 }
@@ -84,6 +89,14 @@ foreach ($item['outline'] as $entry) {
           Text::_('COM_JLMS_SHOW_CURRICULUM') ?></button>
   </header>
  <nav id="jlms-classroom-outline" aria-label="<?= Text::_('COM_JLMS_CURRICULUM') ?>">
+  <p class="jlms-classroom-syllabus__summary"><?=
+        Text::sprintf(
+            $totalLessonCount === 1
+                ? 'TPL_OPERAPLUS_CLASSROOM_PROGRESS_SUMMARY_ONE'
+                : 'TPL_OPERAPLUS_CLASSROOM_PROGRESS_SUMMARY_MANY',
+            $completedLessonCount,
+            $totalLessonCount
+        ) ?></p>
  <?php foreach ($item['outline'] as $entry) :
         $entryIsCurrent = (int) $selected->id === (int) $entry->id;
         $entryStatusIsNotice = in_array($entry->schedule_state, ['upcoming', 'awaiting_start', 'closed'], true)
@@ -102,30 +115,40 @@ foreach ($item['outline'] as $entry) {
        </summary><ol>
         <?php endif; ?>
   <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>"
-    class="jlms-classroom-lesson<?= (int) $selected->id === (int) $entry->id ? ' jlms-classroom-lesson--current' : '' ?>">
+    class="jlms-classroom-lesson<?= $entryIsCurrent ? ' jlms-classroom-lesson--current' : '' ?>">
    <span class="jlms-classroom-lesson__status<?= $entryStatusIsNotice ? ' jlms-classroom-lesson__status--notice' : '' ?><?=
-        $entry->state === 'completed' ? ' jlms-classroom-lesson__status--completed' :
-        ($entryIsCurrent ? ' jlms-classroom-lesson__status--current' : '') ?>">
-    <?php if ($entry->state === 'completed') : ?>
-     <span role="img" aria-label="<?= Text::_('COM_JLMS_LESSON_COMPLETED') ?>">✓</span>
-    <?php elseif ($entry->schedule_state === 'upcoming') :
-        ?><?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?><?php
-    elseif ($entry->schedule_state === 'awaiting_start') :
-        ?><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $entry->schedule_after_days) ?><?php
-    elseif ($entry->schedule_state === 'closed') :
-        ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
-    elseif (!empty($entry->prerequisite_blocked)) :
-        ?><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?><?php
-    elseif ($entryIsCurrent || $entry->state === 'started') : ?>
-     <span role="img" aria-label="<?= Text::_('COM_JLMS_LESSON_IN_PROGRESS') ?>">▶</span>
-    else : ?>
+        $entry->state === 'completed' ? ' jlms-classroom-lesson__status--completed' : '' ?><?= 
+        $entryIsCurrent ? ' jlms-classroom-lesson__status--current' : '' ?><?= 
+        $entry->state === 'started' && !$entryIsCurrent ? ' jlms-classroom-lesson__status--started' : '' ?>"<?=
+        !$entryStatusIsNotice && ($entryIsCurrent || $entry->state === 'completed' || $entry->state === 'started')
+            ? ' role="img" aria-label="' . $this->escape(Text::_(
+                $entry->state === 'completed' && !$entryIsCurrent
+                    ? 'COM_JLMS_LESSON_COMPLETED'
+                    : 'COM_JLMS_LESSON_IN_PROGRESS'
+            )) . '"'
+            : '' ?>>
+    <?php if ($entryStatusIsNotice) :
+        if ($entry->schedule_state === 'upcoming') :
+            ?><?= Text::sprintf('COM_JLMS_LESSON_UPCOMING', $this->escape($entry->schedule_available_at)) ?><?php
+        elseif ($entry->schedule_state === 'awaiting_start') :
+            ?><?= Text::sprintf('COM_JLMS_LESSON_AWAITING_START', (int) $entry->schedule_after_days) ?><?php
+        elseif ($entry->schedule_state === 'closed') :
+            ?><?= Text::_('COM_JLMS_LESSON_CLOSED') ?><?php
+        else :
+            ?><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?><?php
+        endif;
+    elseif (!$entryIsCurrent && $entry->state !== 'completed' && $entry->state !== 'started') : ?>
      <span aria-hidden="true">○</span>
     <?php endif; ?>
    </span>
    <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $entry->id) ?>"<?=
-        (int) $selected->id === (int) $entry->id ? ' aria-current="page"' : '' ?>><?=
+        $entryIsCurrent ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
+   <?php if ($entryIsCurrent && $entry->state === 'completed' && !$entryStatusIsNotice) : ?>
+    <span class="jlms-classroom-lesson__completion" role="img"
+      aria-label="<?= $this->escape(Text::_('COM_JLMS_LESSON_COMPLETED')) ?>">✓</span>
+   <?php endif; ?>
   </li>
  <?php endforeach; ?>
  <?php if ($currentModule) :

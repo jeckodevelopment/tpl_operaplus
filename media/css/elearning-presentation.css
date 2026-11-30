@@ -619,3 +619,50 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  #jlms-lesson-content{grid-column:1!important;grid-row:2!important}
  #jlms-classroom-syllabus #jlms-classroom-outline{max-height:none;overflow:visible}
 }
+
+/* Keep lesson-state icons stable when JD Learn updates the status text in place. */
+#jlms-classroom-syllabus .jlms-classroom-syllabus__summary{
+ margin:0;
+ border-bottom:1px solid #f0ede8;
+ padding:.7rem 1rem;
+ color:#777168;
+ font-size:.72rem;
+}
+#jlms-classroom-outline .jlms-classroom-lesson{
+ grid-template-columns:1rem minmax(0,1fr) auto;
+}
+#jlms-classroom-outline .jlms-classroom-lesson a{grid-column:2;grid-row:1}
+#jlms-classroom-outline .jlms-classroom-lesson__status:not(.jlms-classroom-lesson__status--notice){
+ font-size:0;
+ color:transparent;
+}
+#jlms-classroom-outline .jlms-classroom-lesson__status--current:not(.jlms-classroom-lesson__status--notice)::before{
+ content:"▶";
+ color:#632b3a;
+ font-size:.66rem;
+}
+#jlms-classroom-outline .jlms-classroom-lesson__status--started:not(.jlms-classroom-lesson__status--notice)::before{
+ content:"▶";
+ color:#9d8b66;
+ font-size:.66rem;
+}
+#jlms-classroom-outline .jlms-classroom-lesson__status--completed:not(.jlms-classroom-lesson__status--current):not(.jlms-classroom-lesson__status--notice)::before{
+ content:"✓";
+ color:#80623d;
+ font-size:.82rem;
+}
+#jlms-classroom-outline .jlms-classroom-lesson__status--notice{
+ grid-column:1/-1;
+ grid-row:auto;
+ justify-content:flex-start;
+ color:#766b67;
+ font-size:.68rem;
+ font-weight:500;
+}
+#jlms-classroom-outline .jlms-classroom-lesson__completion{
+ grid-column:3;
+ grid-row:1;
+ color:#80623d;
+ font-size:.76rem;
+ font-weight:700;
+}

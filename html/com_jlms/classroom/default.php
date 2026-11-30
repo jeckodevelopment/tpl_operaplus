@@ -63,8 +63,8 @@ foreach ($item['outline'] as $entry) {
             count($orderedLessons)
         ) ?></p>
    </div>
-   <div class="jlms-classroom-header__meta">
-    <?php if (!empty($item['teachers'])) : ?>
+   <?php if (!empty($item['teachers'])) : ?>
+    <div class="jlms-classroom-header__meta">
      <p id="jlms-classroom-teachers" class="jlms-classroom-teachers">
       <?= Text::_('COM_JLMS_TEACHERS') ?>:
       <?php foreach ($item['teachers'] as $index => $teacher) :
@@ -73,10 +73,8 @@ foreach ($item['outline'] as $entry) {
               $this->escape($teacher['title']) ?></a><?php
       endforeach; ?>
      </p>
-    <?php endif; ?>
-    <a id="jlms-classroom-dashboard"
-      href="<?= Route::_('index.php?option=com_jlms&view=dashboard') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
-   </div>
+    </div>
+   <?php endif; ?>
   </div>
   <?php if ($item['progress_applicable']) : ?>
    <section id="jlms-learning-progress" aria-label="<?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>">
@@ -215,16 +213,7 @@ foreach ($item['outline'] as $entry) {
                   <div class="jlms-lesson-transcript__content"><?= $selected->video_transcript ?></div>
                   </details><?php
             endif; ?>
-            <?php if ($item['progress_applicable'] && $completionRule === 'manual') : ?>
-   <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
-    <input type="hidden" name="task" value="lesson.complete">
-    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
-    <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
-    <input type="hidden" name="jform[idempotency_key]" value="<?= $this->escape($this->mutationKey) ?>">
-                <?= HTMLHelper::_('form.token') ?>
-    <button class="btn btn-primary" type="submit"><?= Text::_('COM_JLMS_MARK_COMPLETE') ?></button>
-   </form>
-            <?php endif; ?>
+
    <div id="jlms-video-speed-control" hidden>
     <label for="jlms-video-speed"><?= Text::_('COM_JLMS_VIDEO_SPEED') ?></label>
     <select id="jlms-video-speed" aria-label="<?= $this->escape(Text::_('COM_JLMS_VIDEO_SPEED')) ?>">
@@ -275,6 +264,16 @@ foreach ($item['outline'] as $entry) {
             <?php endforeach; ?>
   </dl>
       <?php endif; ?>
+            <?php if ($selected->kind === 'video' && $item['progress_applicable'] && $completionRule === 'manual') : ?>
+   <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+    <input type="hidden" name="task" value="lesson.complete">
+    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
+    <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
+    <input type="hidden" name="jform[idempotency_key]" value="<?= $this->escape($this->mutationKey) ?>">
+                <?= HTMLHelper::_('form.token') ?>
+    <button class="btn btn-primary" type="submit"><?= Text::_('COM_JLMS_MARK_COMPLETE') ?></button>
+   </form>
+            <?php endif; ?>
       <?php if ($selected->kind === 'audio' && !empty($selected->audio_attachment)) : ?>
   <section id="jlms-audio-region" aria-labelledby="jlms-lesson-title">
    <audio id="jlms-audio-player" controls preload="metadata"

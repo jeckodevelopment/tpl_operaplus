@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.12] — testata catalogo JD Learn
+
+- Allinea la gerarchia della testata del catalogo al mockup: titolo e conteggio in evidenza, navigazione secondaria e spaziatura editoriale.
+- Usa il titolo e l’intestazione della voce di menu attiva quando configurati in Joomla; non aggiunge testi descrittivi hardcoded.
+- Mantiene ordinamento e filtri compatti subito sotto la testata.
+
+
 ## [2.3.0-rc.11] — schede catalogo JD Learn allineate al mockup
 
 - Sposta la categoria in un’etichetta sulla copertina.

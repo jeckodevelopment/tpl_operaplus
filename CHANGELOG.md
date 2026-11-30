@@ -1,3 +1,9 @@
+## [2.3.0-rc.26] — rifinitura del syllabus in aula
+
+- Il riepilogo delle lezioni completate usa stringhe localizzate in italiano e inglese.
+- Gli indicatori di completamento e lezione corrente restano visibili quando JD Learn aggiorna lo stato senza ricaricare la pagina.
+- La lezione corrente completata mostra distintamente la selezione e il completamento.
+
 ## [2.3.0-rc.25] — programma del corso nell’aula JD Learn
 
 - L’aula presenta il programma in una scheda dedicata con moduli espandibili, conteggio localizzato delle lezioni e stati visivi per le lezioni completate e in corso.

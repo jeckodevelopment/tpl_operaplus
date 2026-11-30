@@ -21,20 +21,24 @@ use Joomla\CMS\Uri\Uri;
         $summary = trim((string) ($teacher->bio ?? ''));
         ?>
   <article class="jlms-card jlms-course-card jlms-teacher-card">
-        <?php if ($validImage) : ?>
-   <div class="jlms-teacher-card__cover"><img src="<?= $this->escape(Uri::root()
-       . implode('/', array_map('rawurlencode', explode('/', $image)))) ?>"
-           alt="<?= !empty($params['image_decorative']) ? '' : $this->escape((string) ($params['image_alt'] ?? '')) ?>"
-           loading="lazy"
-           decoding="async"></div>
-        <?php endif; ?>
+   <div class="jlms-teacher-card__cover" aria-hidden="true"></div>
    <div class="jlms-teacher-card__content">
-    <h2 class="jlms-teacher-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
+    <div class="jlms-teacher-card__identity">
+        <?php if ($validImage) : ?>
+     <img class="jlms-teacher-card__portrait" src="<?= $this->escape(Uri::root()
+       . implode('/', array_map('rawurlencode', explode('/', $image)))) ?>"
+       alt="<?= !empty($params['image_decorative']) ? '' : $this->escape((string) ($params['image_alt'] ?? '')) ?>"
+       loading="lazy" decoding="async">
+        <?php endif; ?>
+     <h2 class="jlms-teacher-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
         . (int) $teacher->id) ?>"><?= $this->escape($teacher->title) ?></a></h2>
-        <?php if ($summary !== '') :
-            ?><p class="jlms-teacher-card__summary"><?= $this
-                ->escape(\Joomla\String\StringHelper::substr(strip_tags($summary), 0, 300)) ?></p><?php
-        endif; ?>
+    </div>
+        <?php if ($summary !== '') : ?>
+     <p class="jlms-teacher-card__summary"><?= $this
+       ->escape(\Joomla\String\StringHelper::substr(strip_tags($summary), 0, 180)) ?></p>
+        <?php endif; ?>
+    <a class="jlms-teacher-card__profile" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id='
+        . (int) $teacher->id) ?>" aria-label="<?= $this->escape($teacher->title) ?>"><span aria-hidden="true">→</span></a>
    </div>
   </article>
  <?php endforeach; ?>

@@ -1,5 +1,11 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.21] — recupero del ritratto contatto nel dettaglio corso
+
+- La vista corso recupera l’immagine pubblica del contatto Joomla associato al docente, applicando stato pubblicato, livelli di accesso e lingua anche alla categoria del contatto.
+- Se il contatto non ha un’immagine pubblica valida, resta il ripiego sul ritratto JD Learn.
+
+
 ## [2.3.0-rc.20] — ritratto docente dal contatto Joomla
 
 - Il dettaglio corso usa direttamente l’immagine del contatto Joomla già filtrata e validata dal modello pubblico di JD Learn.

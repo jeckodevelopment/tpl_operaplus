@@ -103,3 +103,17 @@
 @media(max-width:64rem){#jlms-catalog-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#jlms-catalog-filter-fields>:is(label,select,input){grid-area:auto!important}}
 #jlms-catalog-filter-fields>button[type=submit]{grid-area:6/4;min-height:2.55rem;border:1px solid #632b3a;border-radius:5px;background:#632b3a;color:#fff;padding:.55rem .9rem;font-weight:700;cursor:pointer}
 @media(max-width:48rem){#jlms-catalog-toolbar{align-items:flex-start;flex-wrap:wrap}#jlms-catalog-results-count{width:100%}#jlms-catalog-toolbar>label{flex:1;flex-wrap:wrap}#jlms-catalog-order{width:100%}#jlms-catalog-filter-fields{grid-template-columns:minmax(0,1fr)}#jlms-catalog-filter-fields>:is(label,select,input){grid-area:auto!important}}
+
+
+/* Course cards: category on the cover, then lesson count and duration. */
+#jlms-courses .jlms-course-card__cover{position:relative}
+#jlms-courses .jlms-course-card__category{
+ position:absolute;top:.8rem;left:.8rem;z-index:1;max-width:calc(100% - 1.6rem);
+ border-radius:4px;background:rgba(255,253,249,.94);padding:.4rem .58rem;
+ color:#61502f;font-size:.62rem;font-weight:700;letter-spacing:.09em;line-height:1.3;
+ text-decoration:none;text-transform:uppercase
+}
+#jlms-courses .jlms-course-card__content>.jlms-course-card__category{position:static;display:inline-flex;align-self:flex-start;max-width:100%;background:#f5f1e8}
+#jlms-courses .jlms-course-card__meta{order:-1;margin:0;color:#827d74;font-size:.7rem;letter-spacing:.04em}
+#jlms-courses .jlms-course-card__meta+ .jlms-course-card__title{margin-top:0}
+@media(max-width:48rem){#jlms-courses .jlms-course-card__category{top:.7rem;left:.7rem}}

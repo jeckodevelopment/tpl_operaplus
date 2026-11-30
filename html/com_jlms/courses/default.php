@@ -163,12 +163,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             }
             $cover = (string) ($presentation['image'] ?? '');
             $duration = (int) ($presentation['estimated_minutes'] ?? 0);
-            $difficulty = (string) ($presentation['difficulty'] ?? '');
-            $difficultyKey = [
-            'beginner' => 'COM_JLMS_COURSE_BEGINNER',
-            'intermediate' => 'COM_JLMS_COURSE_INTERMEDIATE',
-            'advanced' => 'COM_JLMS_COURSE_ADVANCED',
-            ][$difficulty] ?? '';
+            $lessonCount = max(0, (int) ($item->lesson_count ?? 0));
             ?>
   <article id="jlms-course-card-<?= (int) $item->id ?>"
     class="jlms-card jlms-course-card"
@@ -183,12 +178,17 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                 <?php else :
                     ?><span class="jlms-course-card__cover-placeholder" aria-hidden="true"></span><?php
                 endif; ?>
+      <a class="jlms-course-card__category" href="<?=
+          Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?=
+          $this->escape($item->category_title) ?></a>
     </div>
             <?php endif; ?>
    <div class="jlms-course-card__content">
+            <?php if (!$this->showCover) : ?>
     <a class="jlms-course-card__category" href="<?=
         Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?=
         $this->escape($item->category_title) ?></a>
+            <?php endif; ?>
     <h2 class="jlms-course-card__title"><a href="<?=
         Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?=
         $this->escape($item->title) ?></a></h2>
@@ -261,16 +261,24 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
      <p class="jlms-course-card__admission"><?= Text::_($item->enrollment_mode === 'approval'
          ? 'COM_JLMS_CATALOG_APPROVAL_REQUIRED' : 'COM_JLMS_CATALOG_AUTO_ENROLLMENT') ?></p>
             <?php endif; ?>
-            <?php if ($duration > 0 || $difficultyKey !== '') : ?>
+            <?php if ($lessonCount > 0 || $duration > 0) : ?>
      <p class="jlms-course-card__meta">
+                <?php if ($lessonCount > 0) : ?>
+      <?= Text::plural('COM_JLMS_COURSE_LESSONS', $lessonCount) ?>
+                <?php endif; ?>
+                <?php if ($lessonCount > 0 && $duration > 0) : ?> · <?php endif; ?>
                 <?php if ($duration > 0) :
-                    ?><?= Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', $duration) ?><?php
-                endif; ?>
-                <?php if ($duration > 0 && $difficultyKey !== '') :
-                    ?> · <?php
-                endif; ?>
-                <?php if ($difficultyKey !== '') :
-                    ?><?= Text::_($difficultyKey) ?><?php
+                    $durationHours = intdiv($duration, 60);
+                    $durationMinutes = $duration % 60;
+                    if ($durationHours > 0) :
+                        ?><?= Text::sprintf(
+                            'COM_JLMS_COURSE_CARD_DURATION_HOURS_MINUTES',
+                            $durationHours,
+                            $durationMinutes
+                        ) ?><?php
+                    else :
+                        ?><?= Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_MINUTES', $duration) ?><?php
+                    endif;
                 endif; ?>
      </p>
             <?php endif; ?>

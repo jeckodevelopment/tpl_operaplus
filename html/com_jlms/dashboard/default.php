@@ -14,30 +14,23 @@ use Joomla\CMS\Router\Route;
   <h1><?= Text::_('COM_JLMS_MY_TRAINING') ?></h1>
   <p><?= Text::_('COM_JLMS_MY_TRAINING_INTRO') ?></p>
  </header>
- <div id="jlms-dashboard-summary" class="jlms-my-course-grid">
-  <section class="jlms-card jlms-my-course" aria-labelledby="jlms-summary-courses-title">
-   <h2 id="jlms-summary-courses-title"><?= Text::_('COM_JLMS_MY_COURSES') ?></h2>
-   <dl class="jlms-summary-stats">
-    <div><dt><?= Text::_('COM_JLMS_DASHBOARD_NOT_STARTED') ?></dt><dd><?=
-         (int) $this->summary['not_started'] ?></dd></div>
-    <div><dt><?= Text::_('COM_JLMS_DASHBOARD_IN_PROGRESS') ?></dt><dd><?=
-         (int) $this->summary['in_progress'] ?></dd></div>
-    <div><dt><?= Text::_('COM_JLMS_DASHBOARD_COMPLETED') ?></dt><dd><?= (int) $this->summary['completed'] ?></dd></div>
-   </dl>
-   <a id="jlms-dashboard-my-courses-link"
-    href="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
+ <div id="jlms-dashboard-summary">
+  <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-in-progress-title">
+   <h2 id="jlms-summary-in-progress-title"><?= Text::_('COM_JLMS_DASHBOARD_IN_PROGRESS') ?></h2>
+   <strong class="jlms-dashboard-stat__value"><?= (int) $this->summary['in_progress'] ?></strong>
   </section>
-  <section class="jlms-card jlms-my-course" aria-labelledby="jlms-summary-certificates-title">
+  <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-completed-title">
+   <h2 id="jlms-summary-completed-title"><?= Text::_('COM_JLMS_DASHBOARD_COMPLETED') ?></h2>
+   <strong class="jlms-dashboard-stat__value"><?= (int) $this->summary['completed'] ?></strong>
+  </section>
+  <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-not-started-title">
+   <h2 id="jlms-summary-not-started-title"><?= Text::_('COM_JLMS_DASHBOARD_NOT_STARTED') ?></h2>
+   <strong class="jlms-dashboard-stat__value"><?= (int) $this->summary['not_started'] ?></strong>
+  </section>
+  <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-certificates-title">
    <h2 id="jlms-summary-certificates-title"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h2>
-   <p><?= Text::sprintf('COM_JLMS_MY_CERTIFICATES_COUNT', (int) $this->certificateCount) ?></p>
-   <a id="jlms-dashboard-my-certificates-link" href="<?=
-        Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?=
-        Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
-  </section>
-  <section class="jlms-card jlms-my-course" aria-labelledby="jlms-summary-preferences-title">
-   <h2 id="jlms-summary-preferences-title"><?= Text::_('COM_JLMS_PREFERENCES') ?></h2>
-   <a id="jlms-dashboard-preferences-link"
-    href="<?= Route::_('index.php?option=com_jlms&view=preferences') ?>"><?= Text::_('COM_JLMS_PREFERENCES') ?></a>
+   <strong class="jlms-dashboard-stat__value"><?= (int) $this->certificateCount ?></strong>
+   <a href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  </div>
  <?php if ($this->summary['latest'] !== null) : ?>

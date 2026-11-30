@@ -23,21 +23,8 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
   <?php if (trim(strip_tags((string) $pathway->description)) !== '') : ?>
    <div class="jlms-pathway-description content"><?= $pathway->description ?></div>
   <?php endif; ?>
-  <p id="jlms-pathway-course-count"><?=
-       Text::sprintf('COM_JLMS_PATHWAY_COURSE_COUNT', (int) $this->item['required_courses']) ?></p>
-  <?php if (!$this->isGuest && $this->item['progress'] !== null) : ?>
-   <label for="jlms-pathway-progress"><?=
-        Text::_('COM_JLMS_PATHWAY_PROGRESS') ?>: <?=
-        (int) $this->item['progress'] ?>%</label>
-   <progress id="jlms-pathway-progress"
-    max="100"
-    value="<?= (int) $this->item['progress'] ?>"><?= (int) $this->item['progress'] ?>%</progress>
-        <?php if ($this->item['has_unavailable_courses']) :
-            ?><p id="jlms-pathway-unavailable"><?= Text::_('COM_JLMS_PATHWAY_HAS_UNAVAILABLE') ?></p><?php
-        endif; ?>
-  <?php endif; ?>
  </header>
- <section id="jlms-pathway-sequence" aria-labelledby="jlms-pathway-sequence-title">
+ <div id="jlms-pathway-layout"><section id="jlms-pathway-sequence" aria-labelledby="jlms-pathway-sequence-title">
   <h2 id="jlms-pathway-sequence-title"><?= Text::_('COM_JLMS_PATHWAY_COURSES') ?></h2>
   <p class="jlms-pathway-sequence__intro"><?= Text::_('COM_JLMS_PATHWAY_SEQUENCE_INFO') ?></p>
   <ol id="jlms-pathway-courses" class="jlms-pathway-timeline">
@@ -90,6 +77,17 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
         ?><p id="jlms-pathway-empty"><?= Text::_('COM_JLMS_PATHWAY_NO_COURSES') ?></p><?php
   endif; ?>
  </section>
+ <aside id="jlms-pathway-summary" aria-labelledby="jlms-pathway-summary-title">
+  <h2 id="jlms-pathway-summary-title"><?= $this->escape($pathway->title) ?></h2>
+  <p id="jlms-pathway-course-count"><?= Text::sprintf('COM_JLMS_PATHWAY_COURSE_COUNT', (int) $this->item['required_courses']) ?></p>
+  <?php if (!$this->isGuest && $this->item['progress'] !== null) : ?>
+   <label for="jlms-pathway-progress"><?= Text::_('COM_JLMS_PATHWAY_PROGRESS') ?>: <?= (int) $this->item['progress'] ?>%</label>
+   <progress id="jlms-pathway-progress" max="100" value="<?= (int) $this->item['progress'] ?>"><?= (int) $this->item['progress'] ?>%</progress>
+   <?php if ($this->item['has_unavailable_courses']) : ?>
+    <p id="jlms-pathway-unavailable"><?= Text::_('COM_JLMS_PATHWAY_HAS_UNAVAILABLE') ?></p>
+   <?php endif; ?>
+  <?php endif; ?>
+ </aside></div>
  <a id="jlms-pathway-catalog"
     href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
 </article>

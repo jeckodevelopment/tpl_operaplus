@@ -213,28 +213,33 @@ endif; ?>
  <section id="jlms-course-facts"><h2><?= Text::_('COM_JLMS_COURSE_FACTS') ?></h2>
   <dl>
         <?php if ($lessonCount > 0) :
-            ?><dt><?= Text::_('COM_JLMS_CURRICULUM') ?></dt><dd id="jlms-course-lesson-count"><?=
-                Text::plural('COM_JLMS_COURSE_LESSONS', $lessonCount) ?></dd><?php
+            ?><div class="jlms-course-facts__pair"><dt><?= Text::_('TPL_OPERAPLUS_JDLEARN_LESSONS') ?></dt><dd id="jlms-course-lesson-count"><?=
+                Text::plural('COM_JLMS_COURSE_LESSONS', $lessonCount) ?></dd></div><?php
         endif; ?>
         <?php if (!empty($presentation['difficulty'])) :
-            ?><dt><?= Text::_('COM_JLMS_COURSE_DIFFICULTY') ?></dt>
-            <dd id="jlms-course-difficulty"><?= Text::_($difficultyLabels[$presentation['difficulty']]) ?></dd><?php
+            ?><div class="jlms-course-facts__pair"><dt><?= Text::_('COM_JLMS_COURSE_DIFFICULTY') ?></dt>
+            <dd id="jlms-course-difficulty"><?= Text::_($difficultyLabels[$presentation['difficulty']]) ?></dd></div><?php
         endif; ?>
         <?php if (!empty($presentation['estimated_minutes'])) :
-            ?><dt><?=
+            ?><div class="jlms-course-facts__pair"><dt><?=
                 Text::_('COM_JLMS_COURSE_ESTIMATED_MINUTES') ?></dt><dd id="jlms-course-estimated-duration"><?=
-                Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd><?php
+                Text::sprintf('COM_JLMS_COURSE_DURATION_VALUE', (int) $presentation['estimated_minutes']) ?></dd></div><?php
         endif; ?>
   </dl>
         <?php foreach ($courseTeachers as $teacher) :
             $teacherImage = '';
-            $teacherImageValue = trim((string) ($teacher['contact_image'] ?? ''))
-                ?: trim((string) ($teacher['image'] ?? ''));
-            if ($teacherImageValue !== '') {
+            foreach (['contact_image', 'image'] as $imageField) {
+                $candidateImage = trim((string) ($teacher[$imageField] ?? ''));
+                if ($candidateImage === '') {
+                    continue;
+                }
                 try {
-                    $teacherImage = CourseArtwork::path($teacherImageValue);
+                    $teacherImage = CourseArtwork::path($candidateImage);
                 } catch (\InvalidArgumentException) {
                     $teacherImage = '';
+                }
+                if ($teacherImage !== '') {
+                    break;
                 }
             }
             ?>

@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.19] — correzione riepilogo corso
+
+- Le informazioni del corso sono organizzate in righe complete, con separatori continui e spaziatura uniforme.
+- L’etichetta del conteggio lezioni usa le stringhe localizzate del template.
+- Il ritratto docente prova in sequenza l’immagine del contatto Joomla e quella del profilo JD Learn, conservando solo immagini locali valide.
+
+
 ## [2.3.0-rc.18] — dettaglio corso JD Learn allineato al mockup
 
 - Programma didattico in righe numerate, con moduli, requisiti e anteprime preservati; descrizione e programma precedono gli altri dettagli del corso.

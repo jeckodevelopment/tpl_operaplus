@@ -9,10 +9,24 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
-use Jlms\Component\Jlms\Administrator\Application\CourseSchedule;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 use Joomla\Database\DatabaseInterface;
 $course = $this->item['course'];
+$db = Factory::getContainer()->get(DatabaseInterface::class);
+$publicationQuery = $db->createQuery()
+    ->select('publish_up, publish_down')
+    ->from('#__jlms_courses')
+    ->where('id = :publicationCourseId')
+    ->bind(':publicationCourseId', (int) $course->id);
+$publicationDates = $db->setQuery($publicationQuery)->loadAssoc() ?: [];
+$publishUp = trim((string) ($publicationDates['publish_up'] ?? ''));
+$publishDown = trim((string) ($publicationDates['publish_down'] ?? ''));
+$availableFrom = $publishUp !== '' && !str_starts_with($publishUp, '0000-00-00')
+    ? HTMLHelper::_('date', $publishUp, 'd/m/Y')
+    : '';
+$availableUntil = $publishDown !== '' && !str_starts_with($publishDown, '0000-00-00')
+    ? HTMLHelper::_('date', $publishDown, 'd/m/Y')
+    : '';
 $courseTeachers = $this->item['teachers'] ?? [];
 $teacherIds = array_values(array_unique(array_filter(
     array_map(static fn(array $teacher): int => (int) ($teacher['id'] ?? 0), $courseTeachers),
@@ -25,7 +39,6 @@ if ($teacherIds) {
     if ($viewLevels) {
         $language = $app->getLanguage()->getTag();
         $levelList = implode(',', $viewLevels);
-        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $contactQuery = $db->createQuery()
             ->select('t.id AS teacher_id, c.id AS contact_id, c.image')
             ->from('#__jlms_teachers AS t')
@@ -66,6 +79,30 @@ if ($teacherIds) {
     }
 }
 $lessonGroups = $this->item['lessons'] ?? [];
+$lessonIds = [];
+foreach ($lessonGroups as $lessonGroup) {
+    if (!is_iterable($lessonGroup)) {
+        continue;
+    }
+    foreach ($lessonGroup as $lesson) {
+        $lessonId = (int) ($lesson->id ?? 0);
+        if ($lessonId > 0) {
+            $lessonIds[$lessonId] = $lessonId;
+        }
+    }
+}
+$lessonDurations = [];
+if ($lessonIds && !empty($course->current_version_id)) {
+    $durationQuery = $db->createQuery()
+        ->select('id, duration_ms')
+        ->from('#__jlms_lessons')
+        ->where('course_version_id = :durationVersionId')
+        ->whereIn('id', array_values($lessonIds))
+        ->bind(':durationVersionId', (int) $course->current_version_id);
+    foreach ($db->setQuery($durationQuery, 0, 5000)->loadObjectList() as $durationRow) {
+        $lessonDurations[(int) $durationRow->id] = (int) $durationRow->duration_ms;
+    }
+}
 $lessonCount = 0;
 foreach ($lessonGroups as $lessonGroup) {
     if (is_countable($lessonGroup)) {
@@ -83,12 +120,6 @@ $difficultyLabels = [
     'beginner' => 'COM_JLMS_COURSE_BEGINNER',
     'intermediate' => 'COM_JLMS_COURSE_INTERMEDIATE',
     'advanced' => 'COM_JLMS_COURSE_ADVANCED',
-];
-$calendarLabels = [
-    'publish_up' => 'COM_JLMS_CALENDAR_PUBLISH_UP',
-    'publish_down' => 'COM_JLMS_CALENDAR_PUBLISH_DOWN',
-    'starts_at' => 'COM_JLMS_CALENDAR_START',
-    'ends_at' => 'COM_JLMS_CALENDAR_END',
 ];
 $accessLabel = $this->hasContentAccess
     ? 'COM_JLMS_CONTENT_ACCESS_ALLOWED'
@@ -198,7 +229,16 @@ foreach ([1, 2, 3] as $position) {
       (int) $module->id ?>" class="jlms-module__title"><?= $this->escape($module->title) ?></h3>
    <ol class="jlms-module__lessons"><?php foreach ($moduleLessons as $lesson) :
         $lessonIndex++;
-        $lessonRequirementLabel = Text::_($lesson->required ? 'COM_JLMS_REQUIRED' : 'COM_JLMS_OPTIONAL');
+        $durationMs = (int) ($lessonDurations[(int) $lesson->id] ?? 0);
+        $durationMinutes = $durationMs > 0 ? max(1, (int) round($durationMs / 60000)) : 0;
+        $durationLabel = '';
+        if ($durationMinutes > 0) {
+            $durationHours = intdiv($durationMinutes, 60);
+            $remainingMinutes = $durationMinutes % 60;
+            $durationLabel = $durationHours > 0
+                ? Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_HOURS_MINUTES', $durationHours, $remainingMinutes)
+                : Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_MINUTES', $durationMinutes);
+        }
         $canPreviewLesson = !empty($this->item['public_previews'])
             && (string) $lesson->kind === 'text'
             && (int) $lesson->preview === 1;
@@ -210,9 +250,10 @@ foreach ([1, 2, 3] as $position) {
     <li id="jlms-lesson-<?= (int) $lesson->id ?>" class="jlms-lesson">
      <span class="jlms-lesson__number" aria-hidden="true"><?= sprintf('%02d', $lessonIndex) ?></span>
      <span class="jlms-lesson__title"><?= $this->escape($lesson->title) ?></span>
-     <span class="jlms-lesson__requirement"><?= $lessonRequirementLabel ?></span><?php if ($canPreviewLesson) :
-        ?> <a class="jlms-lesson__public-preview" href="<?= $lessonPreviewUrl ?>"><?= $previewActionLabel ?></a><?php
-                                          endif; ?></li>
+     <?php if ($durationLabel !== '') : ?><span class="jlms-lesson__duration"><?= $this->escape($durationLabel) ?></span><?php endif; ?>
+     <?php if (!(bool) $lesson->required) : ?><span class="jlms-lesson__requirement"><?= Text::_('TPL_OPERAPLUS_JDLEARN_OPTIONAL') ?></span><?php endif; ?>
+     <?php if ($canPreviewLesson) : ?><a class="jlms-lesson__public-preview" href="<?= $lessonPreviewUrl ?>"><?= $previewActionLabel ?></a><?php endif; ?>
+    </li>
    <?php endforeach; ?></ol>
   </section>
  <?php endforeach; ?></section>
@@ -260,6 +301,25 @@ foreach ([1, 2, 3] as $position) {
     <?php endif; ?></section><?php
 endif; ?>
 
+ <?php if (!empty($this->item['completion'])) :
+        $completion = $this->item['completion']; ?>
+ <details id="jlms-course-completion" class="jlms-course-completion">
+  <summary id="jlms-course-completion-title"><?= Text::_('COM_JLMS_COURSE_COMPLETION_TITLE') ?></summary>
+        <?php if ($completion['mode'] === 'consultation') : ?>
+   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_CONSULTATION_COMPLETION_UNAVAILABLE') ?></p>
+        <?php else : ?>
+   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_COURSE_COMPLETION_ALL_REQUIRED') ?></p>
+   <p id="jlms-course-completion-sequence"><?= Text::_($sequenceLabel) ?></p>
+   <p id="jlms-course-completion-video"><?= $completionVideoLabel ?></p>
+   <p id="jlms-course-completion-certificate"><?= Text::_($certificateLabel) ?></p>
+            <?php if ($completion['certificate_planned']) :
+                ?>
+<p class="small" id="jlms-course-certificate-caveat"><?= Text::_('COM_JLMS_COURSE_CERTIFICATE_CONDITIONAL') ?></p><?php
+            endif; ?>
+        <?php endif; ?>
+ </details>
+ <?php endif; ?>
+
  </div>
  <div id="jlms-course-sidebar" class="jlms-course-sidebar"><div class="jlms-course-sidebar__inner">
  <?php if (!empty($presentation['difficulty']) || !empty($presentation['estimated_minutes']) || $lessonCount > 0 || !empty($courseTeachers)) : ?>
@@ -272,6 +332,14 @@ endif; ?>
         <?php if (!empty($presentation['difficulty'])) :
             ?><div class="jlms-course-facts__pair"><dt><?= Text::_('COM_JLMS_COURSE_DIFFICULTY') ?></dt>
             <dd id="jlms-course-difficulty"><?= Text::_($difficultyLabels[$presentation['difficulty']]) ?></dd></div><?php
+        endif; ?>
+        <?php if ($availableFrom !== '') :
+            ?><div class="jlms-course-facts__pair"><dt><?= Text::_('TPL_OPERAPLUS_JDLEARN_AVAILABLE_FROM') ?></dt>
+            <dd id="jlms-course-available-from"><?= $this->escape($availableFrom) ?></dd></div><?php
+        endif; ?>
+        <?php if ($availableUntil !== '') :
+            ?><div class="jlms-course-facts__pair"><dt><?= Text::_('TPL_OPERAPLUS_JDLEARN_AVAILABLE_UNTIL') ?></dt>
+            <dd id="jlms-course-available-until"><?= $this->escape($availableUntil) ?></dd></div><?php
         endif; ?>
         <?php if (!empty($presentation['estimated_minutes'])) :
             ?><div class="jlms-course-facts__pair"><dt><?=
@@ -347,46 +415,6 @@ endif; ?>
 
  
  </div></div>
- <div id="jlms-course-supplemental" class="jlms-course-supplemental">
- <?php if (!empty($this->item['calendar'])) :
-        $calendar = $this->item['calendar']; ?>
- <section id="jlms-course-calendar"><h2><?=
-     Text::_('COM_JLMS_CALENDAR') ?></h2><p><?=
-     Text::_('COM_JLMS_CALENDAR_ZONE') ?>: <?=
-     $this->escape($calendar['timezone']) ?></p><dl>
-        <?php foreach ($calendarLabels as $key => $label) :
-            if ($calendar[$key] === null) {
-                continue;
-            }
-            $calendarDisplay = $this->escape(CourseSchedule::display(
-                $calendar[$key],
-                $calendar['timezone'],
-                true
-            )); ?>
- <dt><?= Text::_($label) ?></dt><dd><?= $calendarDisplay ?></dd><?php
-        endforeach; ?></dl>
- <p><?= Text::_('COM_JLMS_CALENDAR_POLICY') ?></p></section><?php
- endif; ?>
- <?php if (!empty($this->item['completion'])) :
-        $completion = $this->item['completion']; ?>
- <section id="jlms-course-completion" aria-labelledby="jlms-course-completion-title">
-  <h2 id="jlms-course-completion-title"><?= Text::_('COM_JLMS_COURSE_COMPLETION_TITLE') ?></h2>
-        <?php if ($completion['mode'] === 'consultation') : ?>
-   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_CONSULTATION_COMPLETION_UNAVAILABLE') ?></p>
-        <?php else : ?>
-   <p id="jlms-course-completion-policy"><?= Text::_('COM_JLMS_COURSE_COMPLETION_ALL_REQUIRED') ?></p>
-   <p id="jlms-course-completion-sequence"><?= Text::_($sequenceLabel) ?></p>
-   <p id="jlms-course-completion-video"><?= $completionVideoLabel ?></p>
-   <p id="jlms-course-completion-certificate"><?= Text::_($certificateLabel) ?></p>
-            <?php if ($completion['certificate_planned']) :
-                ?>
-<p class="small" id="jlms-course-certificate-caveat"><?= Text::_('COM_JLMS_COURSE_CERTIFICATE_CONDITIONAL') ?></p><?php
-            endif; ?>
-        <?php endif; ?>
- </section>
- <?php endif; ?>
- 
- </div>
 
  </div>
  <a id="jlms-course-back"

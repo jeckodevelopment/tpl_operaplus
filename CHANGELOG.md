@@ -1,3 +1,9 @@
+## [2.3.0-rc.29] — ordine dei contenuti nell’aula
+
+- Nella lezione video, il player precede titolo e stato della lezione, seguendo la gerarchia del mockup approvato.
+- Ridimensionate le intestazioni dell’aula e rifinite spaziatura e testo di stato.
+- Conservati i controlli, gli identificatori e le stringhe gestite dal componente e dai file lingua.
+
 ## [2.3.0-rc.28] — etichette del programma in aula
 
 - Il titolo della scheda syllabus usa la formulazione approvata “Programma del corso”, gestita nei file lingua del template.

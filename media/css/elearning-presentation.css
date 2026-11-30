@@ -28,6 +28,7 @@
 #jlms-teacher-profile .jlms-teacher-profile__hero>img{grid-column:1;grid-row:1;width:6.6rem;height:6.6rem;border:3px solid #d6b773;border-radius:50%;object-fit:cover}
 #jlms-teacher-profile .jlms-teacher-profile__hero--no-image{grid-template-columns:minmax(0,1fr)}
 #jlms-teacher-profile .jlms-teacher-profile__hero--no-image .jlms-teacher-profile__identity{grid-column:1}
+#jlms-teacher-profile #jlms-teacher-fields:empty{display:none}
 #jlms-teacher-profile #jlms-teacher-fields,#jlms-teacher-profile .jlms-teacher-profile__courses{min-width:0;margin:0;border:1px solid #e7ded8;border-radius:10px;background:#fff;padding:1.25rem;box-shadow:0 10px 28px #251a180b}
 #jlms-teacher-profile #jlms-teacher-fields{display:grid;align-content:start;gap:.2rem}
 #jlms-teacher-profile #jlms-teacher-fields>div{padding:.8rem 0;border-bottom:1px solid #f0ece7}
@@ -105,6 +106,7 @@
 #jlms-pathway-header{grid-area:header;display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,.7fr);align-items:center;gap:1.5rem;margin:0 0 .3rem;border-radius:11px;background:#292321;padding:1.5rem 1.8rem;color:#f8f4ef}
 #jlms-pathway-header h1{margin:0;color:#fff}
 #jlms-pathway-cover{grid-column:2;grid-row:1/4;overflow:hidden;border-radius:8px}
+#jlms-pathway-header:not(:has(#jlms-pathway-cover)){grid-template-columns:minmax(0,1fr)}
 #jlms-pathway-cover img{display:block;width:100%;height:100%;max-height:17rem;object-fit:cover}
 #jlms-pathway-header .jlms-pathway-description{grid-column:1;color:#ddd5cd}
 #jlms-pathway-header .jlms-pathway-description p{margin:.2rem 0}
@@ -124,10 +126,10 @@
 #jlms-pathway-summary progress{display:block;width:100%;height:.45rem;accent-color:#b78e63}
 #jlms-pathway-catalog{grid-column:1/-1}
 #jlms-quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 17.5rem;align-items:start;gap:1rem 1.15rem}
-#jlms-quiz-sidebar{position:sticky;top:1rem;display:grid;gap:.65rem;align-self:start}
+#jlms-quiz-sidebar{grid-column:2;grid-row:1;position:sticky;top:1rem;display:grid;gap:.65rem;align-self:start}
 #jlms-quiz-sidebar>section,#jlms-quiz-sidebar>p{margin:0;border:1px solid #e7ded8;border-radius:8px;background:#fff;padding:.8rem 1rem;color:#625a5c;font-size:.82rem}
 #jlms-quiz-rules p{margin:.25rem 0}
-#jlms-quiz-main{min-width:0}
+#jlms-quiz-main{grid-column:1;grid-row:1;min-width:0}
 #jlms-quiz-form{min-width:0}
 #jlms-quiz-questions{display:grid;gap:.8rem}
 #jlms-quiz .jlms-quiz-question{min-width:0;margin:0;border:1px solid #e7ded8;border-radius:9px;background:#fff;padding:1rem 1.15rem;box-shadow:0 10px 28px #251a180b}
@@ -167,7 +169,8 @@
 #jlms-category-catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
 #jlms-pathway{grid-template-columns:minmax(0,1fr);grid-template-areas:"header" "summary" "sequence"}
 #jlms-quiz-layout{grid-template-columns:minmax(0,1fr)}
-#jlms-quiz-sidebar{position:static}
+#jlms-quiz-main{grid-column:1;grid-row:1;order:1}
+#jlms-quiz-sidebar{grid-column:1;grid-row:2;position:static;order:2}
 #jlms-quiz-back{grid-column:1}
 #jlms-public-lesson-preview{grid-template-columns:minmax(0,1fr);grid-template-areas:"notice" "aside" "content"}
 }

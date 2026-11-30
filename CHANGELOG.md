@@ -1,3 +1,8 @@
+## [2.3.0-rc.24] — pulsanti arrotondati e ritorno al catalogo
+
+- Il collegamento “Tutti i corsi” nel dettaglio del corso usa lo stesso stile a pulsante degli altri ritorni al catalogo.
+- Uniformato a 5 px il raggio degli angoli dei pulsanti del template standard, del magazine e delle viste JD Learn.
+
 # Changelog — Opera+ per Joomla 6
 
 ## [2.3.0-rc.23] — hotfix query dettaglio corso

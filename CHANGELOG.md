@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.15] — fedeltà geometrica delle viste JD Learn
+
+- Corregge la scheda attestato con impaginazione informativa a sinistra e indicatore/download a destra, evitando la rottura verticale del pulsante.
+- Allinea le schede docente, categorie, corsi per categoria e i pannelli della dashboard alle proporzioni e alla gerarchia del mockup.
+- Riutilizza copertine, conteggi, durata, docenti, stato di accesso e azioni già disponibili in JD Learn; non introduce testi editoriali o dati dimostrativi.
+
+
 ## [2.3.0-rc.14] — formalizzazione dei layout frontend JD Learn
 
 - Formalizza in documentazione i dieci layout frontend approvati, con regole d’uso dei contenuti Joomla/JD Learn e vincoli responsive.

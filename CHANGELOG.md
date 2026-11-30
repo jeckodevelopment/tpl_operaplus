@@ -1,5 +1,10 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.11] — schede catalogo JD Learn allineate al mockup
+
+- Sposta la categoria in un’etichetta sulla copertina.
+- Mostra conteggio localizzato delle lezioni e durata compatta prima del titolo, usando i dati della versione pubblicata in JD Learn.
+
 ## [2.3.0-rc.10] — robustezza catalogo JD Learn
 
 - Evita il blocco di com_jlms se il registro Web Asset non contiene gli stili e-learning del template.

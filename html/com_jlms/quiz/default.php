@@ -111,7 +111,9 @@ $bestScoreSummary = $i['best']
             $optionId = (string) $o['id'];
             $optionIsSelected = in_array($optionId, $selectedOptionIds, true);
             $optionFeedbackClass = $reviewFeedbackAvailable && $optionIsSelected
-                ? (in_array($optionId, $correctOptionIds, true) ? ' alert alert-success' : ' alert alert-danger')
+                ? (in_array($optionId, $correctOptionIds, true)
+                    ? ' op-jdlearn-quiz-answer--correct alert alert-success'
+                    : ' op-jdlearn-quiz-answer--incorrect alert alert-danger')
                 : ''; ?>
   <div class="jlms-quiz-question__option<?= $optionFeedbackClass ?>"><input id="<?= $this->escape($control) ?>"
   type="<?= $q['kind'] === 'multiple' ? 'checkbox' : 'radio' ?>" name="answer_<?= (int)$q['id'] ?>[]"

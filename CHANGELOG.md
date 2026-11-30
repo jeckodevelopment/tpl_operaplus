@@ -1,3 +1,9 @@
+## [2.3.0-rc.35] — pagina docente e feedback dei quiz
+
+- Ridisegnato il profilo docente secondo il mockup: ritratto, identità, azioni localizzate e scheda corsi; i campi profilo vuoti non generano più pannelli vuoti.
+- Le schede dei corsi del docente mostrano categoria, numero di lezioni e collegamento al corso usando i dati pubblici disponibili.
+- Resi espliciti gli stati verde e rosso delle risposte selezionate nei tentativi conclusi con feedback disponibile, con regole CSS prioritarie rispetto agli stili Joomla/Bootstrap.
+
 ## [2.3.0-rc.34] — evidenziazione delle risposte al Quiz
 
 - Dopo la consegna, le opzioni selezionate corrette e non corrette riprendono gli avvisi verde e rosso del template, quando il feedback è disponibile.

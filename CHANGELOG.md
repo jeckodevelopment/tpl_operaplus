@@ -1,3 +1,7 @@
+## [2.3.0-rc.33] — docente sotto il titolo della lezione
+
+- Spostata la chip con ritratto e nome del docente sotto il titolo della lezione nell’aula, con lo stesso collegamento al profilo.
+
 ## [2.3.0-rc.32] — docente in aula e gerarchia Quiz
 
 - Il docente compare sotto il titolo del corso e la posizione lezione, in una chip con ritratto del contatto Joomla e fallback al profilo JD Learn.

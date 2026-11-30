@@ -39,6 +39,7 @@ foreach ($item['outline'] as $outlineEntry) {
     $moduleLessonCounts[$moduleId] = ($moduleLessonCounts[$moduleId] ?? 0) + 1;
 }
 $currentModule = 0;
+$moduleNumber = 0;
 $selectedModule = 0;
 foreach ($item['outline'] as $entry) {
     if ((int) $entry->id === (int) $selected->id) {
@@ -78,7 +79,7 @@ foreach ($item['outline'] as $entry) {
  <div id="jlms-classroom-layout" class="jlms-classroom-layout">
  <aside id="jlms-classroom-syllabus" class="jlms-classroom-syllabus">
   <header class="jlms-classroom-syllabus__header">
-   <h2><?= Text::_('COM_JLMS_CURRICULUM') ?></h2>
+   <h2><?= Text::_('TPL_OPERAPLUS_CLASSROOM_SYLLABUS_TITLE') ?></h2>
    <button id="jlms-classroom-outline-toggle"
      class="jlms-classroom-outline-toggle"
      type="button"
@@ -106,12 +107,17 @@ foreach ($item['outline'] as $entry) {
             <?php if ($currentModule) :
                 ?></ol></details><?php
             endif;
-            $currentModule = (int) $entry->module_id; ?>
+            $currentModule = (int) $entry->module_id;
+            $moduleNumber++; ?>
    <details id="jlms-classroom-module-<?= $currentModule ?>"
      class="jlms-classroom-module"<?= $selectedModule === $currentModule ? ' open' : '' ?>>
        <summary class="jlms-classroom-module__summary">
+        <span class="jlms-classroom-module__number"><?= $moduleNumber ?>.</span>
         <span class="jlms-classroom-module__title"><?= $this->escape($entry->module_title) ?></span>
-        <small><?= (int) ($moduleLessonCounts[$currentModule] ?? 0) ?> <?= Text::_('TPL_OPERAPLUS_JDLEARN_LESSONS') ?></small>
+        <?php $moduleLessonCount = (int) ($moduleLessonCounts[$currentModule] ?? 0); ?>
+        <small><?= $moduleLessonCount === 1
+            ? Text::_('TPL_OPERAPLUS_CLASSROOM_LESSON_COUNT_ONE')
+            : Text::sprintf('TPL_OPERAPLUS_CLASSROOM_LESSON_COUNT_MANY', $moduleLessonCount) ?></small>
        </summary><ol>
         <?php endif; ?>
   <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>"

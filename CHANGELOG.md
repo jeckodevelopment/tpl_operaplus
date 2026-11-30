@@ -1,3 +1,8 @@
+## [2.3.0-rc.28] — etichette del programma in aula
+
+- Il titolo della scheda syllabus usa la formulazione approvata “Programma del corso”, gestita nei file lingua del template.
+- Il numero di lezioni nei moduli usa etichette singolari e plurali localizzate.
+
 ## [2.3.0-rc.27] — correzione etichetta conteggio lezioni in aula
 
 - Il conteggio delle lezioni nei moduli dell’aula usa la stringa localizzata del template, disponibile nel frontend in italiano e inglese.

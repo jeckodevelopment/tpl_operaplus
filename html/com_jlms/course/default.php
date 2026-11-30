@@ -233,7 +233,7 @@ endif; ?>
             if ($teacherImageValue !== '') {
                 try {
                     $teacherImage = CourseArtwork::path($teacherImageValue);
-                } catch (\\InvalidArgumentException) {
+                } catch (\InvalidArgumentException) {
                     $teacherImage = '';
                 }
             }

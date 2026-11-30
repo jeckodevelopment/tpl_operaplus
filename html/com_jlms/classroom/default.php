@@ -6,8 +6,66 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 $item = $this->item;
 $selected = $item['lesson'];
+
+$classroomTeachers = $item['teachers'] ?? [];
+$classroomTeacherIds = array_values(array_unique(array_filter(
+    array_map(static fn(array $teacher): int => (int) ($teacher['id'] ?? 0), $classroomTeachers),
+    static fn(int $id): bool => $id > 0
+)));
+$contactTeacherImages = [];
+if ($classroomTeacherIds) {
+    $db = Factory::getContainer()->get(DatabaseInterface::class);
+    $app = Factory::getApplication();
+    $viewLevels = array_map('intval', $app->getIdentity()->getAuthorisedViewLevels());
+    if ($viewLevels) {
+        $language = $app->getLanguage()->getTag();
+        $levelList = implode(',', $viewLevels);
+        $contactQuery = $db->createQuery()
+            ->select('t.id AS teacher_id, c.image')
+            ->from('#__jlms_teachers AS t')
+            ->innerJoin('#__contact_details AS c ON c.user_id = t.user_id')
+            ->innerJoin('#__categories AS cat ON cat.id = c.catid')
+            ->whereIn('t.id', $classroomTeacherIds)
+            ->where('t.user_id > 0')
+            ->where('t.state = 1')
+            ->where('c.published = 1')
+            ->where('c.access IN (' . $levelList . ')')
+            ->where('cat.published = 1')
+            ->where("cat.extension = 'com_contact'")
+            ->where(
+                'NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE ' .
+                'ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND ' .
+                '(ancestor.published <> 1 OR ancestor.access NOT IN (' . $levelList . ')))'
+            )
+            ->where("(c.language = '*' OR c.language = :contactLanguage)")
+            ->bind(':contactLanguage', $language)
+            ->where(
+                "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
+                "ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND " .
+                "ancestor.language <> '*' AND ancestor.language <> :contactCategoryLanguage)"
+            )
+            ->bind(':contactCategoryLanguage', $language)
+            ->order('t.id, c.id');
+        foreach ($db->setQuery($contactQuery, 0, 500)->loadObjectList() as $contact) {
+            $teacherId = (int) $contact->teacher_id;
+            if (isset($contactTeacherImages[$teacherId]) || trim((string) $contact->image) === '') {
+                continue;
+            }
+            try {
+                $contactTeacherImages[$teacherId] = CourseArtwork::path((string) $contact->image);
+            } catch (\InvalidArgumentException) {
+                // Invalid contact media falls back to the JD Learn teacher profile image.
+            }
+        }
+    }
+}
+
 $completionRule = (string) ($selected->completion_rule
     ?? ((string) ($selected->kind ?? '') === 'video' ? 'video_coverage' : 'manual'));
 $materialRegions = [
@@ -63,16 +121,25 @@ foreach ($item['outline'] as $entry) {
             count($orderedLessons)
         ) ?></p>
    </div>
-   <?php if (!empty($item['teachers'])) : ?>
-    <div class="jlms-classroom-header__meta">
-     <p id="jlms-classroom-teachers" class="jlms-classroom-teachers">
-      <?= Text::_('COM_JLMS_TEACHERS') ?>:
-      <?php foreach ($item['teachers'] as $index => $teacher) :
-          ?><?= $index ? ', ' : '' ?><a href="<?=
-              Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
-              $this->escape($teacher['title']) ?></a><?php
-      endforeach; ?>
-     </p>
+   <?php if ($classroomTeachers) : ?>
+    <div class="jlms-classroom-header__teachers">
+     <?php foreach ($classroomTeachers as $teacher) :
+         $teacherImage = $contactTeacherImages[(int) $teacher['id']] ?? '';
+         if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
+             try {
+                 $teacherImage = CourseArtwork::path((string) $teacher['image']);
+             } catch (\InvalidArgumentException) {
+                 $teacherImage = '';
+             }
+         } ?>
+     <a class="jlms-classroom-teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+      <?php if ($teacherImage !== '') : ?>
+       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
+         alt="" loading="lazy" decoding="async">
+      <?php endif; ?>
+      <span><?= $this->escape($teacher['title']) ?></span>
+     </a>
+     <?php endforeach; ?>
     </div>
    <?php endif; ?>
   </div>

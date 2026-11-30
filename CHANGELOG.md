@@ -1,3 +1,9 @@
+## [2.3.0-rc.32] — docente in aula e gerarchia Quiz
+
+- Il docente compare sotto il titolo del corso e la posizione lezione, in una chip con ritratto del contatto Joomla e fallback al profilo JD Learn.
+- La pagina Quiz distingue il timer e le regole, le domande e lo storico dei tentativi.
+- Lo storico è separato dalle azioni del quiz; le nuove etichette sono localizzate nei file lingua del template.
+
 ## [2.3.0-rc.31] — rifinitura dell’aula
 
 - Ridotto il margine superiore dell’aula e rimosso il link “I miei corsi” dall’intestazione.

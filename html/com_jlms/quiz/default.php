@@ -56,34 +56,43 @@ $bestScoreSummary = $i['best']
     : '';
 ?>
 <section id="jlms-quiz" class="jlms-quiz op-jdlearn-page op-jdlearn-page--quiz" data-enrollment-id="<?= (int)$i['enrollment_id'] ?>">
- <header id="jlms-quiz-header"><h1><?= $this->escape($i['title']) ?></h1></header>
+ <header id="jlms-quiz-header">
+  <h1><?= $this->escape($i['title']) ?></h1>
+  <?php if ($open) : ?>
+   <span class="jlms-quiz-state"><?= Text::_('TPL_OPERAPLUS_QUIZ_ATTEMPT_OPEN') ?></span>
+  <?php endif; ?>
+ </header>
  <div id="jlms-quiz-layout"><aside id="jlms-quiz-sidebar">
+ <section id="jlms-quiz-timing">
+  <p class="jlms-quiz-timing__label"><?= Text::_('TPL_OPERAPLUS_QUIZ_REMAINING_TIME') ?></p>
+  <p id="jlms-quiz-timer" role="timer" aria-live="off"></p>
+  <p id="jlms-quiz-availability"><?= $availabilitySummary ?></p>
+  <p id="jlms-quiz-time-allowance"><?= $timeAllowanceSummary ?></p>
+  <p id="jlms-quiz-extension"
+    role="status"
+    aria-live="polite"><?= Text::_('COM_JLMS_QUIZ_EXTEND_NOTICE') ?>: <?= (int) $i['extension_seconds'] ?></p>
+  <?php if (!$open && $i['start_window_close_at'] !== null) :
+      ?><p id="jlms-quiz-window-end"><?= $windowEndSummary ?></p><?php
+  endif; ?>
+  <p id="jlms-quiz-warning" role="alert" aria-live="assertive"></p>
+  <p id="jlms-quiz-status" role="status" aria-live="polite"></p>
+  <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
+ </section>
  <section id="jlms-quiz-rules">
   <p><?= $rulesLabel ?> <span id="jlms-quiz-duration"><?= (int)$i['time_seconds'] ?></span> s</p>
   <p><?= $attemptSummary ?></p>
   <p><?= Text::_('COM_JLMS_QUIZ_SAVE_NOTICE') ?></p>
  </section>
- <p id="jlms-quiz-availability"><?= $availabilitySummary ?></p>
- <p id="jlms-quiz-time-allowance"><?= $timeAllowanceSummary ?></p>
- <p id="jlms-quiz-extension"
-    role="status"
-    aria-live="polite"><?= Text::_('COM_JLMS_QUIZ_EXTEND_NOTICE') ?>: <?= (int)$i['extension_seconds'] ?></p>
- <?php if (!$open && $i['start_window_close_at'] !== null) :
-        ?><p id="jlms-quiz-window-end"><?= $windowEndSummary ?></p><?php
- endif; ?>
- <p id="jlms-quiz-warning" role="alert" aria-live="assertive"></p>
- <p id="jlms-quiz-status" role="status" aria-live="polite"></p>
- <p id="jlms-quiz-timer" role="timer" aria-live="off"></p>
- <noscript><p><?= Text::_('COM_JLMS_QUIZ_JS_REQUIRED') ?></p></noscript>
  <?php if ($attempt && !$open) : ?>
  <section id="jlms-quiz-result"><h2><?= Text::_('COM_JLMS_QUIZ_RESULT') ?></h2>
-<p><?= $attemptResultSummary ?></p>
-        <?php if ($attempt['state'] === 'invalidated') :
-            ?><p id="jlms-quiz-invalidated"><?= Text::_('COM_JLMS_QUIZ_CANCELLED_NOTICE') ?></p><?php
-        endif; ?>
-        <?php if (!$i['feedback_available']) :
-            ?><p><?= Text::_('COM_JLMS_QUIZ_FEEDBACK_LOCKED') ?></p><?php
-        endif; ?></section>
+  <p><?= $attemptResultSummary ?></p>
+  <?php if ($attempt['state'] === 'invalidated') :
+      ?><p id="jlms-quiz-invalidated"><?= Text::_('COM_JLMS_QUIZ_CANCELLED_NOTICE') ?></p><?php
+  endif; ?>
+  <?php if (!$i['feedback_available']) :
+      ?><p><?= Text::_('COM_JLMS_QUIZ_FEEDBACK_LOCKED') ?></p><?php
+  endif; ?>
+ </section>
  <?php endif; ?>
  </aside><div id="jlms-quiz-main">
  <form id="jlms-quiz-form">
@@ -141,6 +150,9 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
     (int)$i['active_attempt_id']) ?>"><?= Text::_('COM_JLMS_QUIZ_RESUME') ?></a><?php
  endif; ?>
  </div></form>
+
+ </div></div>
+ <?php if (!empty($i['history']) || !empty($i['best'])) : ?>
  <section id="jlms-quiz-history"><h2><?= Text::_('COM_JLMS_QUIZ_HISTORY') ?></h2>
  <?php if ($i['best']) :
         ?><p><?= $bestScoreSummary ?></p><?php
@@ -157,7 +169,7 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
     ?> · <?= Text::_('COM_JLMS_QUIZ_CANCELLED') ?><?php
         endif; ?></li><?php
      endforeach; ?></ol></section>
- </div></div>
+ <?php endif; ?>
  <a id="jlms-quiz-back"
  href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int)$i['enrollment_id'] .
     '&lesson_id=' . (int)$i['lesson_id']) ?>"><?= Text::_('COM_JLMS_QUIZ_CLASSROOM') ?></a>

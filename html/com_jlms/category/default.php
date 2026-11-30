@@ -154,7 +154,7 @@ value="<?= (int) $this->category->id ?>">
        $enrollment = $categoryCardEnrollmentStates[(int) $item->id] ?? null;
        ?>
    <article id="jlms-course-card-<?= (int) $item->id ?>" class="jlms-card jlms-course-card" data-course-id="<?= (int) $item->id ?>">
-        <?php if $categoryShowCover : ?>
+        <?php if ($categoryShowCover) : ?>
     <div class="jlms-course-card__cover">
              <?php if ($cover !== '') : ?>
      <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover)))) ?>"
@@ -168,7 +168,7 @@ value="<?= (int) $this->category->id ?>">
      <a class="jlms-course-card__category" href="<?= Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?= $this->escape((string) ($item->category_title ?? $this->category->title)) ?></a>
         <?php endif; ?>
      <h3 class="jlms-course-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h3>
-        <?php if ($categoryShowSummary && trim((string) ($item->summary ?? '')) !== '') : ?>
+        <?php if ($categoryShowSummary && trim((string) ($item->summary ?? '')) !== '')) : ?>
      <p class="jlms-course-card__summary"><?= $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
         <?php endif; ?>
         <?php if (!empty($categoryCardTeachers[(int) $item->id])) : ?>

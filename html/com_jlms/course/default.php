@@ -13,11 +13,12 @@ use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 use Joomla\Database\DatabaseInterface;
 $course = $this->item['course'];
 $db = Factory::getContainer()->get(DatabaseInterface::class);
+$publicationCourseId = (int) $course->id;
 $publicationQuery = $db->createQuery()
     ->select('publish_up, publish_down')
     ->from('#__jlms_courses')
     ->where('id = :publicationCourseId')
-    ->bind(':publicationCourseId', (int) $course->id);
+    ->bind(':publicationCourseId', $publicationCourseId);
 $publicationDates = $db->setQuery($publicationQuery)->loadAssoc() ?: [];
 $publishUp = trim((string) ($publicationDates['publish_up'] ?? ''));
 $publishDown = trim((string) ($publicationDates['publish_down'] ?? ''));
@@ -93,12 +94,13 @@ foreach ($lessonGroups as $lessonGroup) {
 }
 $lessonDurations = [];
 if ($lessonIds && !empty($course->current_version_id)) {
+    $durationVersionId = (int) $course->current_version_id;
     $durationQuery = $db->createQuery()
         ->select('id, duration_ms')
         ->from('#__jlms_lessons')
         ->where('course_version_id = :durationVersionId')
         ->whereIn('id', array_values($lessonIds))
-        ->bind(':durationVersionId', (int) $course->current_version_id);
+        ->bind(':durationVersionId', $durationVersionId);
     foreach ($db->setQuery($durationQuery, 0, 5000)->loadObjectList() as $durationRow) {
         $lessonDurations[(int) $durationRow->id] = (int) $durationRow->duration_ms;
     }

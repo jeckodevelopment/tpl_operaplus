@@ -330,3 +330,59 @@
 #jlms-courses .jlms-course-card__teachers{margin:.25rem 0 0;padding:.75rem 0 0}
 #jlms-courses .jlms-course-card__footer{margin-top:.25rem;padding-top:.7rem}
 #jlms-courses .jlms-course-card__content{gap:.55rem}
+
+
+/* JD Learn course detail: flat curriculum and combined course facts. */
+#jlms-course-layout{align-items:start}
+#jlms-course-main{min-width:0}
+#jlms-course-description,#jlms-course-outline,#jlms-course-main>.jlms-course-presentation-section{margin:0 0 1.5rem}
+#jlms-course-description h2,#jlms-course-outline>h2,#jlms-course-main>.jlms-course-presentation-section h2{
+ margin:0 0 .8rem;color:#302126;font:400 1.65rem/1.2 Georgia,"Times New Roman",serif
+}
+#jlms-course-description>div{color:#373034;line-height:1.7}
+#jlms-course-outline .jlms-module{margin:0;border:0;border-bottom:1px solid #e8e4dc;border-radius:0;background:transparent}
+#jlms-course-outline .jlms-module:first-of-type{border-top:1px solid #e8e4dc}
+#jlms-course-outline .jlms-module__title{
+ margin:0;padding:.8rem 0 .45rem;color:#80623d;font:700 .72rem/1.35 Arial,Helvetica,sans-serif;
+ letter-spacing:.1em;text-transform:uppercase
+}
+#jlms-course-outline .jlms-module__lessons{display:grid;gap:0;margin:0;padding:0;list-style:none}
+#jlms-course-outline .jlms-lesson{
+ display:grid;grid-template-columns:2.25rem minmax(0,1fr) max-content;align-items:center;gap:.3rem .8rem;
+ margin:0;border-top:1px solid #f0ece7;padding:.8rem 0;color:#373034
+}
+#jlms-course-outline .jlms-lesson__number{color:#a59c8f;font-size:.76rem;font-variant-numeric:tabular-nums}
+#jlms-course-outline .jlms-lesson__title{min-width:0;font-weight:600}
+#jlms-course-outline .jlms-lesson__requirement{grid-column:2;color:#71696a;font-size:.78rem}
+#jlms-course-outline .jlms-lesson__public-preview{grid-column:3;grid-row:1/3;color:#80623d;font-size:.8rem;font-weight:700}
+#jlms-course-sidebar .jlms-course-sidebar__inner{display:grid;gap:1rem}
+#jlms-course-facts{
+ align-self:start;margin:0;border:1px solid #e8e4dc;border-radius:9px;background:#fff;padding:1.25rem;
+ box-shadow:0 10px 28px #251a180b
+}
+#jlms-course-facts h2{margin:0 0 .8rem;color:#302126;font:400 1.35rem/1.2 Georgia,"Times New Roman",serif}
+#jlms-course-facts dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}
+#jlms-course-facts dt,#jlms-course-facts dd{margin:0;border-bottom:1px solid #f0ece7;padding:.65rem 0}
+#jlms-course-facts dt{color:#71696a;font-size:.82rem}
+#jlms-course-facts dd{max-width:12rem;color:#302126;font-size:.84rem;font-weight:700;text-align:right}
+#jlms-course-facts .jlms-course-facts__teacher{
+ display:flex;align-items:center;gap:.75rem;margin:.9rem 0 0;border-top:1px solid #e8e4dc;padding:.9rem 0 0
+}
+#jlms-course-facts .jlms-course-facts__teacher img{
+ flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border:1px solid #eee7dc;border-radius:50%;object-fit:cover;background:#f1eee7
+}
+#jlms-course-facts .jlms-course-facts__teacher-label{display:block;margin-bottom:.18rem;color:#8a8278;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
+#jlms-course-facts .jlms-course-facts__teacher a{color:#632b3a;font-size:.92rem;font-weight:700;text-decoration:none}
+#jlms-course-facts .jlms-course-facts__teacher a:hover,#jlms-course-facts .jlms-course-facts__teacher a:focus{text-decoration:underline}
+@media(max-width:900px){
+ #jlms-course-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "sidebar"!important}
+ #jlms-course-sidebar .jlms-course-sidebar__inner{grid-template-columns:minmax(0,1fr)}
+ #jlms-course-facts{max-width:none}
+}
+@media(max-width:620px){
+ #jlms-course-outline .jlms-lesson{grid-template-columns:1.8rem minmax(0,1fr);gap:.25rem .55rem}
+ #jlms-course-outline .jlms-lesson__requirement{grid-column:2}
+ #jlms-course-outline .jlms-lesson__public-preview{grid-column:2;grid-row:auto;justify-self:start}
+ #jlms-course-facts{padding:1rem}
+ #jlms-course-facts dd{max-width:9rem}
+}

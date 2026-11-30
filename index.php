@@ -24,6 +24,11 @@ if ($isJlms) {
             'elearning-fidelity.css',
             ['template.operaplus.elearning'],
         ],
+        [
+            'template.operaplus.elearning-presentation',
+            'elearning-presentation.css',
+            ['template.operaplus.elearning-fidelity'],
+        ],
     ];
     foreach ($learningStyles as [$name, $file, $dependencies]) {
         if (!$wa->assetExists('style', $name)) {

@@ -390,3 +390,33 @@
  #jlms-course-facts{padding:1rem}
  #jlms-course-facts dd{max-width:9rem}
 }
+
+
+/* Course cards keep status and action on a shared baseline at the bottom. */
+#jlms-courses .jlms-course-card__footer{margin-top:auto!important}
+
+/* Course outline duration and optional markers. */
+#jlms-course-outline .jlms-lesson{grid-template-columns:2.25rem minmax(0,1fr) max-content}
+#jlms-course-outline .jlms-lesson__number{grid-column:1;grid-row:1/4}
+#jlms-course-outline .jlms-lesson__title{grid-column:2;grid-row:1}
+#jlms-course-outline .jlms-lesson__duration{grid-column:3;grid-row:1;color:#71696a;font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#jlms-course-outline .jlms-lesson__requirement{grid-column:2;grid-row:2;color:#80623d;font-size:.72rem;font-weight:700}
+#jlms-course-outline .jlms-lesson__public-preview{grid-column:2/-1;grid-row:3;justify-self:start}
+#jlms-course-main .jlms-course-completion{
+ margin:1.25rem 0;border:1px solid #e8e4dc;border-radius:8px;background:#fff;padding:.85rem 1rem
+}
+#jlms-course-main .jlms-course-completion summary{
+ color:#51464a;font-size:.92rem;font-weight:700;cursor:pointer;list-style:none
+}
+#jlms-course-main .jlms-course-completion summary::-webkit-details-marker{display:none}
+#jlms-course-main .jlms-course-completion summary::after{content:"+";float:right;color:#80623d;font-size:1.1rem}
+#jlms-course-main .jlms-course-completion[open] summary::after{content:"−"}
+#jlms-course-main .jlms-course-completion p{margin:.55rem 0 0;color:#71696a;font-size:.84rem;line-height:1.55}
+@media(max-width:620px){
+ #jlms-course-outline .jlms-lesson{grid-template-columns:1.8rem minmax(0,1fr)}
+ #jlms-course-outline .jlms-lesson__number{grid-column:1;grid-row:1/5}
+ #jlms-course-outline .jlms-lesson__title{grid-column:2;grid-row:1}
+ #jlms-course-outline .jlms-lesson__duration{grid-column:2;grid-row:2}
+ #jlms-course-outline .jlms-lesson__requirement{grid-column:2;grid-row:3}
+ #jlms-course-outline .jlms-lesson__public-preview{grid-column:2;grid-row:4}
+}

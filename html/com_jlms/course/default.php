@@ -235,7 +235,7 @@ endif; ?>
                 }
                 try {
                     $teacherImage = CourseArtwork::path($candidateImage);
-                } catch (\\InvalidArgumentException) {
+                } catch (\InvalidArgumentException) {
                     $teacherImage = '';
                 }
                 if ($teacherImage !== '') {

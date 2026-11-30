@@ -40,8 +40,6 @@
 #jlms-lesson-content{grid-area:lesson!important;min-width:0}
 #jlms-classroom-outline{grid-area:outline!important;position:sticky!important;top:1rem!important;align-self:start!important;max-height:min(78vh,52rem);overflow:auto}
 #jlms-classroom-outline-toggle{grid-area:toggle!important}
-#jlms-quiz:is(#jlms-quiz-start,#jlms-quiz-submit,button[type=submit],input[type=submit]){background:#632b3a!important;color:#fff!important;border-color:#632b3a!important}
-#jlms-quiz:is(#jlms-quiz-start,#jlms-quiz-submit,button[type=submit],input[type=submit]) *{color:#fff!important}
 @media(max-width:48rem){
 #jlms-course .op-jdlearn-course-hero{grid-template-columns:minmax(0,1fr)}
 #jlms-course-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "sidebar"!important}

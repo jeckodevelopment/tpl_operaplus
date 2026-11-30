@@ -18,6 +18,7 @@ $inlineMimeTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 $orderedLessons = array_values($item['outline']);
 $previousLesson = null;
 $nextLesson = null;
+$selectedLessonNumber = 0;
 // Navigation is strictly editorial and does not mutate learning progress.
 // Adjacent locked lessons remain visible but are not linked.
 foreach ($orderedLessons as $position => $outlineLesson) {
@@ -26,6 +27,7 @@ foreach ($orderedLessons as $position => $outlineLesson) {
     }
     $previousLesson = $orderedLessons[$position - 1] ?? null;
     $nextLesson = $orderedLessons[$position + 1] ?? null;
+    $selectedLessonNumber = $position + 1;
     break;
 }
 $moduleLessonCounts = [];
@@ -50,32 +52,47 @@ foreach ($item['outline'] as $entry) {
 ?>
 <section id="jlms-classroom" class="jlms-classroom op-jdlearn-page op-jdlearn-page--classroom" data-enrollment-id="<?= (int) $item['enrollment_id'] ?>">
  <header id="jlms-classroom-header">
-   <div class="jlms-classroom-header__heading">
-   <h1><?= $this->escape($item['title']) ?></h1>
- <?php if (!empty($item['teachers'])) :
-        ?><p id="jlms-classroom-teachers" class="jlms-classroom-teachers">
-        <?= Text::_('COM_JLMS_TEACHERS') ?>:
-        <?php foreach ($item['teachers'] as $index => $teacher) :
-            ?><?= $index ? ', ' : '' ?><a href="<?=
-                 Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
-                 $this->escape($teacher['title']) ?></a><?php
-        endforeach; ?>
- </p>
- <?php endif; ?></div><a id="jlms-classroom-dashboard"
-   href="<?= Route::_('index.php?option=com_jlms&view=dashboard') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a></header>
- <?php if ($item['progress_applicable']) : ?>
- <section id="jlms-learning-progress" aria-label="<?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>">
-  <label for="jlms-progress-meter"><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?= (int) $item['percent'] ?>%</label>
-  <progress id="jlms-progress-meter"
-    max="100"
-    value="<?= (int) $item['percent'] ?>"><?= (int) $item['percent'] ?>%</progress>
-        <?php if ($item['completed_at']) :
-            ?><p id="jlms-course-completed" role="status"><?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
-        endif; ?>
- </section>
- <?php else :
-        ?><p id="jlms-consultation-mode" role="status"><?= Text::_('COM_JLMS_CONSULTATION_MODE_NOTICE') ?></p><?php
- endif; ?>
+  <div class="jlms-classroom-header__heading">
+   <div class="jlms-classroom-header__title-row">
+    <h1><?= $this->escape($item['title']) ?></h1>
+    <span aria-hidden="true">/</span>
+    <p id="jlms-classroom-lesson-position"><?=
+        Text::sprintf(
+            'TPL_OPERAPLUS_CLASSROOM_LESSON_POSITION',
+            $selectedLessonNumber,
+            count($orderedLessons)
+        ) ?></p>
+   </div>
+   <div class="jlms-classroom-header__meta">
+    <?php if (!empty($item['teachers'])) : ?>
+     <p id="jlms-classroom-teachers" class="jlms-classroom-teachers">
+      <?= Text::_('COM_JLMS_TEACHERS') ?>:
+      <?php foreach ($item['teachers'] as $index => $teacher) :
+          ?><?= $index ? ', ' : '' ?><a href="<?=
+              Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
+              $this->escape($teacher['title']) ?></a><?php
+      endforeach; ?>
+     </p>
+    <?php endif; ?>
+    <a id="jlms-classroom-dashboard"
+      href="<?= Route::_('index.php?option=com_jlms&view=dashboard') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
+   </div>
+  </div>
+  <?php if ($item['progress_applicable']) : ?>
+   <section id="jlms-learning-progress" aria-label="<?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>">
+    <label for="jlms-progress-meter"><?= Text::_('TPL_OPERAPLUS_CLASSROOM_PROGRESS_LABEL') ?></label>
+    <progress id="jlms-progress-meter"
+      max="100"
+      value="<?= (int) $item['percent'] ?>"><?= (int) $item['percent'] ?>%</progress>
+    <strong id="jlms-progress-percent"><?= (int) $item['percent'] ?>%</strong>
+    <?php if ($item['completed_at']) :
+        ?><p id="jlms-course-completed" role="status"><?= Text::_('COM_JLMS_LEARNING_COMPLETED') ?></p><?php
+    endif; ?>
+   </section>
+  <?php else : ?>
+   <p id="jlms-consultation-mode" role="status"><?= Text::_('COM_JLMS_CONSULTATION_MODE_NOTICE') ?></p>
+  <?php endif; ?>
+ </header>
  <div id="jlms-classroom-layout" class="jlms-classroom-layout">
  <aside id="jlms-classroom-syllabus" class="jlms-classroom-syllabus">
   <header class="jlms-classroom-syllabus__header">

@@ -1,3 +1,7 @@
+## [2.3.0-rc.27] — correzione etichetta conteggio lezioni in aula
+
+- Il conteggio delle lezioni nei moduli dell’aula usa la stringa localizzata del template, disponibile nel frontend in italiano e inglese.
+
 ## [2.3.0-rc.26] — rifinitura del syllabus in aula
 
 - Il riepilogo delle lezioni completate usa stringhe localizzate in italiano e inglese.

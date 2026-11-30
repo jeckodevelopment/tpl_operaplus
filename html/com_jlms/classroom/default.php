@@ -111,7 +111,7 @@ foreach ($item['outline'] as $entry) {
      class="jlms-classroom-module"<?= $selectedModule === $currentModule ? ' open' : '' ?>>
        <summary class="jlms-classroom-module__summary">
         <span class="jlms-classroom-module__title"><?= $this->escape($entry->module_title) ?></span>
-        <small><?= (int) ($moduleLessonCounts[$currentModule] ?? 0) ?> <?= Text::_('COM_JLMS_LESSONS') ?></small>
+        <small><?= (int) ($moduleLessonCounts[$currentModule] ?? 0) ?> <?= Text::_('TPL_OPERAPLUS_JDLEARN_LESSONS') ?></small>
        </summary><ol>
         <?php endif; ?>
   <li id="jlms-classroom-lesson-<?= (int) $entry->id ?>"

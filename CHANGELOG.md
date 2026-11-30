@@ -1,3 +1,9 @@
+## [2.3.0-rc.30] — intestazione e avanzamento dell’aula
+
+- Riuniti titolo del corso, posizione della lezione e avanzamento nella riga compatta del mockup.
+- Il progresso usa etichette Joomla localizzate, barra proporzionata e percentuale.
+- Conservati link a docente e area didattica e messaggio di completamento.
+
 ## [2.3.0-rc.29] — ordine dei contenuti nell’aula
 
 - Nella lezione video, il player precede titolo e stato della lezione, seguendo la gerarchia del mockup approvato.

@@ -57,6 +57,7 @@ $bestScoreSummary = $i['best']
 ?>
 <section id="jlms-quiz" class="jlms-quiz op-jdlearn-page op-jdlearn-page--quiz" data-enrollment-id="<?= (int)$i['enrollment_id'] ?>">
  <header id="jlms-quiz-header"><h1><?= $this->escape($i['title']) ?></h1></header>
+ <div id="jlms-quiz-layout"><aside id="jlms-quiz-sidebar">
  <section id="jlms-quiz-rules">
   <p><?= $rulesLabel ?> <span id="jlms-quiz-duration"><?= (int)$i['time_seconds'] ?></span> s</p>
   <p><?= $attemptSummary ?></p>
@@ -84,6 +85,7 @@ $bestScoreSummary = $i['best']
             ?><p><?= Text::_('COM_JLMS_QUIZ_FEEDBACK_LOCKED') ?></p><?php
         endif; ?></section>
  <?php endif; ?>
+ </aside><div id="jlms-quiz-main">
  <form id="jlms-quiz-form">
  <div id="jlms-quiz-questions">
  <?php foreach ($i['questions'] as $index => $q) : ?>
@@ -155,6 +157,7 @@ echo $this->escape(implode(', ', $correctLabels)); ?></p><?= $q['explanation'] /
     ?> · <?= Text::_('COM_JLMS_QUIZ_CANCELLED') ?><?php
         endif; ?></li><?php
      endforeach; ?></ol></section>
+ </div></div>
  <a id="jlms-quiz-back"
  href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int)$i['enrollment_id'] .
     '&lesson_id=' . (int)$i['lesson_id']) ?>"><?= Text::_('COM_JLMS_QUIZ_CLASSROOM') ?></a>

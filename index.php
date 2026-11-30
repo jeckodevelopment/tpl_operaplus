@@ -11,8 +11,32 @@ $wa = $this->getWebAssetManager();
 $wa->useStyle('template.operaplus')->useScript('template.operaplus');
 $isJlms = $app->input->getCmd('option') === 'com_jlms';
 if ($isJlms) {
-    $wa->useStyle('template.operaplus.elearning')
-        ->useStyle('template.operaplus.elearning-fidelity');
+    // A partially refreshed template asset registry must not abort com_jlms
+    // rendering with an UnknownAssetException. Restore missing local entries.
+    $learningStyles = [
+        [
+            'template.operaplus.elearning',
+            'elearning.css',
+            ['template.operaplus'],
+        ],
+        [
+            'template.operaplus.elearning-fidelity',
+            'elearning-fidelity.css',
+            ['template.operaplus.elearning'],
+        ],
+    ];
+    foreach ($learningStyles as [$name, $file, $dependencies]) {
+        if (!$wa->assetExists('style', $name)) {
+            $wa->registerStyle(
+                $name,
+                Uri::root() . 'media/templates/site/operaplus/css/' . $file,
+                [],
+                [],
+                $dependencies,
+            );
+        }
+        $wa->useStyle($name);
+    }
 }
 $isMagazine = $this->params->get('presentationMode', 'standard') === 'magazine';
 // Preserve the legacy saved value 'google', but never connect to a font provider.

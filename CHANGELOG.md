@@ -1,5 +1,11 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.17] — spaziatura naturale delle schede catalogo
+
+- Rimuove l’altezza minima artificiale delle schede e i margini automatici che creavano vuoti tra descrizione, docente e stato.
+- Mantiene separatori e spaziature compatte seguendo il flusso effettivo dei contenuti.
+
+
 ## [2.3.0-rc.16] — catalogo corsi allineato al mockup
 
 - Riduce l’altezza delle copertine e riorganizza la scheda con metadati, titolo, descrizione, docente e azione in una gerarchia coerente col mockup.

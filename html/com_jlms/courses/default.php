@@ -25,6 +25,15 @@ $opJlmsHeroTitle = $opJlmsPageHeading !== '' ? $opJlmsPageHeading : Text::_('COM
 $opJlmsMenuTitle = trim((string) ($opJlmsActiveMenu->title ?? ''));
 $opJlmsHeroEyebrow = $opJlmsMenuTitle !== '' && $opJlmsMenuTitle !== $opJlmsHeroTitle
     ? $opJlmsMenuTitle : '';
+$opJlmsFilterContext = Text::_('COM_JLMS_ALL_COURSES');
+if ($this->categoryChoice > 0) {
+    foreach ($this->categories as $opJlmsFilterCategory) {
+        if ((int) $opJlmsFilterCategory->id === $this->categoryChoice) {
+            $opJlmsFilterContext = (string) $opJlmsFilterCategory->title;
+            break;
+        }
+    }
+}
 $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->categoryChoice > 0
     || $this->tagId > 0
@@ -43,7 +52,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
    <h1><?= $this->escape($opJlmsHeroTitle) ?></h1>
   </div>
   <div class="op-jdlearn-catalog-hero__aside">
-   <p id="jlms-catalog-total"><strong><?= $opJlmsCatalogTotal ?></strong><span><?= Text::_('COM_JLMS_COURSES') ?></span></p>
+   
    <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
     <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
     <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
@@ -66,7 +75,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>
 <div id="jlms-catalog-toolbar">
- <p id="jlms-catalog-results-count"><strong><?= $opJlmsCatalogTotal ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>
+ <p id="jlms-catalog-results-count"><?= Text::_('TPL_OPERAPLUS_JDLEARN_SHOWING') ?> <strong><?= $opJlmsCatalogTotal ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>
             <?php if ($this->showOrder) : ?>
   <label for="jlms-catalog-order"><?= Text::_('COM_JLMS_CATALOG_ORDER') ?></label>
   <select id="jlms-catalog-order" name="filter[order]"><option value="editorial"<?=
@@ -87,7 +96,12 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
 </div>
 <?php if ($this->showFilters) : ?>
  <details id="op-jlms-course-filter-panel" class="op-jdlearn-filters"<?= $opJlmsFiltersOpen ? ' open' : '' ?>>
-  <summary class="op-jdlearn-filters__summary"><span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span></summary>
+  <summary class="op-jdlearn-filters__summary">
+   <span class="op-jdlearn-filters__icon" aria-hidden="true">≡</span>
+   <span class="op-jdlearn-filters__label"><?= Text::_('TPL_OPERAPLUS_JDLEARN_FILTERS') ?></span>
+   <span class="op-jdlearn-filters__context"><?= $this->escape($opJlmsFilterContext) ?></span>
+   <span class="op-jdlearn-filters__toggle"><span class="op-jdlearn-filters__show"><?= Text::_('TPL_OPERAPLUS_JDLEARN_SHOW_FILTERS') ?></span><span class="op-jdlearn-filters__hide"><?= Text::_('TPL_OPERAPLUS_JDLEARN_HIDE_FILTERS') ?></span></span>
+  </summary>
   <div id="jlms-catalog-filter-fields">
             <?php if ($this->showCategory) : ?>
   <label for="jlms-catalog-category"><?= Text::_('COM_JLMS_CATALOG_CATEGORY') ?></label>
@@ -206,19 +220,29 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             <?php endif; ?>
    <div class="jlms-course-card__content">
             <?php if (!$this->showCover) : ?>
-    <a class="jlms-course-card__category" href="<?=
-        Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?=
-        $this->escape($item->category_title) ?></a>
+    <a class="jlms-course-card__category" href="<?= Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?= $this->escape($item->category_title) ?></a>
             <?php endif; ?>
-    <h2 class="jlms-course-card__title"><a href="<?=
-        Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?=
-        $this->escape($item->title) ?></a></h2>
+            <?php if ($lessonCount > 0 || $duration > 0) : ?>
+    <p class="jlms-course-card__meta">
+                <?php if ($lessonCount > 0) : ?><?= Text::plural('COM_JLMS_COURSE_LESSONS', $lessonCount) ?><?php endif; ?>
+                <?php if ($lessonCount > 0 && $duration > 0) : ?> · <?php endif; ?>
+                <?php if ($duration > 0) :
+                    $durationHours = intdiv($duration, 60);
+                    $durationMinutes = $duration % 60;
+                    if ($durationHours > 0) :
+                        ?><?= Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_HOURS_MINUTES', $durationHours, $durationMinutes) ?><?php
+                    else :
+                        ?><?= Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_MINUTES', $duration) ?><?php
+                    endif;
+                endif; ?>
+    </p>
+            <?php endif; ?>
+    <h2 class="jlms-course-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
             <?php if ($this->showSummary && trim((string) $item->summary) !== '') : ?>
-     <p class="jlms-course-card__summary"><?=
-         $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
+    <p class="jlms-course-card__summary"><?= $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
             <?php endif; ?>
             <?php if (!empty($this->cardTeachers[(int) $item->id])) : ?>
-     <p class="jlms-course-card__teachers"><span><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
+    <p class="jlms-course-card__teachers"><span class="visually-hidden"><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
                 <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) :
                     $teacherImage = '';
                     foreach (['contact_image', 'image'] as $imageField) {
@@ -236,85 +260,62 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                         }
                     }
                     ?>
-       <a class="jlms-course-card__teacher" href="<?=
-           Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?php
-           if ($teacherImage !== '') :
-               ?><img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-                 alt="" loading="lazy" decoding="async"><?php
-           endif; ?><?= $this->escape((string) $teacher['title']) ?></a>
+     <a class="jlms-course-card__teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+                    <?php if ($teacherImage !== '') : ?>
+      <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>" alt="" loading="lazy" decoding="async">
+                    <?php endif; ?>
+      <span><?= $this->escape((string) $teacher['title']) ?></span>
+     </a>
                 <?php endforeach; ?>
-     </p>
+    </p>
             <?php endif; ?>
-            <?php $enrollment = $this->cardEnrollmentStates[(int) $item->id] ?? null; ?>
-            <?php if ($enrollment !== null) :
+            <?php
+            $enrollment = $this->cardEnrollmentStates[(int) $item->id] ?? null;
+            $learningLabel = '';
+            $accessLabel = '';
+            if ($enrollment !== null) {
                 $learningLabel = [
-                'not_started' => 'COM_JLMS_DASHBOARD_NOT_STARTED',
-                'in_progress' => 'COM_JLMS_DASHBOARD_IN_PROGRESS',
-                'completed' => 'COM_JLMS_DASHBOARD_COMPLETED',
+                    'not_started' => 'COM_JLMS_DASHBOARD_NOT_STARTED',
+                    'in_progress' => 'COM_JLMS_DASHBOARD_IN_PROGRESS',
+                    'completed' => 'COM_JLMS_DASHBOARD_COMPLETED',
                 ][$enrollment['learning_state']] ?? 'COM_JLMS_DASHBOARD_NOT_STARTED';
                 $accessLabel = [
-                'language' => 'COM_JLMS_DASHBOARD_ACCESS_LANGUAGE',
-                'unavailable' => 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE',
-                'access' => 'COM_JLMS_DASHBOARD_ACCESS_ACCESS',
-                'suspended' => 'COM_JLMS_DASHBOARD_ACCESS_SUSPENDED',
-                'expired' => 'COM_JLMS_DASHBOARD_ACCESS_EXPIRED',
-                'cancelled' => 'COM_JLMS_DASHBOARD_ACCESS_CANCELLED',
-                'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
-                'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
+                    'language' => 'COM_JLMS_DASHBOARD_ACCESS_LANGUAGE',
+                    'unavailable' => 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE',
+                    'access' => 'COM_JLMS_DASHBOARD_ACCESS_ACCESS',
+                    'suspended' => 'COM_JLMS_DASHBOARD_ACCESS_SUSPENDED',
+                    'expired' => 'COM_JLMS_DASHBOARD_ACCESS_EXPIRED',
+                    'cancelled' => 'COM_JLMS_DASHBOARD_ACCESS_CANCELLED',
+                    'pending' => 'COM_JLMS_DASHBOARD_ACCESS_PENDING',
+                    'not_open' => 'COM_JLMS_DASHBOARD_ACCESS_NOT_OPEN',
                 ][$enrollment['access']] ?? 'COM_JLMS_DASHBOARD_ACCESS_UNAVAILABLE';
-                ?>
-     <p class="jlms-course-card__learning-state"><?= Text::_($learningLabel) ?><?php if (
-        $enrollment['access']
-         !== 'available'
-) :
-    ?> · <?= Text::_($accessLabel) ?><?php
-                                                 endif; ?></p>
-            <?php endif; ?>
-            <?php if ($enrollment === null && !empty($this->cardPendingApprovals[(int) $item->id])) : ?>
-     <p class="jlms-course-card__pending" role="status"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
-            <?php endif; ?>
-            <?php $canEnroll = $enrollment === null
-                && empty($this->cardPendingApprovals[(int) $item->id])
+            }
+            $hasPendingApproval = $enrollment === null
+                && !empty($this->cardPendingApprovals[(int) $item->id]);
+            $canEnroll = $enrollment === null
+                && !$hasPendingApproval
                 && (int) $item->admissions_open === 1
                 && (int) $item->delivery_enabled === 1
-                && in_array((string) $item->enrollment_mode, ['auto', 'approval'], true); ?>
-            <?php if ($canEnroll) : ?>
-     <p class="jlms-course-card__admission"><?= Text::_($item->enrollment_mode === 'approval'
-         ? 'COM_JLMS_CATALOG_APPROVAL_REQUIRED' : 'COM_JLMS_CATALOG_AUTO_ENROLLMENT') ?></p>
-            <?php endif; ?>
-            <?php if ($lessonCount > 0 || $duration > 0) : ?>
-     <p class="jlms-course-card__meta">
-                <?php if ($lessonCount > 0) : ?>
-      <?= Text::plural('COM_JLMS_COURSE_LESSONS', $lessonCount) ?>
+                && in_array((string) $item->enrollment_mode, ['auto', 'approval'], true);
+            ?>
+    <div class="jlms-course-card__footer">
+                <?php if ($enrollment !== null || $hasPendingApproval || $canEnroll) : ?>
+     <div class="jlms-course-card__status">
+                <?php if ($enrollment !== null) : ?>
+      <p class="jlms-course-card__learning-state"><?= Text::_($learningLabel) ?><?php if ($enrollment['access'] !== 'available') : ?> · <?= Text::_($accessLabel) ?><?php endif; ?></p>
+                <?php elseif ($hasPendingApproval) : ?>
+      <p class="jlms-course-card__pending" role="status"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
+                <?php elseif ($canEnroll) : ?>
+      <p class="jlms-course-card__admission"><?= Text::_($item->enrollment_mode === 'approval' ? 'COM_JLMS_CATALOG_APPROVAL_REQUIRED' : 'COM_JLMS_CATALOG_AUTO_ENROLLMENT') ?></p>
                 <?php endif; ?>
-                <?php if ($lessonCount > 0 && $duration > 0) : ?> · <?php endif; ?>
-                <?php if ($duration > 0) :
-                    $durationHours = intdiv($duration, 60);
-                    $durationMinutes = $duration % 60;
-                    if ($durationHours > 0) :
-                        ?><?= Text::sprintf(
-                            'COM_JLMS_COURSE_CARD_DURATION_HOURS_MINUTES',
-                            $durationHours,
-                            $durationMinutes
-                        ) ?><?php
-                    else :
-                        ?><?= Text::sprintf('COM_JLMS_COURSE_CARD_DURATION_MINUTES', $duration) ?><?php
-                    endif;
-                endif; ?>
-     </p>
-            <?php endif; ?>
-            <?php if (
-            $enrollment !== null && $enrollment['access'] === 'available' && (int) $item
-                ->delivery_enabled === 1
-) : ?>
-     <a class="jlms-course-card__action jlms-course-card__resume" href="<?=
-         Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $enrollment['id']) ?>"><?=
-         Text::_($enrollment['completed'] ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
-            <?php else : ?>
-    <a class="jlms-course-card__action" href="<?=
-        Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?=
-        Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
-            <?php endif; ?>
+     </div>
+                <?php endif; ?>
+                <?php if ($enrollment !== null && $enrollment['access'] === 'available' && (int) $item->delivery_enabled === 1) : ?>
+     <a class="jlms-course-card__action jlms-course-card__resume" href="<?= Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $enrollment['id']) ?>"><?= Text::_($enrollment['completed'] ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
+                <?php else : ?>
+     <a class="jlms-course-card__action" href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
+                <?php endif; ?>
+    </div>
    </div>
   </article>
      <?php endforeach; ?>

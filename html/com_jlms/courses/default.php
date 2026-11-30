@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 \defined('_JEXEC') or die;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
@@ -13,6 +14,17 @@ $opJlmsCatalogTotal = is_object($opJlmsPagination) && method_exists($opJlmsPagin
     ? (int) $opJlmsPagination->getTotal() : count($this->items ?? []);
 $opJlmsPaginationLinks = is_object($opJlmsPagination) && method_exists($opJlmsPagination, 'getPagesLinks')
     ? $opJlmsPagination->getPagesLinks() : '';
+$opJlmsActiveMenu = Factory::getApplication()->getMenu()->getActive();
+$opJlmsMenuParams = is_object($opJlmsActiveMenu) && method_exists($opJlmsActiveMenu, 'getParams')
+    ? $opJlmsActiveMenu->getParams() : null;
+$opJlmsShowPageHeading = is_object($opJlmsMenuParams)
+    && (bool) $opJlmsMenuParams->get('show_page_heading', 0);
+$opJlmsPageHeading = $opJlmsShowPageHeading
+    ? trim((string) $opJlmsMenuParams->get('page_heading', '')) : '';
+$opJlmsHeroTitle = $opJlmsPageHeading !== '' ? $opJlmsPageHeading : Text::_('COM_JLMS_COURSES');
+$opJlmsMenuTitle = trim((string) ($opJlmsActiveMenu->title ?? ''));
+$opJlmsHeroEyebrow = $opJlmsMenuTitle !== '' && $opJlmsMenuTitle !== $opJlmsHeroTitle
+    ? $opJlmsMenuTitle : '';
 $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->categoryChoice > 0
     || $this->tagId > 0
@@ -23,11 +35,20 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->pathwayId > 0;
 ?>
 <section id="jlms-courses" class="jlms-catalog op-jdlearn-page op-jdlearn-page--courses">
- <header id="jlms-catalog-header"><h1><?= Text::_('COM_JLMS_COURSES') ?></h1>
-  <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
-   <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
-   <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
-  </nav>
+ <header id="jlms-catalog-header" class="op-jdlearn-catalog-hero">
+  <div class="op-jdlearn-catalog-hero__copy">
+   <?php if ($opJlmsHeroEyebrow !== '') : ?>
+   <p class="op-jdlearn-catalog-hero__eyebrow"><?= $this->escape($opJlmsHeroEyebrow) ?></p>
+   <?php endif; ?>
+   <h1><?= $this->escape($opJlmsHeroTitle) ?></h1>
+  </div>
+  <div class="op-jdlearn-catalog-hero__aside">
+   <p id="jlms-catalog-total"><strong><?= $opJlmsCatalogTotal ?></strong><span><?= Text::_('COM_JLMS_COURSES') ?></span></p>
+   <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
+    <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
+    <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
+   </nav>
+  </div>
  </header>
  <?php if ($this->loadFailed) : ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">

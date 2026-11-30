@@ -1,5 +1,11 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.14] — formalizzazione dei layout frontend JD Learn
+
+- Formalizza in documentazione i dieci layout frontend approvati, con regole d’uso dei contenuti Joomla/JD Learn e vincoli responsive.
+- Allinea docente, area didattica, percorsi, quiz e anteprima lezione alla struttura del prototipo approvato.
+- Usa soltanto campi reali per riepiloghi, attestati, percorsi e preferenze; rimuove ogni necessità di contenuti segnaposto nelle viste.
+
 ## [2.3.0-rc.13] — rifiniture del quiz, della categoria e del syllabus
 
 - Corregge il contrasto del link che apre il quiz nell’aula.

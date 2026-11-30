@@ -8,6 +8,7 @@ use Joomla\CMS\Router\Route;
 $i = $this->item;
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
+$reviewFeedbackAvailable = $attempt && !$open && $i['feedback_available'];
 $rulesLabel = Text::_('COM_JLMS_QUIZ_RULES') . ': ' . (int) $i['question_count']
     . ' · ' . Text::_('COM_JLMS_QUIZ_THRESHOLD') . ' '
     . $this->escape((string) ($i['threshold'] / 100)) . '% · '
@@ -104,8 +105,15 @@ $bestScoreSummary = $i['best']
   <legend><?= Text::_('COM_JLMS_QUIZ_QUESTION') ?> <?= (int)($index + 1) ?> (<?= (int)$q['max_points'] ?>)</legend>
   <div class="jlms-quiz-question__prompt"><?= $q['prompt'] /* Sanitised core HTML at attempt creation. */ ?></div>
         <?php foreach ($q['options'] as $o) :
-            $control = 'jlms-quiz-option-' . (int)$q['id'] . '-' . $o['id']; ?>
-  <div class="jlms-quiz-question__option"><input id="<?= $this->escape($control) ?>"
+            $control = 'jlms-quiz-option-' . (int)$q['id'] . '-' . $o['id'];
+            $selectedOptionIds = array_map('strval', $q['selected'] ?? []);
+            $correctOptionIds = $reviewFeedbackAvailable ? array_map('strval', $q['correct'] ?? []) : [];
+            $optionId = (string) $o['id'];
+            $optionIsSelected = in_array($optionId, $selectedOptionIds, true);
+            $optionFeedbackClass = $reviewFeedbackAvailable && $optionIsSelected
+                ? (in_array($optionId, $correctOptionIds, true) ? ' alert alert-success' : ' alert alert-danger')
+                : ''; ?>
+  <div class="jlms-quiz-question__option<?= $optionFeedbackClass ?>"><input id="<?= $this->escape($control) ?>"
   type="<?= $q['kind'] === 'multiple' ? 'checkbox' : 'radio' ?>" name="answer_<?= (int)$q['id'] ?>[]"
   value="<?= $this->escape($o['id']) ?>"<?= in_array($o['id'], $q['selected'], true) ? ' checked' : '' ?>><label
   for="<?= $this->escape($control) ?>"><?= $this->escape($o['label']) ?></label></div>

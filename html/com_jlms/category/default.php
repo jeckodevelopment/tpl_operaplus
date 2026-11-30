@@ -8,9 +8,26 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
+use Jlms\Component\Jlms\Site\Helper\CatalogOptions;
 $gridListClass = $this->layout === 'list' ? ' jlms-course-grid--list' : '';
 $anyTeacherLabel = Text::_('COM_JLMS_CATALOG_ANY_TEACHER');
 $anyPathwayLabel = Text::_('COM_JLMS_CATALOG_ANY_PATHWAY');
+$categoryShowCover = CatalogOptions::enabled('catalog_show_cover');
+$categoryShowSummary = CatalogOptions::enabled('catalog_show_summary');
+$categoryCardTeachers = [];
+$categoryCardEnrollmentStates = [];
+$categoryCardPendingApprovals = [];
+try {
+    $categoryModel = $this->getModel();
+    $categoryCardTeachers = $categoryModel->getCardTeachers($this->items);
+    $categoryCardEnrollmentStates = $categoryModel->getCardEnrollmentStates($this->items);
+    $categoryCardPendingApprovals = $categoryModel->getCardPendingApprovals(
+        $this->items,
+        $categoryCardEnrollmentStates
+    );
+} catch (\Throwable $exception) {
+    // Keep the public category view available if optional card metadata cannot be loaded.
+}
 $hasActiveCategoryFilters = $this->search !== ''
     || $this->tagId > 0
     || $this->difficulty !== ''
@@ -134,10 +151,10 @@ value="<?= (int) $this->category->id ?>">
        $cover = (string) ($presentation['image'] ?? '');
        $duration = (int) ($presentation['estimated_minutes'] ?? 0);
        $lessonCount = max(0, (int) ($item->lesson_count ?? 0));
-       $enrollment = ($this->cardEnrollmentStates ?? [])[(int) $item->id] ?? null;
+       $enrollment = $categoryCardEnrollmentStates[(int) $item->id] ?? null;
        ?>
    <article id="jlms-course-card-<?= (int) $item->id ?>" class="jlms-card jlms-course-card" data-course-id="<?= (int) $item->id ?>">
-        <?php if ($this->showCover ?? true) : ?>
+        <?php if $categoryShowCover : ?>
     <div class="jlms-course-card__cover">
              <?php if ($cover !== '') : ?>
      <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $cover)))) ?>"
@@ -147,16 +164,16 @@ value="<?= (int) $this->category->id ?>">
     </div>
         <?php endif; ?>
     <div class="jlms-course-card__content">
-        <?php if (!($this->showCover ?? true)) : ?>
+        <?php if (!$categoryShowCover) : ?>
      <a class="jlms-course-card__category" href="<?= Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?= $this->escape((string) ($item->category_title ?? $this->category->title)) ?></a>
         <?php endif; ?>
      <h3 class="jlms-course-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h3>
-        <?php if (($this->showSummary ?? true) && trim((string) ($item->summary ?? '')) !== '') : ?>
+        <?php if ($categoryShowSummary && trim((string) ($item->summary ?? '')) !== '') : ?>
      <p class="jlms-course-card__summary"><?= $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
         <?php endif; ?>
-        <?php if (!empty(($this->cardTeachers ?? [])[(int) $item->id])) : ?>
+        <?php if (!empty($categoryCardTeachers[(int) $item->id])) : ?>
      <p class="jlms-course-card__teachers"><span><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
-           <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) :
+           <?php foreach ($categoryCardTeachers[(int) $item->id] as $teacher) :
                $teacherImage = '';
                foreach (['contact_image', 'image'] as $imageField) {
                    $candidateImage = trim((string) ($teacher[$imageField] ?? ''));
@@ -196,11 +213,11 @@ value="<?= (int) $this->category->id ?>">
            ?>
      <p class="jlms-course-card__learning-state"><?= Text::_($learningLabel) ?><?php if ($enrollment['access'] !== 'available') : ?> · <?= Text::_($accessLabel) ?><?php endif; ?></p>
         <?php endif; ?>
-        <?php if ($enrollment === null && !empty(($this->cardPendingApprovals ?? [])[(int) $item->id])) : ?>
+        <?php if ($enrollment === null && !empty($categoryCardPendingApprovals[(int) $item->id])) : ?>
      <p class="jlms-course-card__pending" role="status"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
         <?php endif; ?>
         <?php $canEnroll = $enrollment === null
-           && empty(($this->cardPendingApprovals ?? [])[(int) $item->id])
+           && empty($categoryCardPendingApprovals[(int) $item->id])
            && (int) ($item->admissions_open ?? 0) === 1
            && (int) ($item->delivery_enabled ?? 0) === 1
            && in_array((string) ($item->enrollment_mode ?? ''), ['auto', 'approval'], true); ?>

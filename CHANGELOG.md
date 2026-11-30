@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.13] — rifiniture del quiz, della categoria e del syllabus
+
+- Corregge il contrasto del link che apre il quiz nell’aula.
+- Mostra la categoria del corso come etichetta sopra il titolo, coerente con la gerarchia del mockup.
+- Indica le lezioni completate con una spunta accessibile, come nel mockup.
+
+
 ## [2.3.0-rc.12] — testata catalogo JD Learn
 
 - Allinea la gerarchia della testata del catalogo al mockup: titolo e conteggio in evidenza, navigazione secondaria e spaziatura editoriale.

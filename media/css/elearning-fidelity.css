@@ -57,10 +57,14 @@
  #jlms-my-certificates-list .jlms-certificate-card__download{grid-column:1;grid-row:auto}
 }
 /* Catalog composition follows the approved layout with live Joomla/JD Learn data. */
-#jlms-catalog-header{align-items:center;margin-block:0 1.05rem}
-#jlms-catalog-header h1{font-size:clamp(2.1rem,3.4vw,2.65rem)!important;line-height:1.12}
-#jlms-catalog-header nav{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+#jlms-catalog-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-block:0 1.05rem}
+#jlms-catalog-header h1{font-size:clamp(2.5rem,5vw,3.8rem)!important;line-height:1.04}
+#jlms-catalog-header nav{display:flex;align-items:center;justify-content:flex-end;gap:.9rem;flex-wrap:wrap}
 #jlms-catalog-header nav a{margin:0;font-size:.82rem}
+#jlms-catalog-header .op-jdlearn-catalog-hero__eyebrow{margin:0 0 .55rem;color:#8b6a3f;font-size:.76rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+#jlms-catalog-total{display:flex;align-items:baseline;justify-content:flex-end;gap:.55rem;margin:0;color:#756a6c}
+#jlms-catalog-total strong{color:#632b3a;font-family:Georgia,"Times New Roman",serif;font-size:2.3rem;font-weight:500;line-height:1}
+@media(max-width:48rem){#jlms-catalog-header{grid-template-columns:minmax(0,1fr);gap:1rem;padding-top:.45rem}#jlms-catalog-header nav{justify-content:flex-start}#jlms-catalog-total{justify-content:flex-start}}
 #jlms-catalog-filters{display:block!important;margin:0}
 #jlms-catalog-toolbar{display:flex;align-items:center;gap:.85rem;margin-block:.75rem .65rem;color:#70666a}
 #jlms-catalog-results-count{margin:0 auto 0 0;font-size:.9rem}
@@ -117,30 +121,3 @@
 #jlms-courses .jlms-course-card__meta{order:-1;margin:0;color:#827d74;font-size:.7rem;letter-spacing:.04em}
 #jlms-courses .jlms-course-card__meta+ .jlms-course-card__title{margin-top:0}
 @media(max-width:48rem){#jlms-courses .jlms-course-card__category{top:.7rem;left:.7rem}}
-
-
-/* Editorial catalog header: heading values come from the active Joomla menu item. */
-#jlms-catalog-header.op-jdlearn-catalog-hero{
- display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.5rem;
- margin-block:0 1.35rem;padding:1.1rem 0 1.4rem;border-bottom:1px solid #e2d8d1
-}
-#jlms-catalog-header .op-jdlearn-catalog-hero__copy{min-width:0}
-#jlms-catalog-header .op-jdlearn-catalog-hero__eyebrow{
- margin:0 0 .55rem;color:#8b6a3f;font-size:.76rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase
-}
-#jlms-catalog-header.op-jdlearn-catalog-hero h1{
- max-width:22ch;margin:0;color:#302126;font-size:clamp(2.5rem,5vw,3.8rem)!important;line-height:1.04;letter-spacing:-.045em
-}
-#jlms-catalog-header .op-jdlearn-catalog-hero__aside{display:flex;flex-direction:column;align-items:flex-end;gap:.85rem}
-#jlms-catalog-total{display:flex;align-items:baseline;gap:.55rem;margin:0;color:#756a6c}
-#jlms-catalog-total strong{color:#632b3a;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.2vw,2.8rem);font-weight:500;line-height:1}
-#jlms-catalog-total span{font-size:.85rem}
-#jlms-catalog-header.op-jdlearn-catalog-hero nav{justify-content:flex-end;gap:1rem}
-#jlms-catalog-header.op-jdlearn-catalog-hero nav a{color:#632b3a;text-decoration-color:#b78e63;text-underline-offset:.22em}
-#jlms-catalog-toolbar{padding-top:.2rem}
-@media(max-width:48rem){
- #jlms-catalog-header.op-jdlearn-catalog-hero{grid-template-columns:minmax(0,1fr);align-items:start;gap:1rem;padding-top:.45rem}
- #jlms-catalog-header .op-jdlearn-catalog-hero__aside{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
- #jlms-catalog-header.op-jdlearn-catalog-hero nav{justify-content:flex-start}
- #jlms-catalog-header.op-jdlearn-catalog-hero h1{font-size:clamp(2.25rem,10vw,3rem)!important}
-}

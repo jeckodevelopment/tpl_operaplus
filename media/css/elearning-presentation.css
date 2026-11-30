@@ -666,3 +666,16 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  font-size:.76rem;
  font-weight:700;
 }
+
+/* Number the syllabus modules as in the approved classroom mockup. */
+#jlms-classroom-outline .jlms-classroom-module__summary{
+ justify-content:flex-start;
+ gap:.55rem;
+}
+#jlms-classroom-outline .jlms-classroom-module__number{
+ color:#80623d;
+ font-size:.72rem;
+ font-weight:700;
+}
+#jlms-classroom-outline .jlms-classroom-module__title{min-width:0}
+#jlms-classroom-outline .jlms-classroom-module__summary small{margin-left:auto}

@@ -1,5 +1,12 @@
 # Changelog — Opera+ per Joomla 6
 
+## [2.3.0-rc.16] — catalogo corsi allineato al mockup
+
+- Riduce l’altezza delle copertine e riorganizza la scheda con metadati, titolo, descrizione, docente e azione in una gerarchia coerente col mockup.
+- Compatta lo stato di iscrizione nel piè di scheda e mantiene le azioni reali di ripresa, revisione e accesso al corso.
+- Ricostruisce la barra filtri con icona, contesto, stato mostra/nascondi e conteggio localizzati tramite le stringhe Joomla.
+
+
 ## [2.3.0-rc.15] — fedeltà geometrica delle viste JD Learn
 
 - Corregge la scheda attestato con impaginazione informativa a sinistra e indicatore/download a destra, evitando la rottura verticale del pulsante.

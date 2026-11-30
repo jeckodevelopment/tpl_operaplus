@@ -1,3 +1,10 @@
+## [2.3.0-rc.31] — rifinitura dell’aula
+
+- Ridotto il margine superiore dell’aula e rimosso il link “I miei corsi” dall’intestazione.
+- Aumentata leggermente la dimensione del titolo del corso e dello stato di completamento.
+- Stilizzati i controlli di velocità e sottotitoli del player e alleggerita la sezione descrizione/materiali.
+- Il pulsante di completamento manuale della lezione video segue la descrizione, come nella gerarchia del mockup.
+
 ## [2.3.0-rc.30] — intestazione e avanzamento dell’aula
 
 - Riuniti titolo del corso, posizione della lezione e avanzamento nella riga compatta del mockup.

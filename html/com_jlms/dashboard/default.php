@@ -43,7 +43,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
             ->bind(':enrollmentId', (int) $recent['id'], ParameterType::INTEGER)
             ->bind(':userId', (int) $identity->id, ParameterType::INTEGER);
         $enrollment = $db->setQuery($enrollmentQuery)->loadObject();
-    } catch (\\Throwable) {
+    } catch (\Throwable) {
         $enrollment = null;
     }
 
@@ -67,7 +67,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
             if ($presentationJson !== '') {
                 $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
             }
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             $opJlmsLatestTeachers = [];
         }
 
@@ -78,7 +78,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
                 if ($presentationJson !== '') {
                     $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
                 }
-            } catch (\\Throwable) {
+            } catch (\Throwable) {
                 $opJlmsLatestTeachers = [];
             }
         }
@@ -88,7 +88,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
         if (!$opJlmsLatestTeachers) {
             try {
                 $opJlmsLatestTeachers = TeacherProfiles::current($db, $identity, $language, $courseId);
-            } catch (\\Throwable) {
+            } catch (\Throwable) {
                 $opJlmsLatestTeachers = [];
             }
         }

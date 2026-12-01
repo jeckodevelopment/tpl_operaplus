@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+
+$opJlmsMenuItem = Factory::getApplication()->getMenu()->getActive();
+$opJlmsMenuParams = is_object($opJlmsMenuItem) && method_exists($opJlmsMenuItem, 'getParams')
+    ? $opJlmsMenuItem->getParams() : null;
+$opJlmsMenuHeadingEnabled = is_object($opJlmsMenuParams)
+    && (bool) $opJlmsMenuParams->get('show_page_heading', 0);
+$opJlmsPageHeading = $opJlmsMenuHeadingEnabled
+    ? trim((string) $opJlmsMenuParams->get('page_heading', '')) : '';
+$opJlmsMenuTitle = trim((string) ($opJlmsMenuItem->title ?? ''));
+$opJlmsDashboardTitle = $opJlmsPageHeading !== ''
+    ? $opJlmsPageHeading
+    : ($opJlmsMenuTitle !== '' ? $opJlmsMenuTitle : Text::_('COM_JLMS_MY_TRAINING'));
 ?>
 <section id="jlms-dashboard" class="jlms-dashboard jlms-learner-overview op-jdlearn-page op-jdlearn-page--dashboard">
  <?php $currentView = 'dashboard';
     require __DIR__ . '/../dashboard/_personal_navigation.php'; ?>
  <header id="jlms-dashboard-header">
-  <h1><?= Text::_('COM_JLMS_MY_TRAINING') ?></h1>
+  <h1><?= $this->escape($opJlmsDashboardTitle) ?></h1>
  </header>
  <div id="jlms-dashboard-summary">
   <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-in-progress-title">

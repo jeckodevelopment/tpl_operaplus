@@ -1,3 +1,8 @@
+## [2.3.0-rc.41] — intestazione dashboard da voce menu
+
+- Il titolo della dashboard usa l’intestazione configurata nella voce di menu; in sua assenza usa il titolo della voce e poi la stringa localizzata di JD Learn.
+- Aggiornata la versione del template e degli asset.
+
 ## [2.3.0-rc.40] — dashboard Area Didattica
 
 - Rimosso il testo introduttivo fisso dalla dashboard; il titolo resta quello localizzato di JD Learn.

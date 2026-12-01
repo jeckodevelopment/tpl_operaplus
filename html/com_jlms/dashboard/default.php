@@ -59,7 +59,9 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
                         'AND current_version.course_id = c.id'
                     )
                     ->where('c.id = :courseId')
-                    ->bind(':courseId', (int) $enrollment->course_id, ParameterType::INTEGER);
+                    ->where('current_version.status = :publishedStatus')
+                    ->bind(':courseId', (int) $enrollment->course_id, ParameterType::INTEGER)
+                    ->bind(':publishedStatus', 'published');
                 $currentPresentationJson = (string) $db->setQuery($currentQuery)->loadResult();
                 if ($currentPresentationJson !== '') {
                     $opJlmsLatestTeachers = TeacherProfiles::visible(

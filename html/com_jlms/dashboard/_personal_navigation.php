@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
+require_once dirname(__DIR__) . '/routing.php';
 
 /** FE-06: optional local links, never a replacement for the Joomla site menu. */
 $app = Factory::getApplication();
@@ -35,7 +35,7 @@ if ($enabled) :
         <?php if ($view === $currentView) : ?>
     <span class="jlms-personal-navigation__current" aria-current="page"><?= Text::_($languageKey) ?></span>
         <?php else : ?>
-    <a class="jlms-personal-navigation__link" href="<?= Route::_('index.php?option=com_jlms&view='
+    <a class="jlms-personal-navigation__link" href="<?= opJdlearnRoute('index.php?option=com_jlms&view='
         . $view) ?>"><?= Text::_($languageKey) ?></a>
         <?php endif; ?>
   </li>

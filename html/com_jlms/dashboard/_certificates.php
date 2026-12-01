@@ -5,7 +5,7 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <div id="jlms-my-certificates-list" class="jlms-my-course-grid">
  <?php foreach ($certificates as $certificate) : ?>
@@ -18,7 +18,7 @@ use Joomla\CMS\Router\Route;
   <span class="jlms-certificate-card__mark" aria-hidden="true">✓</span>
         <?php if ($certificate['status'] === 'ready' || $certificate['status'] === 'pending_render') : ?>
    <a class="jlms-my-course__action jlms-certificate-card__download" href="<?=
-        Route::_('index.php?option=com_jlms&task=certificate.download&enrollment_id='
+        opJdlearnRoute('index.php?option=com_jlms&task=certificate.download&enrollment_id='
        . (int) $certificate['enrollment_id']) ?>"><?= Text::_('COM_JLMS_CERTIFICATE_DOWNLOAD') ?></a>
         <?php endif; ?>
  </article>

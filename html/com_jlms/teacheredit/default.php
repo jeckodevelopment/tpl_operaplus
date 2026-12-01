@@ -2,12 +2,12 @@
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Router\Route;
+require_once dirname(__DIR__) . '/routing.php';
 HTMLHelper::_('behavior.formvalidator');
 ?>
 <form id="jlms-teacher-profile-form"
     class="form-validate op-jdlearn-page op-jdlearn-page--teacher-edit"
-    action="<?= Route::_('index.php?option=com_jlms&task=teacher.save&id=' . (int) $this->item->id) ?>"
+    action="<?= opJdlearnRoute('index.php?option=com_jlms&task=teacher.save&id=' . (int) $this->item->id) ?>"
     method="post">
  <h1><?= Text::_('COM_JLMS_TEACHER_EDIT_PROFILE') ?></h1>
  <?= $this->form->renderFieldset('details') ?>

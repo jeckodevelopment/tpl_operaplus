@@ -5,7 +5,7 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-my-certificates-view" class="jlms-dashboard jlms-my-certificates-view op-jdlearn-page op-jdlearn-page--my-certificates">
  <?php $currentView = 'mycertificates';
@@ -19,5 +19,5 @@ use Joomla\CMS\Router\Route;
  <?php else : ?>
   <p><?= Text::_('COM_JLMS_MY_CERTIFICATES_EMPTY') ?></p>
  <?php endif; ?>
- <a href="<?= Route::_('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
+ <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=mycourses') ?>"><?= Text::_('COM_JLMS_MY_COURSES') ?></a>
 </section>

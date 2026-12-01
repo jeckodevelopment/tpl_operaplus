@@ -7,6 +7,12 @@ $fields = array_values(array_filter(
     (array) ($this->profile->fields ?? []),
     static fn (object $field): bool => trim(strip_tags((string) ($field->value ?? ''))) !== ''
 ));
+$bio = trim((string) ($this->profile->bio ?? ''));
+$bioText = trim(html_entity_decode(strip_tags($bio), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+$bioSummary = mb_strlen($bioText) > 180
+    ? rtrim(mb_substr($bioText, 0, 177)) . '…'
+    : $bioText;
+$hasProfileDetails = $bio !== '' || $fields !== [];
 $imageParams = json_decode((string) ($this->profile->params_json ?? '{}'), true) ?: [];
 $imageDecorative = (bool) ($imageParams['image_decorative'] ?? false);
 $imageAlt = $imageDecorative ? '' : (string) ($imageParams['image_alt'] ?? $this->profile->title);
@@ -30,8 +36,9 @@ $initials = $nameParts
   <div class="jlms-teacher-profile__identity">
    <p class="jlms-teacher-profile__eyebrow"><?= Text::_('TPL_OPERAPLUS_JLMS_TEACHER_PROFILE_LABEL') ?></p>
    <h1><?= $this->escape($this->profile->title) ?></h1>
-   <div id="jlms-teacher-presentation"><?=
-       $this->profile->bio /* Filtered before and after native content preparation. */ ?></div>
+   <?php if ($bioSummary !== '') : ?>
+    <p id="jlms-teacher-presentation"><?= $this->escape($bioSummary) ?></p>
+   <?php endif; ?>
   </div>
   <nav class="jlms-teacher-profile__actions" aria-label="<?= $this->escape(Text::_('COM_JLMS_TEACHERS')) ?>">
    <a class="btn secondary" href="<?= Route::_('index.php?option=com_jlms&view=teachers') ?>">
@@ -45,10 +52,14 @@ $initials = $nameParts
    <?php endif; ?>
   </nav>
  </header>
- <div class="jlms-teacher-profile__content<?= $fields ? ' jlms-teacher-profile__content--with-fields' : '' ?>">
-  <?php if ($fields) : ?>
+ <div class="jlms-teacher-profile__content<?= $hasProfileDetails ? ' jlms-teacher-profile__content--with-fields' : '' ?>">
+  <?php if ($hasProfileDetails) : ?>
   <section id="jlms-teacher-fields-panel" class="jlms-teacher-profile__panel">
    <h2><?= Text::_('TPL_OPERAPLUS_JLMS_TEACHER_PROFILE_DETAILS') ?></h2>
+   <?php if ($bio !== '') : ?>
+    <div id="jlms-teacher-bio" class="jlms-teacher-profile__bio"><?= $bio /* Filtered by JD Learn before and after content preparation. */ ?></div>
+   <?php endif; ?>
+   <?php if ($fields) : ?>
    <dl id="jlms-teacher-fields">
     <?php foreach ($fields as $field) : ?>
      <div>
@@ -57,6 +68,7 @@ $initials = $nameParts
      </div>
     <?php endforeach; ?>
    </dl>
+   <?php endif; ?>
   </section>
   <?php endif; ?>
   <section class="jlms-teacher-profile__courses">

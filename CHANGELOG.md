@@ -1,3 +1,9 @@
+## [2.3.0-rc.36] — biografia docente e directory docenti
+
+- Mostra la biografia completa nella scheda Profilo, mantenendo un riepilogo breve nell’intestazione e i campi profilo disponibili.
+- Sistema la directory Tutti i docenti: ritratti contenuti, schede uniformi, griglia responsive e accesso al profilo visibile.
+- Mantiene testi e contenuti alimentati da JD Learn e dai file lingua Joomla.
+
 ## [2.3.0-rc.35] — pagina docente e feedback dei quiz
 
 - Ridisegnato il profilo docente secondo il mockup: ritratto, identità, azioni localizzate e scheda corsi; i campi profilo vuoti non generano più pannelli vuoti.

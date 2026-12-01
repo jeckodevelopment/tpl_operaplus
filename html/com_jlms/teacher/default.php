@@ -1,11 +1,11 @@
 <?php
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
-require_once dirname(__DIR__) . '/routing.php';
 $fields = array_values(array_filter(
     (array) ($this->profile->fields ?? []),
     static fn (object $field): bool => trim(strip_tags((string) ($field->value ?? ''))) !== ''
@@ -74,12 +74,12 @@ $initials = $nameParts
    <?php endif; ?>
   </div>
   <nav class="jlms-teacher-profile__actions" aria-label="<?= $this->escape(Text::_('COM_JLMS_TEACHERS')) ?>">
-   <a class="btn secondary" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=teachers') ?>">
+   <a class="btn secondary" href="<?= Route::_('index.php?option=com_jlms&view=teachers') ?>">
     <?= Text::_('TPL_OPERAPLUS_JLMS_ALL_TEACHERS') ?>
    </a>
    <?php if ($this->canEditProfile) : ?>
     <a class="jlms-teacher-profile__edit"
-       href="<?= opJdlearnRoute('index.php?option=com_jlms&task=teacher.edit&id=' . (int) $this->profile->id) ?>">
+       href="<?= Route::_('index.php?option=com_jlms&task=teacher.edit&id=' . (int) $this->profile->id) ?>">
      <?= Text::_('COM_JLMS_TEACHER_EDIT_PROFILE') ?>
     </a>
    <?php endif; ?>
@@ -109,7 +109,7 @@ $initials = $nameParts
    <?php if ($this->items) : ?>
    <ul id="jlms-teacher-courses">
     <?php foreach ($this->items as $course) :
-        $courseUrl = opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course->id);
+        $courseUrl = Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id);
         $lessonCount = (int) ($course->lesson_count ?? 0);
         ?>
      <li class="jlms-teacher-profile__course">
@@ -147,7 +147,7 @@ $initials = $nameParts
   <?php if ($this->items) : ?>
   <ul id="jlms-teacher-courses">
    <?php foreach ($this->items as $course) :
-       $courseUrl = opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course->id);
+       $courseUrl = Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id);
        $lessonCount = (int) ($course->lesson_count ?? 0);
        ?>
     <li class="jlms-teacher-profile__course">

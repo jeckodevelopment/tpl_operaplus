@@ -1595,3 +1595,52 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  #jlms-material-groups .jlms-material__actions{justify-content:flex-start}
  #jlms-course-materials .jlms-material__action{justify-self:start}
 }
+
+/* Learner dashboard aligned with the approved Area Didattica mockup. */
+#jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-header{
+ display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:0 0 1.25rem
+}
+#jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-header h1{margin:0}
+#jlms-dashboard-actions{display:flex;align-items:center;justify-content:flex-end;gap:1rem;flex-wrap:wrap}
+#jlms-dashboard-certificates-link{display:inline-flex;align-items:center;gap:.45rem;color:#632b3a;font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+#jlms-dashboard-certificates-link:hover,#jlms-dashboard-certificates-link:focus-visible{color:#49202b}
+#jlms-dashboard-certificates-link .jlms-dashboard-count{display:inline-grid;place-items:center;min-width:1.65rem;min-height:1.65rem;border:1px solid #d9c9c4;border-radius:.35rem;color:#302126;font-size:.85rem;text-decoration:none}
+#jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-catalog{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;margin:0;border:1px solid #632b3a;border-radius:7px;background:#632b3a;padding:.62rem 1rem;color:#fff!important;font-weight:700;text-decoration:none}
+#jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-catalog:hover,#jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-catalog:focus-visible{background:#49202b;border-color:#49202b;color:#fff!important}
+#jlms-dashboard-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0 0 1.25rem}
+#jlms-dashboard-summary>.jlms-dashboard-stat{display:flex;align-items:center;gap:.75rem;min-height:0;padding:1rem 1.25rem}
+#jlms-dashboard-summary h2{margin:0;color:#71696a;font:600 1rem/1.35 Arial,Helvetica,sans-serif}
+#jlms-dashboard-summary .jlms-dashboard-stat__value{font-size:1.8rem}
+#jlms-dashboard-feature-grid{display:block;margin:0}
+#jlms-dashboard-feature-grid>#jlms-dashboard-latest{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0;border:1px solid #e7ded8;border-radius:10px;background:#fff;padding:1.4rem 1.55rem;box-shadow:0 10px 28px #251a180b}
+#jlms-dashboard-latest h2{margin:0;color:#302126;font:400 1.65rem/1.2 Georgia,"Times New Roman",serif}
+#jlms-dashboard-latest .jlms-dashboard-latest__course{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem;min-width:0}
+#jlms-dashboard-latest .jlms-dashboard-latest__title{margin:0;color:#302126;font:400 clamp(1.7rem,2.4vw,2.25rem)/1.15 Georgia,"Times New Roman",serif}
+#jlms-dashboard-latest .jlms-course-card__teachers{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;margin:0;padding:0;color:#817a73}
+#jlms-dashboard-latest .jlms-course-card__teacher{display:inline-flex;align-items:center;gap:.5rem;margin:0;color:#716a62;font-weight:400;text-decoration:none}
+#jlms-dashboard-latest .jlms-course-card__teacher:hover,#jlms-dashboard-latest .jlms-course-card__teacher:focus-visible{color:#632b3a;text-decoration:underline;text-underline-offset:.15em}
+#jlms-dashboard-latest .jlms-course-card__teacher img{width:2.25rem;height:2.25rem;border:2px solid #f3eee3;border-radius:50%;object-fit:cover}
+#jlms-dashboard-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.55rem 1.25rem;min-width:0}
+#jlms-dashboard-progress label{grid-column:1/-1;margin:0;color:#71696a;font-size:1rem}
+#jlms-dashboard-progress progress{display:block;width:100%;height:.65rem;align-self:end;overflow:hidden;border:0;border-radius:999px;background:#eee8e4;color:#632b3a;accent-color:#632b3a}
+#jlms-dashboard-progress progress::-webkit-progress-bar{border-radius:999px;background:#eee8e4}
+#jlms-dashboard-progress progress::-webkit-progress-value{border-radius:999px;background:#632b3a}
+#jlms-dashboard-progress progress::-moz-progress-bar{border-radius:999px;background:#632b3a}
+#jlms-dashboard-latest #jlms-dashboard-resume{grid-column:2;grid-row:2/4;align-self:end;min-width:8rem;margin:0;border-radius:7px;padding:.72rem 1.1rem;text-align:center}
+#jlms-dashboard-my-courses-link{display:inline-flex;align-items:center;gap:.4rem;margin:.9rem 0 0;border:0;background:transparent;padding:0;color:#632b3a!important;font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+#jlms-dashboard-my-courses-link:hover,#jlms-dashboard-my-courses-link:focus-visible{color:#49202b!important}
+#jlms-dashboard-my-courses-link::after{content:"→";text-decoration:none}
+@media(max-width:780px){
+ #jlms-dashboard.op-jdlearn-page--dashboard #jlms-dashboard-header{align-items:flex-start;flex-direction:column}
+ #jlms-dashboard-actions{justify-content:flex-start}
+ #jlms-dashboard-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #jlms-dashboard-summary>.jlms-dashboard-stat{align-items:flex-start;flex-direction:column;gap:.3rem}
+}
+@media(max-width:560px){
+ #jlms-dashboard-summary{grid-template-columns:minmax(0,1fr)}
+ #jlms-dashboard-summary>.jlms-dashboard-stat{align-items:center;flex-direction:row}
+ #jlms-dashboard-feature-grid>#jlms-dashboard-latest{padding:1.1rem}
+ #jlms-dashboard-progress{grid-template-columns:minmax(0,1fr)}
+ #jlms-dashboard-progress label{grid-column:1}
+ #jlms-dashboard-latest #jlms-dashboard-resume{grid-column:1;grid-row:auto;justify-self:start}
+}

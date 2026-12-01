@@ -8,6 +8,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
+require_once dirname(__DIR__) . '/routing.php';
 $opJlmsPagination = $this->pagination ?? null;
 $opJlmsCatalogTotal = is_object($opJlmsPagination) && method_exists($opJlmsPagination, 'getTotal')
     ? (int) $opJlmsPagination->getTotal() : count($this->items ?? []);
@@ -41,7 +42,6 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     || $this->available === '1'
     || $this->teacherId > 0
     || $this->pathwayId > 0;
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-courses" class="jlms-catalog op-jdlearn-page op-jdlearn-page--courses">
  <header id="jlms-catalog-header" class="op-jdlearn-catalog-hero">

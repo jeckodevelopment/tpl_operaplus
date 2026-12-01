@@ -1,8 +1,4 @@
-## [2.3.0-rc.39] — routing contestuale JD Learn
-
-- I link interni, i form filtro e il ritorno dal login conservano l’Itemid attivo, mantenendo stile e moduli della voce di menu di partenza.
-- Il pulsante “Torna alla lezione” non eredita più il testo bianco della regola dei pulsanti principali e resta leggibile su fondo chiaro.
-- Aggiorna la versione del template e degli asset per rendere effettive le modifiche.
+## [2.3.0-rc.39] — contrasto del ritorno dal quiz
 
 - Rende leggibile il link “Torna alla lezione” dopo un tentativo concluso, imponendo un colore scuro su sfondo chiaro anche negli stati visitato, hover e focus.
 - Incrementa la versione del template e degli asset per invalidare la cache della build precedente.

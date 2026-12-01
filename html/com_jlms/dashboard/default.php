@@ -172,7 +172,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
     </div>
         <?php endif; ?>
    </div>
-   <div id="jlms-dashboard-progress">
+   <div id="jlms-dashboard-progress" class="<?= $recent['percent'] === null ? 'jlms-dashboard-progress--unavailable' : '' ?>">
         <?php if ($recent['percent'] !== null) : ?>
     <label for="jlms-dashboard-latest-progress"><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>:
      <?= (int) $recent['percent'] ?>%</label>

@@ -5,8 +5,8 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-course-announcement-preferences"
     class="jlms-dashboard-group"
@@ -15,14 +15,14 @@ require_once dirname(__DIR__) . '/routing.php';
   <p><?= Text::_('COM_JLMS_MAIL_CONSENT_EXPLANATION') ?></p>
   <?php if ($this->announcementConsent === 'confirmed') : ?>
    <p id="jlms-mail-consent-state"><?= Text::_('COM_JLMS_MAIL_CONSENT_ACTIVE') ?></p>
-   <form method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms&task=mailconsent.revoke', false) ?>">
+   <form method="post" action="<?= Route::_('index.php?option=com_jlms&task=mailconsent.revoke', false) ?>">
     <button type="submit" class="btn btn-secondary"><?= Text::_('COM_JLMS_MAIL_CONSENT_REVOKE') ?></button>
         <?= HTMLHelper::_('form.token') ?>
    </form>
   <?php elseif ($this->announcementConsent === 'pending') : ?>
    <p id="jlms-mail-consent-state"><?= Text::_('COM_JLMS_MAIL_CONSENT_PENDING') ?></p>
   <?php else : ?>
-   <form method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms&task=mailconsent.request', false) ?>">
+   <form method="post" action="<?= Route::_('index.php?option=com_jlms&task=mailconsent.request', false) ?>">
     <label><input type="checkbox"
     name="consent"
     value="1" required> <?= Text::_('COM_JLMS_MAIL_CONSENT_CHECKBOX') ?></label>

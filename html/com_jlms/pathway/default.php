@@ -7,10 +7,10 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
+require_once dirname(__DIR__) . '/routing.php';
 
 $pathway = $this->item['pathway'];
 $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <article id="jlms-pathway" class="jlms-course-page jlms-pathway-page op-jdlearn-page op-jdlearn-page--pathway">
  <header id="jlms-pathway-header">

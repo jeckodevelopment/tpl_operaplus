@@ -64,7 +64,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
             if ($presentationJson !== '') {
                 $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
             }
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             $opJlmsLatestTeachers = [];
         }
 

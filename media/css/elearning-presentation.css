@@ -1467,3 +1467,90 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  #jlms-teachers .jlms-teacher-card__cover{aspect-ratio:2.8}
  #jlms-teachers .jlms-teacher-card__profile{width:2.75rem;height:2.75rem}
 }
+
+/* Course and lesson materials stay compact when several files are attached. */
+#jlms-course-materials .jlms-material-list{
+ display:grid;
+ gap:.45rem;
+ margin:.75rem 0 0;
+ padding:0;
+ list-style:none;
+}
+#jlms-course-materials .jlms-material,
+#jlms-material-groups .jlms-material{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:.6rem 1rem;
+ min-width:0;
+ border:1px solid #e8e1da;
+ border-radius:7px;
+ background:#fff;
+ padding:.65rem .8rem;
+ box-shadow:none;
+}
+#jlms-material-groups .jlms-material-list{display:grid;gap:.45rem}
+#jlms-material-groups .jlms-material-list .jlms-material{margin:0}
+.jlms-material--compact .jlms-material__content{min-width:0}
+.jlms-material--compact .jlms-material__title{
+ display:block;
+ margin:0;
+ color:#302126;
+ font:600 .98rem/1.35 Arial,Helvetica,sans-serif;
+ overflow-wrap:anywhere;
+}
+.jlms-material--compact .jlms-material__description{
+ margin:.15rem 0 0;
+ color:#51464a;
+ font-size:.84rem;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+.jlms-material--compact .jlms-material__meta{
+ display:block;
+ margin:.2rem 0 0;
+ color:#81787a;
+ font-size:.72rem;
+ line-height:1.35;
+ overflow-wrap:anywhere;
+}
+.jlms-material--compact .jlms-material__actions{
+ display:flex;
+ flex:0 0 auto;
+ align-items:center;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+ gap:.4rem .7rem;
+}
+.jlms-material--compact :is(.jlms-material__action,.jlms-material__preview){
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:2rem;
+ border:1px solid #632b3a;
+ border-radius:4px;
+ background:#632b3a;
+ padding:.35rem .6rem;
+ color:#fff!important;
+ font-size:.75rem;
+ font-weight:700;
+ line-height:1.2;
+ text-decoration:none;
+ white-space:nowrap;
+}
+.jlms-material--compact :is(.jlms-material__action,.jlms-material__preview):hover,
+.jlms-material--compact :is(.jlms-material__action,.jlms-material__preview):focus-visible{
+ background:#4d202d;
+ color:#fff!important;
+}
+#jlms-course-materials .jlms-material__action{flex:0 0 auto}
+@media(max-width:40rem){
+ #jlms-course-materials .jlms-material,
+ #jlms-material-groups .jlms-material{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:.55rem;
+ }
+ .jlms-material--compact .jlms-material__actions{justify-content:flex-start}
+ .jlms-material--compact :is(.jlms-material__action,.jlms-material__preview){min-height:2.25rem}
+}

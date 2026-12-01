@@ -393,11 +393,22 @@ foreach ($item['outline'] as $entry) {
  <section id="<?= $region ?>"
    class="jlms-material-list">
      <h3><?= Text::_($scope === 'course' ? 'COM_JLMS_COURSE_MATERIALS' : 'COM_JLMS_LESSON_MATERIALS') ?></h3>
-            <?php foreach ($files['items'] as $file) : ?>
-  <article id="jlms-material-<?= (int) $file->id ?>" class="jlms-material">
-   <h4 class="jlms-material__title"><?= $this->escape($file->title) ?></h4>
-     <p><?= $this->escape($file->description ?? '') ?></p>
-   <p class="jlms-material__meta"><?= $this->escape($file->mime_type) ?> · <?= (int) $file->byte_size ?> B</p>
+            <?php foreach ($files['items'] as $file) :
+                $materialByteSize = max(0, (int) $file->byte_size);
+                $materialSizeLabel = $materialByteSize >= 1048576
+                    ? number_format($materialByteSize / 1048576, 1) . ' MiB'
+                    : number_format($materialByteSize / 1024, 0) . ' KiB'; ?>
+  <article id="jlms-material-<?= (int) $file->id ?>" class="jlms-material jlms-material--compact">
+   <div class="jlms-material__content">
+    <h4 class="jlms-material__title"><?= $this->escape($file->title) ?></h4>
+                <?php if (trim((string) ($file->description ?? '')) !== '') : ?>
+    <p class="jlms-material__description"><?= $this->escape($file->description) ?></p>
+                <?php endif; ?>
+    <p class="jlms-material__meta"><?=
+        $this->escape($file->original_name ?? '') ?> · <?=
+        $this->escape($materialSizeLabel) ?></p>
+   </div>
+   <div class="jlms-material__actions">
                 <?php if (in_array($file->mime_type, $inlineMimeTypes, true)) : ?>
                     <?php $inlineUrl = 'index.php?option=com_jlms&task=attachment.inline&format=raw&id='
                         . (int) $file->id . '&enrollment_id=' . (int) $item['enrollment_id']; ?>
@@ -406,10 +417,11 @@ foreach ($item['outline'] as $entry) {
     rel="noopener"
     href="<?= Route::_($inlineUrl) ?>"><?= Text::_('COM_JLMS_VIEW_INLINE') ?></a>
                 <?php endif; ?>
-   <a class="jlms-material__action"
+    <a class="jlms-material__action"
      href="<?= Route::_('index.php?option=com_jlms&task=attachment.download&format=raw&id=' .
         (int) $file->id . '&enrollment_id=' . (int) $item['enrollment_id']) ?>"><?=
           Text::_('COM_JLMS_DOWNLOAD') ?></a>
+   </div>
   </article>
             <?php endforeach; ?>
             <?php if (!$files['items']) :

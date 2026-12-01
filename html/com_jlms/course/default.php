@@ -5,7 +5,6 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
@@ -155,7 +154,7 @@ if (!empty($presentation['image'])) {
 $resumeUrl = '';
 $resumeLabel = '';
 if ($canResume) {
-    $resumeUrl = Route::_(
+    $resumeUrl = opJdlearnRoute(
         'index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $this->enrollmentState['id']
     );
     $resumeLabel = $this->enrollmentState['completed']
@@ -181,13 +180,14 @@ foreach ([1, 2, 3] as $position) {
         'item' => $course, 'context' => 'com_jlms.course', 'fields' => $this->item['fields'][$position] ?? [],
     ]);
 }
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <article id="jlms-course" class="jlms-course op-jdlearn-page op-jdlearn-page--course" data-course-id="<?= (int) $course->id ?>">
  <section class="op-jdlearn-course-hero<?= empty($presentation['image']) ? ' op-jdlearn-course-hero--no-art' : '' ?>" aria-labelledby="jlms-course-title">
   <div class="op-jdlearn-course-hero__copy">
  <header id="jlms-course-header">
   <a id="jlms-course-category" href="<?=
-      Route::_('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
+      opJdlearnRoute('index.php?option=com_jlms&view=category&id=' . (int) $course->catid) ?>"><?=
       $this->escape($course->category_title) ?></a>
   <h1 id="jlms-course-title"><?= $this->escape($course->title) ?></h1>
  </header>
@@ -244,7 +244,7 @@ foreach ([1, 2, 3] as $position) {
         $canPreviewLesson = !empty($this->item['public_previews'])
             && (string) $lesson->kind === 'text'
             && (int) $lesson->preview === 1;
-        $lessonPreviewUrl = Route::_(
+        $lessonPreviewUrl = opJdlearnRoute(
             'index.php?option=com_jlms&view=lessonpreview&course_id=' . (int) $course->id
                 . '&lesson_id=' . (int) $lesson->id
         );
@@ -273,7 +273,7 @@ foreach ([1, 2, 3] as $position) {
 <?php if (!empty($this->item['public_materials']['items'])) :
     ?><section id="jlms-course-materials"><h2><?= Text::_('COM_JLMS_COURSE_MATERIALS') ?></h2>
  <ul class="jlms-material-list"><?php foreach ($this->item['public_materials']['items'] as $material) :
-        $materialPreviewUrl = Route::_(
+        $materialPreviewUrl = opJdlearnRoute(
             'index.php?option=com_jlms&task=attachment.publicpreview&format=raw&course_id='
             . (int) $course->id . '&id=' . (int) $material->id
         );
@@ -300,11 +300,11 @@ foreach ([1, 2, 3] as $position) {
     <?php if ($hasPreviousMaterialPage || $hasNextMaterialPage) :
         ?><nav aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>">
         <?php if ($hasPreviousMaterialPage) :
-            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
+            ?><a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
     '&course_material_page=' . ($this->item['public_materials']['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a><?php
         endif; ?>
         <?php if ($hasNextMaterialPage) :
-            ?><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
+            ?><a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course->id .
     '&course_material_page=' . ($this->item['public_materials']['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
         endif; ?>
  </nav>
@@ -374,7 +374,7 @@ endif; ?>
                 alt="" loading="lazy" decoding="async"><?php
             endif; ?>
    <div><span class="jlms-course-facts__teacher-label"><?= Text::_('COM_JLMS_TEACHER') ?></span>
-    <a href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
+    <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>"><?=
         $this->escape($teacher['title']) ?></a>
    </div>
   </div>
@@ -383,9 +383,9 @@ endif; ?>
  <?php endif; ?>
 
  <aside id="jlms-course-access" class="jlms-course-access"><p><?= $accessText ?></p><?php if ($this->isGuest) : ?>
-  <a id="jlms-course-login" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
+  <a id="jlms-course-login" href="<?= opJdlearnRoute('index.php?option=com_users&view=login&return=' .
     base64_encode('index.php?option=com_jlms&view=course&id=' .
-    (int) $course->id)) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
+    (int) $course->id . (opJdlearnCurrentItemid() > 0 ? '&Itemid=' . opJdlearnCurrentItemid() : ''))) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
                                                               <?php elseif ($this->enrollmentState !== null) : ?>
                                                                   <?php if ($canResume) : ?>
    <a id="jlms-course-resume" class="btn btn-primary" href="<?= $resumeUrl ?>"><?= Text::_($resumeLabel) ?></a>
@@ -396,7 +396,7 @@ endif; ?>
                                                               <?php elseif ($this->pendingApproval) : ?>
   <p id="jlms-course-approval-pending"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
                                                               <?php elseif ($canAutoStart) : ?>
-  <form id="jlms-start-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+  <form id="jlms-start-form" method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms') ?>">
    <input type="hidden" name="task" value="enrollment.start">
    <input type="hidden" name="jform[course_id]" value="<?= (int) $course->id ?>">
    <input type="hidden" name="jform[idempotency_key]" value="<?= $this->escape($this->mutationKey) ?>">
@@ -408,7 +408,7 @@ endif; ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_COURSE_ENROLL_START') ?></button>
   </form>
                                                               <?php elseif ($canRequestApproval) : ?>
-  <form id="jlms-enrollment-request-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+  <form id="jlms-enrollment-request-form" method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms') ?>">
    <input type="hidden" name="task" value="enrollment.request">
    <input type="hidden" name="jform[course_id]" value="<?= (int) $course->id ?>">
    <input type="hidden" name="jform[idempotency_key]" value="<?= $this->escape($this->mutationKey) ?>">
@@ -428,5 +428,5 @@ endif; ?>
 
  </div>
  <a id="jlms-course-back"
-    href="<?= Route::_('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
+    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
 </article>

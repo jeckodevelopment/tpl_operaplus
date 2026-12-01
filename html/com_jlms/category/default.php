@@ -8,6 +8,7 @@ use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 use Jlms\Component\Jlms\Site\Helper\CatalogOptions;
+require_once dirname(__DIR__) . '/routing.php';
 $gridListClass = $this->layout === 'list' ? ' jlms-course-grid--list' : '';
 $anyTeacherLabel = Text::_('COM_JLMS_CATALOG_ANY_TEACHER');
 $anyPathwayLabel = Text::_('COM_JLMS_CATALOG_ANY_PATHWAY');
@@ -34,7 +35,6 @@ $hasActiveCategoryFilters = $this->search !== ''
     || $this->available === '1'
     || $this->teacherId > 0
     || $this->pathwayId > 0;
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-category" class="jlms-category op-jdlearn-page op-jdlearn-page--category" data-category-id="<?= (int) $this->category->id ?>">
  <header id="jlms-category-header">

@@ -5,11 +5,11 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+require_once dirname(__DIR__) . '/routing.php';
 
 $course = $this->item['course'];
 $lesson = $this->item['lesson'];
 $materials = $this->item['materials']['items'] ?? [];
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <article id="jlms-public-lesson-preview" class="jlms-course op-jdlearn-page op-jdlearn-page--lesson-preview" data-course-id="<?= (int) $course->id ?>">
  <p class="alert alert-info"><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_NOTICE') ?></p>

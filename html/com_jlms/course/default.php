@@ -277,15 +277,20 @@ foreach ([1, 2, 3] as $position) {
             'index.php?option=com_jlms&task=attachment.publicpreview&format=raw&course_id='
             . (int) $course->id . '&id=' . (int) $material->id
         );
-        ?><li id="jlms-material-<?= (int) $material->id ?>" class="jlms-material">
-  <span class="jlms-material__title"><?= $this->escape($material->title) ?></span>
-        <?php if (trim((string) $material->description) !== '') :
-            ?><p class="jlms-material__meta"><?= nl2br($this->escape($material->description)) ?></p><?php
-        endif; ?>
-  <span class="jlms-material__meta"><?=
-      $this->escape($material->original_name) ?> · <?=
-      $this->escape($material->mime_type) ?> · <?=
-      number_format((int) $material->byte_size / 1048576, 2) ?> MiB</span>
+        $materialByteSize = max(0, (int) $material->byte_size);
+        $materialSizeLabel = $materialByteSize >= 1048576
+            ? number_format($materialByteSize / 1048576, 1) . ' MiB'
+            : number_format($materialByteSize / 1024, 0) . ' KiB';
+        ?><li id="jlms-material-<?= (int) $material->id ?>" class="jlms-material jlms-material--compact">
+  <div class="jlms-material__content">
+   <h3 class="jlms-material__title"><?= $this->escape($material->title) ?></h3>
+        <?php if (trim((string) $material->description) !== '') : ?>
+   <p class="jlms-material__description"><?= nl2br($this->escape($material->description)) ?></p>
+        <?php endif; ?>
+   <p class="jlms-material__meta"><?=
+       $this->escape($material->original_name) ?> · <?=
+       $this->escape($materialSizeLabel) ?></p>
+  </div>
   <a class="jlms-material__action" href="<?= $materialPreviewUrl ?>"><?= $materialActionLabel ?></a>
  </li>
                                 <?php endforeach; ?></ul>

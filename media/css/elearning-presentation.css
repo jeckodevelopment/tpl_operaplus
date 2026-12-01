@@ -1644,3 +1644,5 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  #jlms-dashboard-progress label{grid-column:1}
  #jlms-dashboard-latest #jlms-dashboard-resume{grid-column:1;grid-row:auto;justify-self:start}
 }
+
+#jlms-dashboard-progress.jlms-dashboard-progress--unavailable #jlms-dashboard-resume{grid-row:1}

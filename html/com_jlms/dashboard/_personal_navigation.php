@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+require_once dirname(__DIR__) . '/routing.php';
 
 /** FE-06: optional local links, never a replacement for the Joomla site menu. */
 $app = Factory::getApplication();
@@ -24,8 +25,7 @@ $enabled = isset($personalViews[$currentView])
     && $matchingMenu
     && (string) $active->getParams()->get('show_personal_navigation', '0') === '1';
 if ($enabled) :
-    require_once dirname(__DIR__) . '/routing.php';
-?>
+    ?>
 <nav id="jlms-personal-navigation"
     class="jlms-personal-navigation"
     aria-label="<?= Text::_('COM_JLMS_PERSONAL_NAV_LABEL') ?>">

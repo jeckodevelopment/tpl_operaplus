@@ -1,3 +1,9 @@
+## [2.3.0-rc.43] — chip docente nel corso da riprendere
+
+- La dashboard usa la stessa proiezione pubblica dei docenti del catalogo, basata sulla presentazione della versione del corso iscritta dall’utente.
+- Il ritratto del contatto Joomla e l’immagine docente seguono gli stessi controlli di visibilità e fallback già usati dal catalogo.
+- Aggiornata la versione del template e degli asset.
+
 ## [2.3.0-rc.42] — dashboard Area Didattica secondo mockup
 
 - La dashboard usa l’intestazione della voce di menu, mantiene i tre riepiloghi essenziali, mostra gli attestati come collegamento con conteggio e offre un accesso diretto a “I miei corsi”.

@@ -50,24 +50,21 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
     if ($enrollment && (int) $enrollment->course_id > 0) {
         $courseId = (int) $enrollment->course_id;
 
-        // Prefer the same published snapshot used by the public course catalogue.
+        // Reuse the public catalogue projection so dashboard chips receive
+        // exactly the same published teacher snapshot and visibility rules.
         try {
-            $currentQuery = $db->createQuery()
-                ->select('current_version.presentation_json')
-                ->from('#__jlms_courses AS c')
-                ->innerJoin(
-                    '#__jlms_course_versions AS current_version ON current_version.id = c.current_version_id ' .
-                    'AND current_version.course_id = c.id'
-                )
+            $catalogQuery = $app->bootComponent('com_jlms')
+                ->getCatalogService()
+                ->query($identity, $language);
+            $catalogQuery->select('v.presentation_json AS catalog_presentation_json')
                 ->where('c.id = :courseId')
-                ->where('current_version.status = :publishedStatus')
-                ->bind(':courseId', $courseId, ParameterType::INTEGER)
-                ->bind(':publishedStatus', 'published');
-            $presentationJson = (string) $db->setQuery($currentQuery)->loadResult();
+                ->bind(':courseId', $courseId, ParameterType::INTEGER);
+            $catalogCourse = $db->setQuery($catalogQuery)->loadObject();
+            $presentationJson = (string) ($catalogCourse->catalog_presentation_json ?? '');
             if ($presentationJson !== '') {
                 $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
             }
-        } catch (\Throwable) {
+        } catch (\\Throwable) {
             $opJlmsLatestTeachers = [];
         }
 

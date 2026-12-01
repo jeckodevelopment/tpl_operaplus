@@ -11,6 +11,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
+use Jlms\Component\Jlms\Administrator\Application\TeacherProfiles;
 
 $opJlmsMenuItem = Factory::getApplication()->getMenu()->getActive();
 $opJlmsMenuParams = is_object($opJlmsMenuItem) && method_exists($opJlmsMenuItem, 'getParams')
@@ -31,87 +32,22 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
         $app = Factory::getApplication();
         $identity = $app->getIdentity();
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $enrollmentQuery = $db->createQuery()
-            ->select('e.course_id')
+        $presentationQuery = $db->createQuery()
+            ->select('v.presentation_json')
             ->from('#__jlms_enrollments AS e')
+            ->innerJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
             ->where('e.id = :enrollmentId')
             ->where('e.user_id = :userId')
             ->bind(':enrollmentId', (int) $recent['id'], ParameterType::INTEGER)
             ->bind(':userId', (int) $identity->id, ParameterType::INTEGER);
-        $courseId = (int) $db->setQuery($enrollmentQuery)->loadResult();
-
-        if ($courseId > 0) {
-            $teacherQuery = $db->createQuery()
-                ->select('t.id, t.title, t.image')
-                ->from('#__jlms_course_teachers AS ct')
-                ->innerJoin('#__jlms_teachers AS t ON t.id = ct.teacher_id')
-                ->where('ct.course_id = :courseId')
-                ->where('t.state = 1')
-                ->bind(':courseId', $courseId, ParameterType::INTEGER)
-                ->order('ct.ordering, t.title, t.id');
-            $teacherRows = $db->setQuery($teacherQuery, 0, 20)->loadObjectList();
-
-            $teacherIds = array_values(array_unique(array_filter(
-                array_map(static fn(object $teacher): int => (int) $teacher->id, $teacherRows ?: []),
-                static fn(int $id): bool => $id > 0
-            )));
-            $contactTeacherImages = [];
-            $viewLevels = array_map('intval', $identity->getAuthorisedViewLevels());
-
-            if ($teacherIds && $viewLevels) {
-                $language = $app->getLanguage()->getTag();
-                $levelList = implode(',', $viewLevels);
-                $contactQuery = $db->createQuery()
-                    ->select('t.id AS teacher_id, c.image')
-                    ->from('#__jlms_teachers AS t')
-                    ->innerJoin('#__contact_details AS c ON c.user_id = t.user_id')
-                    ->innerJoin('#__categories AS cat ON cat.id = c.catid')
-                    ->whereIn('t.id', $teacherIds)
-                    ->where('t.user_id > 0')
-                    ->where('t.state = 1')
-                    ->where('c.published = 1')
-                    ->where('c.access IN (' . $levelList . ')')
-                    ->where('cat.published = 1')
-                    ->where("cat.extension = 'com_contact'")
-                    ->where(
-                        'NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE ' .
-                        'ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND ' .
-                        '(ancestor.published <> 1 OR ancestor.access NOT IN (' . $levelList . ')))'
-                    )
-                    ->where("(c.language = '*' OR c.language = :contactLanguage)")
-                    ->bind(':contactLanguage', $language)
-                    ->where(
-                        "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
-                        "ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND " .
-                        "ancestor.language <> '*' AND ancestor.language <> :contactCategoryLanguage)"
-                    )
-                    ->bind(':contactCategoryLanguage', $language)
-                    ->order('t.id, c.id');
-
-                foreach ($db->setQuery($contactQuery, 0, 100)->loadObjectList() as $contact) {
-                    $teacherId = (int) $contact->teacher_id;
-                    if (!isset($contactTeacherImages[$teacherId]) && trim((string) $contact->image) !== '') {
-                        $contactTeacherImages[$teacherId] = (string) $contact->image;
-                    }
-                }
-            }
-
-            foreach ($teacherRows ?: [] as $teacher) {
-                $imagePath = trim((string) ($contactTeacherImages[(int) $teacher->id] ?? ''));
-                if ($imagePath === '') {
-                    $imagePath = trim((string) ($teacher->image ?? ''));
-                }
-                try {
-                    $imagePath = $imagePath !== '' ? CourseArtwork::path($imagePath) : '';
-                } catch (\InvalidArgumentException) {
-                    $imagePath = '';
-                }
-                $opJlmsLatestTeachers[] = [
-                    'id' => (int) $teacher->id,
-                    'title' => (string) $teacher->title,
-                    'image' => $imagePath,
-                ];
-            }
+        $presentationJson = (string) $db->setQuery($presentationQuery)->loadResult();
+        if ($presentationJson !== '') {
+            $opJlmsLatestTeachers = TeacherProfiles::visible(
+                $db,
+                $identity,
+                $app->getLanguage()->getTag(),
+                $presentationJson
+            );
         }
     } catch (\Throwable) {
         $opJlmsLatestTeachers = [];
@@ -157,16 +93,31 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
     ) ?></h3>
         <?php if ($opJlmsLatestTeachers) : ?>
     <div class="jlms-course-card__teachers" aria-label="<?= Text::_('COM_JLMS_TEACHERS') ?>">
-            <?php foreach ($opJlmsLatestTeachers as $teacher) : ?>
+            <?php foreach ($opJlmsLatestTeachers as $teacher) :
+                $teacherImage = '';
+                foreach (['contact_image', 'image'] as $imageField) {
+                    $candidateImage = trim((string) ($teacher[$imageField] ?? ''));
+                    if ($candidateImage === '') {
+                        continue;
+                    }
+                    try {
+                        $teacherImage = CourseArtwork::path($candidateImage);
+                    } catch (\InvalidArgumentException) {
+                        $teacherImage = '';
+                    }
+                    if ($teacherImage !== '') {
+                        break;
+                    }
+                } ?>
      <a class="jlms-course-card__teacher" href="<?= Route::_(
         'index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']
      ) ?>">
-                <?php if ($teacher['image'] !== '') : ?>
+                <?php if ($teacherImage !== '') : ?>
       <img src="<?= $this->escape(Uri::root() . implode(
-        '/', array_map('rawurlencode', explode('/', $teacher['image']))
+        '/', array_map('rawurlencode', explode('/', $teacherImage))
       )) ?>" alt="" loading="lazy" decoding="async">
                 <?php endif; ?>
-      <span><?= $this->escape($teacher['title']) ?></span>
+      <span><?= $this->escape((string) $teacher['title']) ?></span>
      </a>
             <?php endforeach; ?>
     </div>

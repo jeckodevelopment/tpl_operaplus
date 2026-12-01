@@ -28,11 +28,13 @@ $opJlmsDashboardTitle = $opJlmsPageHeading !== ''
 $recent = $this->summary['latest'] ?? null;
 $opJlmsLatestTeachers = [];
 if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
+    $app = Factory::getApplication();
+    $identity = $app->getIdentity();
+    $db = Factory::getContainer()->get(DatabaseInterface::class);
+    $language = $app->getLanguage()->getTag();
+
     try {
-        $app = Factory::getApplication();
-        $identity = $app->getIdentity();
-        $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $presentationQuery = $db->createQuery()
+        $enrollmentQuery = $db->createQuery()
             ->select('e.course_id, v.presentation_json')
             ->from('#__jlms_enrollments AS e')
             ->leftJoin('#__jlms_course_versions AS v ON v.id = e.course_version_id AND v.course_id = e.course_id')
@@ -40,41 +42,56 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
             ->where('e.user_id = :userId')
             ->bind(':enrollmentId', (int) $recent['id'], ParameterType::INTEGER)
             ->bind(':userId', (int) $identity->id, ParameterType::INTEGER);
-        $enrollment = $db->setQuery($presentationQuery)->loadObject();
-        if ($enrollment) {
-            $language = $app->getLanguage()->getTag();
-            $presentationJson = (string) ($enrollment->presentation_json ?? '');
+        $enrollment = $db->setQuery($enrollmentQuery)->loadObject();
+    } catch (\Throwable) {
+        $enrollment = null;
+    }
+
+    if ($enrollment && (int) $enrollment->course_id > 0) {
+        $courseId = (int) $enrollment->course_id;
+
+        // Prefer the same published snapshot used by the public course catalogue.
+        try {
+            $currentQuery = $db->createQuery()
+                ->select('current_version.presentation_json')
+                ->from('#__jlms_courses AS c')
+                ->innerJoin(
+                    '#__jlms_course_versions AS current_version ON current_version.id = c.current_version_id ' .
+                    'AND current_version.course_id = c.id'
+                )
+                ->where('c.id = :courseId')
+                ->where('current_version.status = :publishedStatus')
+                ->bind(':courseId', $courseId, ParameterType::INTEGER)
+                ->bind(':publishedStatus', 'published');
+            $presentationJson = (string) $db->setQuery($currentQuery)->loadResult();
             if ($presentationJson !== '') {
                 $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
             }
+        } catch (\Throwable) {
+            $opJlmsLatestTeachers = [];
+        }
 
-            // Older enrollments can predate the teacher snapshot. Fall back to the
-            // current published course presentation, matching the public catalogue.
-            if (!$opJlmsLatestTeachers && (int) $enrollment->course_id > 0) {
-                $currentQuery = $db->createQuery()
-                    ->select('current_version.presentation_json')
-                    ->from('#__jlms_courses AS c')
-                    ->innerJoin(
-                        '#__jlms_course_versions AS current_version ON current_version.id = c.current_version_id ' .
-                        'AND current_version.course_id = c.id'
-                    )
-                    ->where('c.id = :courseId')
-                    ->where('current_version.status = :publishedStatus')
-                    ->bind(':courseId', (int) $enrollment->course_id, ParameterType::INTEGER)
-                    ->bind(':publishedStatus', 'published');
-                $currentPresentationJson = (string) $db->setQuery($currentQuery)->loadResult();
-                if ($currentPresentationJson !== '') {
-                    $opJlmsLatestTeachers = TeacherProfiles::visible(
-                        $db,
-                        $identity,
-                        $language,
-                        $currentPresentationJson
-                    );
+        // If that snapshot is unavailable, try the immutable version attached to this enrollment.
+        if (!$opJlmsLatestTeachers) {
+            try {
+                $presentationJson = (string) ($enrollment->presentation_json ?? '');
+                if ($presentationJson !== '') {
+                    $opJlmsLatestTeachers = TeacherProfiles::visible($db, $identity, $language, $presentationJson);
                 }
+            } catch (\Throwable) {
+                $opJlmsLatestTeachers = [];
             }
         }
-    } catch (\Throwable) {
-        $opJlmsLatestTeachers = [];
+
+        // Older courses can have no teacher snapshot. Use the same public profile
+        // visibility rules to render the course's currently assigned teachers.
+        if (!$opJlmsLatestTeachers) {
+            try {
+                $opJlmsLatestTeachers = TeacherProfiles::current($db, $identity, $language, $courseId);
+            } catch (\Throwable) {
+                $opJlmsLatestTeachers = [];
+            }
+        }
     }
 }
 ?>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
+require_once dirname(__DIR__) . '/routing.php';
 $i = $this->item;
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
@@ -54,7 +55,6 @@ $bestScoreSummary = $i['best']
     ? Text::_('COM_JLMS_QUIZ_BEST') . ': '
         . (int) $i['best']['score_points'] . '/' . (int) $i['best']['max_points']
     : '';
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-quiz" class="jlms-quiz op-jdlearn-page op-jdlearn-page--quiz" data-enrollment-id="<?= (int)$i['enrollment_id'] ?>">
  <header id="jlms-quiz-header">

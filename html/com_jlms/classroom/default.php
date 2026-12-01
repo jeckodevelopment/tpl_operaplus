@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
@@ -107,6 +106,7 @@ foreach ($item['outline'] as $entry) {
         break;
     }
 }
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-classroom" class="jlms-classroom op-jdlearn-page op-jdlearn-page--classroom" data-enrollment-id="<?= (int) $item['enrollment_id'] ?>">
  <header id="jlms-classroom-header">
@@ -209,7 +209,7 @@ foreach ($item['outline'] as $entry) {
      <span aria-hidden="true">○</span>
     <?php endif; ?>
    </span>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
+   <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $entry->id) ?>"<?=
         $entryIsCurrent ? ' aria-current="page"' : '' ?>><?=
         $this->escape($entry->title) ?></a>
@@ -231,7 +231,7 @@ foreach ($item['outline'] as $entry) {
             <?php if (!empty($item['video_alternative'])) : ?>
    <aside id="jlms-video-alternative" class="alert alert-info">
     <p><?= Text::_('COM_JLMS_VIDEO_ALTERNATIVE_AVAILABLE') ?></p>
-    <a class="btn btn-outline-primary" href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' .
+    <a class="btn btn-outline-primary" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=classroom&id=' .
         (int) $item['enrollment_id'] . '&lesson_id=' . (int) $item['video_alternative']['id']) ?>"><?=
         $this->escape($item['video_alternative']['title']) ?></a>
     <p class="small"><?= Text::_('COM_JLMS_VIDEO_ALTERNATIVE_NO_CREDIT') ?></p>
@@ -247,7 +247,7 @@ foreach ($item['outline'] as $entry) {
      <p class="jlms-youtube-finish__message"><?= Text::_('COM_JLMS_VIDEO_COMPLETED') ?></p>
                 <?php if ($nextVideoLessonAvailable) : ?>
       <a class="btn btn-primary jlms-youtube-finish__next"
-        href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' .
+        href="<?= opJdlearnRoute('index.php?option=com_jlms&view=classroom&id=' .
         (int) $item['enrollment_id'] . '&lesson_id=' . (int) $nextLesson->id) ?>"><?=
              Text::_('COM_JLMS_NEXT_LESSON') ?>: <?=
              $this->escape($nextLesson->title) ?></a>
@@ -288,7 +288,7 @@ foreach ($item['outline'] as $entry) {
                  $teacherImage = '';
              }
          } ?>
-     <a class="jlms-classroom-teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+     <a class="jlms-classroom-teacher" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
       <?php if ($teacherImage !== '') : ?>
        <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
          alt="" loading="lazy" decoding="async">
@@ -313,7 +313,7 @@ foreach ($item['outline'] as $entry) {
   <?php elseif (!empty($selected->prerequisite_blocked)) : ?>
   <div id="jlms-lesson-prerequisite-notice" class="alert alert-info" role="status">
    <p><?= Text::_('COM_JLMS_PREREQUISITES_INCOMPLETE') ?></p>
-   <a href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
+   <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id'] .
     '&lesson_id=' . (int) $selected->blocked_by_id) ?>"><?=
         $this->escape($selected->blocked_by_title) ?></a>
   </div>
@@ -333,7 +333,7 @@ foreach ($item['outline'] as $entry) {
   </dl>
       <?php endif; ?>
             <?php if ($selected->kind === 'video' && $item['progress_applicable'] && $completionRule === 'manual') : ?>
-   <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+   <form id="jlms-complete-form" method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms') ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -347,7 +347,7 @@ foreach ($item['outline'] as $entry) {
    <audio id="jlms-audio-player" controls preload="metadata"
     data-resume-ms="<?= (int) ($selected->resume_ms ?? 0) ?>"
     aria-label="<?= $this->escape($selected->title) ?>">
-    <source src="<?= Route::_('index.php?option=com_jlms&task=attachment.audio&format=raw&id=' .
+    <source src="<?= opJdlearnRoute('index.php?option=com_jlms&task=attachment.audio&format=raw&id=' .
     (int) $selected->audio_attachment['id'] . '&lesson_id=' . (int) $selected->id . '&enrollment_id=' .
     (int) $item['enrollment_id']) ?>"
       type="<?= $this->escape($selected->audio_attachment['mime']) ?>">
@@ -360,7 +360,7 @@ foreach ($item['outline'] as $entry) {
                   </details><?php
           endif; ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms') ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -372,12 +372,12 @@ foreach ($item['outline'] as $entry) {
   </section>
       <?php elseif ($selected->kind === 'quiz') : ?>
   <a id="jlms-lesson-quiz" class="btn btn-primary"
-    href="<?= Route::_('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
+    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
     '&lesson_id=' . (int)$selected->id) ?>"><?=
          Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
       <?php else : ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= opJdlearnRoute('index.php?option=com_jlms') ?>">
    <input type="hidden" name="task" value="lesson.complete">
    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
    <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -418,10 +418,10 @@ foreach ($item['outline'] as $entry) {
     <a class="jlms-material__preview"
     target="_blank"
     rel="noopener"
-    href="<?= Route::_($inlineUrl) ?>"><?= Text::_('COM_JLMS_VIEW_INLINE') ?></a>
+    href="<?= opJdlearnRoute($inlineUrl) ?>"><?= Text::_('COM_JLMS_VIEW_INLINE') ?></a>
                 <?php endif; ?>
     <a class="jlms-material__action"
-     href="<?= Route::_('index.php?option=com_jlms&task=attachment.download&format=raw&id=' .
+     href="<?= opJdlearnRoute('index.php?option=com_jlms&task=attachment.download&format=raw&id=' .
         (int) $file->id . '&enrollment_id=' . (int) $item['enrollment_id']) ?>"><?=
           Text::_('COM_JLMS_DOWNLOAD') ?></a>
    </div>
@@ -435,10 +435,10 @@ foreach ($item['outline'] as $entry) {
                 . '&' . $scope . '_material_page='; ?>
  <nav aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>">
             <?php if ($files['page'] > 0) :
-                ?><a href="<?= Route::_($materialsBase . ($files['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a><?php
+                ?><a href="<?= opJdlearnRoute($materialsBase . ($files['page'] - 1)) ?>"><?= Text::_('JPREV') ?></a><?php
             endif; ?>
             <?php if (($files['page'] + 1) * 20 < $files['total']) :
-                ?><a href="<?= Route::_($materialsBase . ($files['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
+                ?><a href="<?= opJdlearnRoute($materialsBase . ($files['page'] + 1)) ?>"><?= Text::_('JNEXT') ?></a><?php
             endif; ?>
  </nav></section>
       <?php endforeach; ?></div>
@@ -460,7 +460,7 @@ foreach ($item['outline'] as $entry) {
             <?php if ($available) : ?>
        <a class="jlms-lesson-navigation__link"
          rel="<?= $direction === 'previous' ? 'prev' : 'next' ?>"
-         href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' .
+         href="<?= opJdlearnRoute('index.php?option=com_jlms&view=classroom&id=' .
             (int) $item['enrollment_id'] . '&lesson_id=' . (int) $adjacent->id) ?>">
         <span class="jlms-lesson-navigation__label"><?= $this->escape($label) ?></span>
         <span class="jlms-lesson-navigation__title"><?= $this->escape($adjacent->title) ?></span>
@@ -479,6 +479,6 @@ foreach ($item['outline'] as $entry) {
   </nav>
  </article></div>
  <a id="jlms-classroom-back"
-   href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item['course_id']) ?>"><?=
+   href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $item['course_id']) ?>"><?=
         Text::_('COM_JLMS_COURSE_PRESENTATION') ?></a>
 </section>

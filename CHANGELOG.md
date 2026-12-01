@@ -1,3 +1,9 @@
+## [2.3.0-rc.44] — fallback chip docente nel corso recente
+
+- Se la versione frequentata non include uno snapshot docente, la dashboard riprende la proiezione della versione pubblicata del corso, come il catalogo.
+- Mantiene la proiezione pubblica e i controlli di visibilità di TeacherProfiles.
+- Aggiornata la versione del template e degli asset.
+
 ## [2.3.0-rc.43] — chip docente nel corso da riprendere
 
 - La dashboard usa la stessa proiezione pubblica dei docenti del catalogo, basata sulla presentazione della versione del corso iscritta dall’utente.

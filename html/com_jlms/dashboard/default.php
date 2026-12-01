@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-\\defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
-use Joomla\\CMS\\Factory;
-use Joomla\\CMS\\Language\\Text;
-use Joomla\\CMS\\Router\\Route;
-use Joomla\\CMS\\Uri\\Uri;
-use Joomla\\Database\\DatabaseInterface;
-use Joomla\\Database\\ParameterType;
-use Jlms\\Component\\Jlms\\Administrator\\Application\\CourseArtwork;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
+use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 
 $opJlmsMenuItem = Factory::getApplication()->getMenu()->getActive();
 $opJlmsMenuParams = is_object($opJlmsMenuItem) && method_exists($opJlmsMenuItem, 'getParams')
@@ -103,7 +103,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
                 }
                 try {
                     $imagePath = $imagePath !== '' ? CourseArtwork::path($imagePath) : '';
-                } catch (\\InvalidArgumentException) {
+                } catch (\InvalidArgumentException) {
                     $imagePath = '';
                 }
                 $opJlmsLatestTeachers[] = [
@@ -113,7 +113,7 @@ if (is_array($recent) && (int) ($recent['id'] ?? 0) > 0) {
                 ];
             }
         }
-    } catch (\\Throwable) {
+    } catch (\Throwable) {
         $opJlmsLatestTeachers = [];
     }
 }

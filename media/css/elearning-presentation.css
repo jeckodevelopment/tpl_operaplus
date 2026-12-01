@@ -1626,7 +1626,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 #jlms-dashboard-progress progress::-webkit-progress-bar{border-radius:999px;background:#eee8e4}
 #jlms-dashboard-progress progress::-webkit-progress-value{border-radius:999px;background:#632b3a}
 #jlms-dashboard-progress progress::-moz-progress-bar{border-radius:999px;background:#632b3a}
-#jlms-dashboard-latest #jlms-dashboard-resume{grid-column:2;grid-row:2/4;align-self:end;min-width:8rem;margin:0;border-radius:7px;padding:.72rem 1.1rem;text-align:center}
+#jlms-dashboard-latest #jlms-dashboard-resume{grid-column:2;grid-row:2;align-self:end;min-width:8rem;margin:0;border-radius:7px;padding:.72rem 1.1rem;text-align:center}
 #jlms-dashboard-my-courses-link{display:inline-flex;align-items:center;gap:.4rem;margin:.9rem 0 0;border:0;background:transparent;padding:0;color:#632b3a!important;font-weight:600;text-decoration:underline;text-underline-offset:.16em}
 #jlms-dashboard-my-courses-link:hover,#jlms-dashboard-my-courses-link:focus-visible{color:#49202b!important}
 #jlms-dashboard-my-courses-link::after{content:"→";text-decoration:none}

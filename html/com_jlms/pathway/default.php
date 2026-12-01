@@ -5,9 +5,9 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
-require_once dirname(__DIR__) . '/routing.php';
 
 $pathway = $this->item['pathway'];
 $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
@@ -34,7 +34,7 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
      <p class="jlms-pathway-timeline__step"><?= Text::sprintf('COM_JLMS_PATHWAY_STEP', (int) $index + 1) ?></p>
         <?php if ($course['id'] !== null) : ?>
       <h3 class="jlms-pathway-timeline__title"><a href="<?=
-           opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
+           Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course['id']) ?>"><?=
            $this->escape($course['title']) ?></a></h3>
             <?php if (trim((string) ($course['summary'] ?? '')) !== '') :
                 ?><p class="jlms-pathway-timeline__summary"><?=
@@ -89,5 +89,5 @@ $cover = PathwayArtwork::fromParams((string) ($pathway->params_json ?? '{}'));
   <?php endif; ?>
  </aside></div>
  <a id="jlms-pathway-catalog"
-    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
+    href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
 </article>

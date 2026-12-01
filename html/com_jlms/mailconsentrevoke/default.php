@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-require_once dirname(__DIR__) . '/routing.php';
+use Joomla\CMS\Router\Route;
 ?>
 <main id="jlms-mail-consent-revoke" class="jlms-mail-consent-revoke op-jdlearn-page op-jdlearn-page--mail-consent-revoke">
  <h1><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_TITLE') ?></h1>
@@ -16,7 +16,7 @@ require_once dirname(__DIR__) . '/routing.php';
   <p><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_EXPLANATION') ?></p>
   <form id="jlms-mail-consent-revoke-form"
     method="post"
-    action="<?= opJdlearnRoute('index.php?option=com_jlms&task=mailconsent.revokeLink', false) ?>">
+    action="<?= Route::_('index.php?option=com_jlms&task=mailconsent.revokeLink', false) ?>">
    <input type="hidden" name="token" value="<?= $this->escape($this->token) ?>">
      <?= HTMLHelper::_('form.token') ?>
    <button type="submit" class="btn btn-primary"><?= Text::_('COM_JLMS_MAIL_CONSENT_LINK_CONFIRM') ?></button>

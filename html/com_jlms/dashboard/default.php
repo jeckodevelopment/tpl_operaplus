@@ -5,7 +5,7 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-require_once dirname(__DIR__) . '/routing.php';
+use Joomla\CMS\Router\Route;
 ?>
 <section id="jlms-dashboard" class="jlms-dashboard jlms-learner-overview op-jdlearn-page op-jdlearn-page--dashboard">
  <?php $currentView = 'dashboard';
@@ -30,7 +30,7 @@ require_once dirname(__DIR__) . '/routing.php';
   <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-certificates-title">
    <h2 id="jlms-summary-certificates-title"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h2>
    <strong class="jlms-dashboard-stat__value"><?= (int) $this->certificateCount ?></strong>
-   <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
+   <a href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  </div>
  <div id="jlms-dashboard-feature-grid">
@@ -44,7 +44,7 @@ require_once dirname(__DIR__) . '/routing.php';
     <p><?= Text::_('COM_JLMS_LEARNING_PROGRESS') ?>: <?= (int) $recent['percent'] ?>%</p>
         <?php endif; ?>
    <a id="jlms-dashboard-resume" href="<?=
-        opJdlearnRoute('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $recent['id']) ?>"><?=
+        Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $recent['id']) ?>"><?=
         Text::_('COM_JLMS_DASHBOARD_RESUME') ?></a>
   </section>
  <?php endif; ?>
@@ -52,7 +52,7 @@ require_once dirname(__DIR__) . '/routing.php';
   <section id="jlms-dashboard-certificates" class="jlms-dashboard-group" aria-labelledby="jlms-dashboard-certificates-title">
    <h2 id="jlms-dashboard-certificates-title"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></h2>
    <p><?= Text::sprintf('COM_JLMS_MY_CERTIFICATES_COUNT', (int) $this->certificateCount) ?></p>
-   <a id="jlms-dashboard-certificates-link" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
+   <a id="jlms-dashboard-certificates-link" href="<?= Route::_('index.php?option=com_jlms&view=mycertificates') ?>"><?= Text::_('COM_JLMS_MY_CERTIFICATES') ?></a>
   </section>
  </div>
  <?php if (
@@ -62,5 +62,5 @@ require_once dirname(__DIR__) . '/routing.php';
   <p id="jlms-dashboard-empty"><?= Text::_('COM_JLMS_MY_TRAINING_EMPTY') ?></p>
  <?php endif; ?>
  <a id="jlms-dashboard-catalog"
-    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
+    href="<?= Route::_('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
 </section>

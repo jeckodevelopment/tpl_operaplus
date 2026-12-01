@@ -5,9 +5,9 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\PathwayArtwork;
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-pathways" class="jlms-catalog jlms-pathways-catalog op-jdlearn-page op-jdlearn-page--pathways">
  <header id="jlms-pathways-header"><h1><?= Text::_('COM_JLMS_PATHWAYS') ?></h1></header>
@@ -25,7 +25,7 @@ require_once dirname(__DIR__) . '/routing.php';
         <?php endif; ?>
    <div class="jlms-pathway-card__content">
     <p class="jlms-pathway-card__category"><?= $this->escape($item->category_title) ?></p>
-    <h2 class="jlms-pathway-card__title"><a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=pathway&id='
+    <h2 class="jlms-pathway-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=pathway&id='
         . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
         <?php if (trim(strip_tags((string) $item->description)) !== '') : ?>
      <p class="jlms-pathway-card__summary"><?=

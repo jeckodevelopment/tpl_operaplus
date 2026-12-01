@@ -281,6 +281,10 @@ foreach ([1, 2, 3] as $position) {
         $materialSizeLabel = $materialByteSize >= 1048576
             ? number_format($materialByteSize / 1048576, 1) . ' MiB'
             : number_format($materialByteSize / 1024, 0) . ' KiB';
+        $materialTypeLabel = strtoupper(pathinfo((string) $material->original_name, PATHINFO_EXTENSION));
+        if ($materialTypeLabel === '') {
+            $materialTypeLabel = strtoupper(substr(strrchr((string) $material->mime_type, '/') ?: '', 1));
+        }
         ?><li id="jlms-material-<?= (int) $material->id ?>" class="jlms-material jlms-material--compact">
   <div class="jlms-material__content">
    <h3 class="jlms-material__title"><?= $this->escape($material->title) ?></h3>
@@ -288,8 +292,7 @@ foreach ([1, 2, 3] as $position) {
    <p class="jlms-material__description"><?= nl2br($this->escape($material->description)) ?></p>
         <?php endif; ?>
    <p class="jlms-material__meta"><?=
-       $this->escape($material->original_name) ?> · <?=
-       $this->escape($materialSizeLabel) ?></p>
+       $this->escape($materialTypeLabel) ?> · <?= $this->escape($materialSizeLabel) ?></p>
   </div>
   <a class="jlms-material__action" href="<?= $materialPreviewUrl ?>"><?= $materialActionLabel ?></a>
  </li>

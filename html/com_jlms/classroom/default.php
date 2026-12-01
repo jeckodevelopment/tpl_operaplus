@@ -397,7 +397,11 @@ foreach ($item['outline'] as $entry) {
                 $materialByteSize = max(0, (int) $file->byte_size);
                 $materialSizeLabel = $materialByteSize >= 1048576
                     ? number_format($materialByteSize / 1048576, 1) . ' MiB'
-                    : number_format($materialByteSize / 1024, 0) . ' KiB'; ?>
+                    : number_format($materialByteSize / 1024, 0) . ' KiB';
+                $materialTypeLabel = strtoupper(pathinfo((string) ($file->original_name ?? ''), PATHINFO_EXTENSION));
+                if ($materialTypeLabel === '') {
+                    $materialTypeLabel = strtoupper(substr(strrchr((string) $file->mime_type, '/') ?: '', 1));
+                } ?>
   <article id="jlms-material-<?= (int) $file->id ?>" class="jlms-material jlms-material--compact">
    <div class="jlms-material__content">
     <h4 class="jlms-material__title"><?= $this->escape($file->title) ?></h4>
@@ -405,8 +409,7 @@ foreach ($item['outline'] as $entry) {
     <p class="jlms-material__description"><?= $this->escape($file->description) ?></p>
                 <?php endif; ?>
     <p class="jlms-material__meta"><?=
-        $this->escape($file->original_name ?? '') ?> · <?=
-        $this->escape($materialSizeLabel) ?></p>
+        $this->escape($materialTypeLabel) ?> · <?= $this->escape($materialSizeLabel) ?></p>
    </div>
    <div class="jlms-material__actions">
                 <?php if (in_array($file->mime_type, $inlineMimeTypes, true)) : ?>

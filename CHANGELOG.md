@@ -1,3 +1,9 @@
+## [2.3.0-rc.42] — dashboard Area Didattica secondo mockup
+
+- La dashboard usa l’intestazione della voce di menu, mantiene i tre riepiloghi essenziali, mostra gli attestati come collegamento con conteggio e offre un accesso diretto a “I miei corsi”.
+- La card del corso recente mette in evidenza il titolo, applica il trattamento docente già usato nel catalogo e allinea il pulsante “Riprendi” alla barra di avanzamento.
+- Aggiornata la versione del template e degli asset.
+
 ## [2.3.0-rc.41] — intestazione dashboard da voce menu
 
 - Il titolo della dashboard usa l’intestazione configurata nella voce di menu; in sua assenza usa il titolo della voce e poi la stringa localizzata di JD Learn.

@@ -223,7 +223,7 @@
 #jlms-teacher-grid .jlms-teacher-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:0}
 #jlms-teacher-grid .jlms-teacher-card__cover{height:auto;aspect-ratio:2.55/1;background:linear-gradient(125deg,#49323a 0%,#89684e 58%,#c3a172 100%)}
 #jlms-teacher-grid .jlms-teacher-card__content{display:flex;flex:1;flex-direction:column;align-items:stretch;padding:1.05rem 1.15rem 1rem}
-#jlms-teacher-grid .jlms-teacher-card__identity{display:flex;align-items:center;gap:.7rem;min-height:2.7rem;margin-top:-2.15rem;position:relative}
+#jlms-teacher-grid .jlms-teacher-card__identity{display:flex;align-items:center;gap:.7rem;min-height:2.7rem;margin-top:0;position:relative}
 #jlms-teacher-grid .jlms-teacher-card__portrait{flex:0 0 2.8rem;width:2.8rem;height:2.8rem;border:3px solid #fff;border-radius:50%;object-fit:cover;background:#f1e9dd}
 #jlms-teacher-grid .jlms-teacher-card__title{margin:0;font:400 1.25rem/1.2 Georgia,"Times New Roman",serif}
 #jlms-teacher-grid .jlms-teacher-card__title a{color:#302126;text-decoration:none}
@@ -1369,8 +1369,9 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 /* Teacher directory cards: constrain portraits and keep every card in the same grid flow. */
 #jlms-teachers #jlms-teacher-grid{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),34rem));
  grid-auto-rows:1fr;
+ justify-content:start;
  align-items:stretch;
  gap:1.05rem;
 }
@@ -1378,6 +1379,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  display:flex;
  min-width:0;
  min-height:100%;
+ max-width:34rem;
  flex-direction:column;
  overflow:hidden;
  border:1px solid #e7ded8;
@@ -1399,11 +1401,16 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  gap:.75rem;
  padding:1rem 1.1rem;
 }
-#jlms-teachers .jlms-teacher-card__identity{
+#jlms-teachers #jlms-teacher-grid .jlms-teacher-card__identity{
  display:flex;
  min-width:0;
  align-items:center;
  gap:.8rem;
+ margin-top:0;
+}
+#jlms-teachers #jlms-teacher-grid .jlms-teacher-card__identity--with-portrait{
+ margin-top:-1.6rem;
+ position:relative;
 }
 #jlms-teachers .jlms-teacher-card__portrait{
  display:block;
@@ -1441,18 +1448,22 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  display:inline-flex;
  align-items:center;
  justify-content:center;
+ flex:0 0 2.4rem;
  width:2.4rem;
  height:2.4rem;
  margin-top:auto;
  margin-left:auto;
- border:1px solid #632b3a;
+ border:0;
  border-radius:50%;
  background:#632b3a;
+ box-shadow:none;
  color:#fff!important;
- font-size:1.15rem;
+ font:400 1.15rem/1 Arial,sans-serif;
  line-height:1;
  text-decoration:none;
 }
+#jlms-teachers #jlms-teacher-grid .jlms-teacher-card__profile::before,
+#jlms-teachers #jlms-teacher-grid .jlms-teacher-card__profile::after{content:none;display:none}
 #jlms-teachers .jlms-teacher-card__profile:hover,
 #jlms-teachers .jlms-teacher-card__profile:focus-visible{
  background:#4d202d;

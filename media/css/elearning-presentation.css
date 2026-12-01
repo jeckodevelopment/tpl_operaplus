@@ -1245,6 +1245,13 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  border-radius:5px;
  background:linear-gradient(135deg,#392932,#a77b4e);
 }
+#jlms-teacher-profile .jlms-teacher-profile__course-art img{
+ display:block;
+ width:100%;
+ height:100%;
+ border-radius:inherit;
+ object-fit:cover;
+}
 #jlms-teacher-profile .jlms-teacher-profile__course-copy{min-width:0}
 #jlms-teacher-profile .jlms-teacher-profile__course-title{
  color:#632b3a;

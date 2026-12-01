@@ -2,6 +2,9 @@
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
 $fields = array_values(array_filter(
     (array) ($this->profile->fields ?? []),
@@ -13,6 +16,31 @@ $bioSummary = mb_strlen($bioText) > 180
     ? rtrim(mb_substr($bioText, 0, 177)) . '…'
     : $bioText;
 $hasProfileDetails = $bio !== '' || $fields !== [];
+$courseCovers = [];
+$courseVersionIds = array_values(array_unique(array_filter(
+    array_map(
+        static fn (object $course): int => (int) ($course->current_version_id ?? 0),
+        (array) ($this->items ?? [])
+    ),
+    static fn (int $id): bool => $id > 0
+)));
+if ($courseVersionIds) {
+    $db = Factory::getContainer()->get(DatabaseInterface::class);
+    $query = $db->createQuery()
+        ->select('id, presentation_json')
+        ->from('#__jlms_course_versions')
+        ->whereIn('id', $courseVersionIds)
+        ->where('status = :teacherCourseCoverStatus')
+        ->bind(':teacherCourseCoverStatus', 'published');
+    foreach ($db->setQuery($query, 0, count($courseVersionIds))->loadObjectList() as $version) {
+        try {
+            $presentation = CoursePresentation::fromSnapshot((string) $version->presentation_json);
+            $courseCovers[(int) $version->id] = (string) ($presentation['image'] ?? '');
+        } catch (\InvalidArgumentException | \JsonException) {
+            // Invalid historical snapshots retain the visible gradient fallback.
+        }
+    }
+}
 $imageParams = json_decode((string) ($this->profile->params_json ?? '{}'), true) ?: [];
 $imageDecorative = (bool) ($imageParams['image_decorative'] ?? false);
 $imageAlt = $imageDecorative ? '' : (string) ($imageParams['image_alt'] ?? $this->profile->title);
@@ -80,7 +108,11 @@ $initials = $nameParts
         $lessonCount = (int) ($course->lesson_count ?? 0);
         ?>
      <li class="jlms-teacher-profile__course">
-      <span class="jlms-teacher-profile__course-art" aria-hidden="true"></span>
+<?php $courseCover = $courseCovers[(int) ($course->current_version_id ?? 0)] ?? ''; ?>
+      <span class="jlms-teacher-profile__course-art" aria-hidden="true"><?php if ($courseCover !== '') : ?>
+       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $courseCover)))) ?>"
+            alt="" loading="lazy" decoding="async">
+       <?php endif; ?></span>
       <div class="jlms-teacher-profile__course-copy">
        <a class="jlms-teacher-profile__course-title" href="<?= $courseUrl ?>"><?= $this->escape($course->title) ?></a>
        <p class="jlms-teacher-profile__course-meta">
@@ -114,7 +146,11 @@ $initials = $nameParts
        $lessonCount = (int) ($course->lesson_count ?? 0);
        ?>
     <li class="jlms-teacher-profile__course">
-     <span class="jlms-teacher-profile__course-art" aria-hidden="true"></span>
+<?php $courseCover = $courseCovers[(int) ($course->current_version_id ?? 0)] ?? ''; ?>
+     <span class="jlms-teacher-profile__course-art" aria-hidden="true"><?php if ($courseCover !== '') : ?>
+      <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $courseCover)))) ?>"
+           alt="" loading="lazy" decoding="async">
+      <?php endif; ?></span>
      <div class="jlms-teacher-profile__course-copy">
       <a class="jlms-teacher-profile__course-title" href="<?= $courseUrl ?>"><?= $this->escape($course->title) ?></a>
       <p class="jlms-teacher-profile__course-meta">

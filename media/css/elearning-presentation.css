@@ -47,7 +47,7 @@
 #jlms-dashboard-summary .jlms-dashboard-stat__value{display:block;color:#302126;font:400 2rem/1.1 Georgia,"Times New Roman",serif}
 #jlms-dashboard-latest{margin:0 0 1rem;border:1px solid #e7ded8;border-radius:10px;background:#fff;padding:1.25rem;box-shadow:0 10px 28px #251a180b}
 #jlms-dashboard-latest h2{margin:0 0 .75rem;color:#302126;font:400 1.45rem/1.2 Georgia,"Times New Roman",serif}
-#jlms-dashboard-resume,#jlms-dashboard-my-courses-link,#jlms-dashboard-my-certificates-link,#jlms-dashboard-preferences-link,#jlms-dashboard-catalog,#jlms-my-certificates-view>a:last-child,#jlms-preferences-view>a:last-child,#jlms-category-back,#jlms-categories-catalog,#jlms-pathway-catalog,#jlms-quiz-back,#jlms-course-back{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;margin-top:.75rem;border:1px solid #632b3a;border-radius:5px;background:#632b3a;padding:.55rem .9rem;color:#fff!important;font-weight:700;text-decoration:none}
+#jlms-dashboard-resume,#jlms-dashboard-my-courses-link,#jlms-dashboard-my-certificates-link,#jlms-dashboard-preferences-link,#jlms-dashboard-catalog,#jlms-my-certificates-view>a:last-child,#jlms-preferences-view>a:last-child,#jlms-category-back,#jlms-categories-catalog,#jlms-pathway-catalog,#jlms-course-back{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;margin-top:.75rem;border:1px solid #632b3a;border-radius:5px;background:#632b3a;padding:.55rem .9rem;color:#fff!important;font-weight:700;text-decoration:none}
 #jlms-my-courses{display:grid;gap:1.2rem}
 #jlms-my-courses .jlms-dashboard-group{margin:0}
 #jlms-my-courses .jlms-dashboard-group>h2{margin:1.1rem 0 .65rem;color:#302126;font:400 1.45rem/1.2 Georgia,"Times New Roman",serif}

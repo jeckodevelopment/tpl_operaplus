@@ -5,6 +5,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
+require_once dirname(__DIR__) . '/routing.php';
 $fields = array_values(array_filter(
     (array) ($this->profile->fields ?? []),
     static fn (object $field): bool => trim(strip_tags((string) ($field->value ?? ''))) !== ''
@@ -53,7 +54,6 @@ $initials = $nameParts
     ? mb_strtoupper(mb_substr($nameParts[0], 0, 1)
         . (count($nameParts) > 1 ? mb_substr($nameParts[count($nameParts) - 1], 0, 1) : ''))
     : '';
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-teacher-profile" class="op-jdlearn-page op-jdlearn-page--teacher">
  <?php if ($this->getLayout() !== 'courses') : ?>

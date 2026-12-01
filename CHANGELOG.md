@@ -1,3 +1,8 @@
+## [2.3.0-rc.38] — contrasto del ritorno dal quiz
+
+- Rende leggibile il link “Torna alla lezione” dopo un tentativo concluso, imponendo un colore scuro su sfondo chiaro anche negli stati visitato, hover e focus.
+- Incrementa la versione del template e degli asset per invalidare la cache della build precedente.
+
 ## [2.3.0-rc.37] — aggiornamento directory docenti
 
 - Corregge la directory docenti: titoli e freccia restano leggibili anche senza ritratto.

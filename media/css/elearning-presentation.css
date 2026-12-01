@@ -1073,11 +1073,17 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  border-radius:5px;
  background:#fff;
  padding:.5rem .85rem;
- color:#632b3a;
+ color:#632b3a!important;
  font-size:.8rem;
  text-decoration:none;
 }
-#jlms-quiz-back:hover{border-color:#b78e63;background:#fcfaf6}
+#jlms-quiz-back:visited,
+#jlms-quiz-back:hover,
+#jlms-quiz-back:focus-visible{
+ border-color:#b78e63;
+ background:#fcfaf6;
+ color:#632b3a!important;
+}
 @media(max-width:48rem){
  #jlms-quiz-layout{grid-template-columns:minmax(0,1fr)}
  #jlms-quiz-header{align-items:flex-start;flex-direction:column}

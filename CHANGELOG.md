@@ -1,3 +1,8 @@
+## [2.3.0-rc.37] — aggiornamento directory docenti
+
+- Corregge la directory docenti: titoli e freccia restano leggibili anche senza ritratto.
+- Aggiorna la versione del template e degli asset per rendere effettivo l’aggiornamento del pacchetto e invalidare la cache CSS.
+
 ## [2.3.0-rc.36] — biografia docente e directory docenti
 
 - Mostra la biografia completa nella scheda Profilo, mantenendo un riepilogo breve nell’intestazione e i campi profilo disponibili.

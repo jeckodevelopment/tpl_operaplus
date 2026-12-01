@@ -4,7 +4,7 @@
 
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
-require_once dirname(__DIR__) . '/routing.php';
+use Joomla\CMS\Router\Route;
 ?>
  <div id="jlms-my-courses">
  <?php foreach (['not_started', 'in_progress', 'completed'] as $state) : ?>
@@ -41,7 +41,7 @@ require_once dirname(__DIR__) . '/routing.php';
         <?php if ($item['access'] === 'available') :
             ?><a id="jlms-my-course-resume-<?=
                (int) $item['id'] ?>" class="jlms-my-course__action" href="<?=
-               opJdlearnRoute('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $item['id']) ?>"><?=
+               Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $item['id']) ?>"><?=
                Text::_($item['completed'] ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a><?php
         endif; ?>
     </article>
@@ -50,6 +50,6 @@ require_once dirname(__DIR__) . '/routing.php';
  <?php endforeach; ?>
  <?php if (!$this->items) :
         ?><p id="jlms-dashboard-empty"><?= Text::_('COM_JLMS_DASHBOARD_EMPTY') ?> <a id="jlms-dashboard-empty-catalog"
-    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a></p><?php
+    href="<?= Route::_('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a></p><?php
  endif; ?>
  </div>

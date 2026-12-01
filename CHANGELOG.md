@@ -1,3 +1,8 @@
+## [2.3.0-rc.40] — dashboard Area Didattica
+
+- Rimosso il testo introduttivo fisso dalla dashboard; il titolo resta quello localizzato di JD Learn.
+- Aggiornata la versione del template e degli asset.
+
 ## [2.3.0-rc.39] — contrasto del ritorno dal quiz
 
 - Rende leggibile il link “Torna alla lezione” dopo un tentativo concluso, imponendo un colore scuro su sfondo chiaro anche negli stati visitato, hover e focus.

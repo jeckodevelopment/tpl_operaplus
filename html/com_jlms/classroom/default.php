@@ -9,6 +9,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
+require_once dirname(__DIR__) . '/routing.php';
 $item = $this->item;
 $selected = $item['lesson'];
 
@@ -106,7 +107,6 @@ foreach ($item['outline'] as $entry) {
         break;
     }
 }
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-classroom" class="jlms-classroom op-jdlearn-page op-jdlearn-page--classroom" data-enrollment-id="<?= (int) $item['enrollment_id'] ?>">
  <header id="jlms-classroom-header">

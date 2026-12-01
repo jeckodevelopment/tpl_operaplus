@@ -5,10 +5,10 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Application\CoursePresentation;
-require_once dirname(__DIR__) . '/routing.php';
 $opJlmsPagination = $this->pagination ?? null;
 $opJlmsCatalogTotal = is_object($opJlmsPagination) && method_exists($opJlmsPagination, 'getTotal')
     ? (int) $opJlmsPagination->getTotal() : count($this->items ?? []);
@@ -54,8 +54,8 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
   <div class="op-jdlearn-catalog-hero__aside">
    
    <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
-    <a id="jlms-catalog-categories" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
-    <a id="jlms-catalog-pathways" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
+    <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
+    <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
    </nav>
   </div>
  </header>
@@ -69,8 +69,8 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
  <?php else : ?>
 <?php if ($this->showFilters || $this->showOrder) : ?>
 <form id="jlms-catalog-filters" method="get" action="<?=
-     opJdlearnRoute('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
-  <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses"><?php if (opJdlearnCurrentItemid() > 0) : ?><input type="hidden" name="Itemid" value="<?= opJdlearnCurrentItemid() ?>"><?php endif; ?>
+     Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
+  <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
             <?php if ($this->categoryId) :
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>
@@ -183,7 +183,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
      <?php endif; ?>
      <?php if ($this->categoryId) :
             ?><p id="jlms-category-filter"><?= Text::_('COM_JLMS_CATEGORY_FILTER_ACTIVE') ?> <a href="<?=
-                 opJdlearnRoute('index.php?option=com_jlms&view=courses') ?>"><?=
+                 Route::_('index.php?option=com_jlms&view=courses') ?>"><?=
                  Text::_('COM_JLMS_ALL_COURSES') ?></a></p><?php
      endif; ?>
  <div id="jlms-course-grid"
@@ -214,13 +214,13 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                     ?><span class="jlms-course-card__cover-placeholder" aria-hidden="true"></span><?php
                 endif; ?>
       <a class="jlms-course-card__category" href="<?=
-          opJdlearnRoute('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?=
+          Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?=
           $this->escape($item->category_title) ?></a>
     </div>
             <?php endif; ?>
    <div class="jlms-course-card__content">
             <?php if (!$this->showCover) : ?>
-    <a class="jlms-course-card__category" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?= $this->escape($item->category_title) ?></a>
+    <a class="jlms-course-card__category" href="<?= Route::_('index.php?option=com_jlms&view=category&id=' . (int) $item->catid) ?>"><?= $this->escape($item->category_title) ?></a>
             <?php endif; ?>
             <?php if ($lessonCount > 0 || $duration > 0) : ?>
     <p class="jlms-course-card__meta">
@@ -237,7 +237,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                 endif; ?>
     </p>
             <?php endif; ?>
-    <h2 class="jlms-course-card__title"><a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
+    <h2 class="jlms-course-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
             <?php if ($this->showSummary && trim((string) $item->summary) !== '') : ?>
     <p class="jlms-course-card__summary"><?= $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
             <?php endif; ?>
@@ -260,7 +260,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                         }
                     }
                     ?>
-     <a class="jlms-course-card__teacher" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+     <a class="jlms-course-card__teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
                     <?php if ($teacherImage !== '') : ?>
       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>" alt="" loading="lazy" decoding="async">
                     <?php endif; ?>
@@ -311,9 +311,9 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
      </div>
                 <?php endif; ?>
                 <?php if ($enrollment !== null && $enrollment['access'] === 'available' && (int) $item->delivery_enabled === 1) : ?>
-     <a class="jlms-course-card__action jlms-course-card__resume" href="<?= opJdlearnRoute('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $enrollment['id']) ?>"><?= Text::_($enrollment['completed'] ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
+     <a class="jlms-course-card__action jlms-course-card__resume" href="<?= Route::_('index.php?option=com_jlms&task=enrollment.resume&id=' . (int) $enrollment['id']) ?>"><?= Text::_($enrollment['completed'] ? 'COM_JLMS_DASHBOARD_REVIEW' : 'COM_JLMS_DASHBOARD_RESUME') ?></a>
                 <?php else : ?>
-     <a class="jlms-course-card__action" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
+     <a class="jlms-course-card__action" href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item->id) ?>"><?= Text::_('COM_JLMS_CATALOG_VIEW_COURSE') ?></a>
                 <?php endif; ?>
     </div>
    </div>
@@ -327,7 +327,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                 || $this->teacherId > 0 || $this->pathwayId > 0)
 ) : ?>
    <p id="jlms-catalog-clear-filters"><a
- href="<?= opJdlearnRoute('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' .
+ href="<?= Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' .
     (int) $this->categoryId : '')) ?>"><?= Text::_('COM_JLMS_CATALOG_CLEAR_FILTERS') ?></a></p>
             <?php endif; ?>
      <?php endif; ?>

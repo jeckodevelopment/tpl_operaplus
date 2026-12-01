@@ -12,7 +12,6 @@ use Joomla\CMS\Router\Route;
     require __DIR__ . '/../dashboard/_personal_navigation.php'; ?>
  <header id="jlms-dashboard-header">
   <h1><?= Text::_('COM_JLMS_MY_TRAINING') ?></h1>
-  <p><?= Text::_('COM_JLMS_MY_TRAINING_INTRO') ?></p>
  </header>
  <div id="jlms-dashboard-summary">
   <section class="jlms-card jlms-dashboard-stat" aria-labelledby="jlms-summary-in-progress-title">

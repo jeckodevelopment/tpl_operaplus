@@ -5,11 +5,11 @@ declare(strict_types=1);
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 
 $course = $this->item['course'];
 $lesson = $this->item['lesson'];
 $materials = $this->item['materials']['items'] ?? [];
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <article id="jlms-public-lesson-preview" class="jlms-course op-jdlearn-page op-jdlearn-page--lesson-preview" data-course-id="<?= (int) $course->id ?>">
  <p class="alert alert-info"><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_NOTICE') ?></p>
@@ -23,7 +23,7 @@ $materials = $this->item['materials']['items'] ?? [];
   <section class="jlms-public-preview-materials"><h3><?= Text::_('COM_JLMS_PUBLIC_PREVIEW_MATERIALS') ?></h3>
    <ul><?php foreach ($materials as $material) :
         ?><li><a href="<?=
-             Route::_('index.php?option=com_jlms&task=attachment.publiclessonpreview&format=raw&course_id='
+             opJdlearnRoute('index.php?option=com_jlms&task=attachment.publiclessonpreview&format=raw&course_id='
             . (int) $course->id . '&lesson_id=' . (int) $lesson->id . '&id=' . (int) $material->id) ?>"><?= $this
             ->escape($material->title) ?></a><?php if ($material->description !== '') :
     ?> — <?= $this->escape($material->description) ?><?php
@@ -31,7 +31,7 @@ $materials = $this->item['materials']['items'] ?? [];
       endforeach; ?></ul>
   </section>
   <?php endif; ?>
-  <a href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $course->id) ?>"><?= Text::_('COM_JLMS_BACK_TO_COURSE') ?></a>
+  <a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=course&id=' . (int) $course->id) ?>"><?= Text::_('COM_JLMS_BACK_TO_COURSE') ?></a>
  </aside>
 
 </article>

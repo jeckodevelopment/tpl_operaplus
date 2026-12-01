@@ -10,6 +10,7 @@ use Joomla\CMS\Uri\Uri;
 use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 use Jlms\Component\Jlms\Administrator\Domain\TeachingRules;
 use Joomla\Database\DatabaseInterface;
+require_once dirname(__DIR__) . '/routing.php';
 $course = $this->item['course'];
 $db = Factory::getContainer()->get(DatabaseInterface::class);
 $publicationCourseId = (int) $course->id;
@@ -180,7 +181,6 @@ foreach ([1, 2, 3] as $position) {
         'item' => $course, 'context' => 'com_jlms.course', 'fields' => $this->item['fields'][$position] ?? [],
     ]);
 }
-require_once dirname(__DIR__) . '/routing.php';
 ?>
 <article id="jlms-course" class="jlms-course op-jdlearn-page op-jdlearn-page--course" data-course-id="<?= (int) $course->id ?>">
  <section class="op-jdlearn-course-hero<?= empty($presentation['image']) ? ' op-jdlearn-course-hero--no-art' : '' ?>" aria-labelledby="jlms-course-title">

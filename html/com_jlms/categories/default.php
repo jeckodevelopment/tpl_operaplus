@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
+require_once dirname(__DIR__) . '/routing.php';
 ?>
 <section id="jlms-categories" class="jlms-categories op-jdlearn-page op-jdlearn-page--categories">
  <header id="jlms-categories-header"><h1><?= Text::_('COM_JLMS_CATEGORIES') ?><?php if ($this->parent) :
@@ -16,11 +16,11 @@ use Joomla\CMS\Router\Route;
   <article id="jlms-category-card-<?= (int) $item
       ->id ?>" class="jlms-card jlms-category-card" data-category-id="<?= (int) $item->id ?>">
    <span class="jlms-category-card__symbol" aria-hidden="true">♪</span>
-   <h2 class="jlms-category-card__title"><a href="<?= Route::_('index.php?option=com_jlms&view=category&id='
+   <h2 class="jlms-category-card__title"><a href="<?= opJdlearnRoute('index.php?option=com_jlms&view=category&id='
        . (int) $item->id) ?>"><?= $this->escape($item->title) ?></a></h2>
    <p class="jlms-category-card__description"><?= $this
        ->escape(\Joomla\String\StringHelper::substr(strip_tags((string) $item->description), 0, 300)) ?></p>
-   <a class="jlms-category-card__link" href="<?= Route::_('index.php?option=com_jlms&view=category&id='
+   <a class="jlms-category-card__link" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=category&id='
        . (int) $item->id) ?>"><?= Text::_('COM_JLMS_COURSES') ?> <span aria-hidden="true">→</span></a>
   </article>
  <?php endforeach; ?>
@@ -31,9 +31,9 @@ use Joomla\CMS\Router\Route;
  <nav id="jlms-categories-pagination" aria-label="<?= Text::_('COM_JLMS_PAGINATION') ?>"><?= $this->pagination
      ->getPagesLinks() ?></nav>
  <?php if ($this->parent) :
-        ?><a id="jlms-categories-parent" href="<?= Route::_('index.php?option=com_jlms&view=category&id='
+        ?><a id="jlms-categories-parent" href="<?= opJdlearnRoute('index.php?option=com_jlms&view=category&id='
             . (int) $this->parent->id) ?>"><?= $this->escape($this->parent->title) ?></a><?php
  endif; ?>
  <a id="jlms-categories-catalog"
-    href="<?= Route::_('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
+    href="<?= opJdlearnRoute('index.php?option=com_jlms&view=courses') ?>"><?= Text::_('COM_JLMS_ALL_COURSES') ?></a>
 </section>

@@ -18,7 +18,7 @@
 | magazine-insights | magazine-mosaic o magazine-carousel | numero a scelta |
 | magazine-latest | magazine-latest | ordinamento data decrescente |
 
-Le posizioni -aside abbinano moduli CTA, Articoli o Atlas. L'asse 8+4 resta comune alle righe; su mobile i contenuti si impilano. Le pagine interne usano magazine-sidebar e sidebar-right; main-bottom ospita correlati o newsletter orizzontale. I moduli Articoli usano selezioni, ACL, pubblicazione e lingua native. Non creare categorie fittizie; usare quelle editoriali reali.
+Le posizioni -aside abbinano moduli CTA, Articoli o Atlas. L'asse 8+4 resta comune alle righe; su mobile i contenuti si impilano. Le pagine interne usano magazine-sidebar e sidebar-right; solo il singolo articolo con sidebar visibile usa la griglia 9+3 oltre 900 px, mentre homepage e altre viste mantengono 8+4. Senza sidebar l’articolo occupa tutta la larghezza; fino a 900 px la sidebar si impila sotto il contenuto. main-bottom ospita correlati o newsletter orizzontale. I moduli Articoli usano selezioni, ACL, pubblicazione e lingua native. Non creare categorie fittizie; usare quelle editoriali reali.
 
 ## Permessi e integrazioni
 - Configurare gruppi Joomla e livelli accesso. Non concedere permessi globali ai redattori solo per usare il layout.

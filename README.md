@@ -2,7 +2,7 @@
 
 Template responsive per il sito di **Opera+**, progetto di divulgazione dell’opera lirica. Sviluppato da [Jecko Development](https://jeckodevelopment.com).
 
-**Versione:** 2.3.0 (stabile) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
+**Versione:** 2.4.0 (stabile) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
 
 ## Funzionalità
 
@@ -14,7 +14,7 @@ Template responsive per il sito di **Opera+**, progetto di divulgazione dell’o
 - Stringhe lingua traducibili attraverso le sostituzioni lingua di Joomla.
 - Documentazione di moduli e classi direttamente nelle impostazioni del template.
 
-- Box editoriali Magazine: layout responsive in abbinamento al plugin Opera+ Editorial Box.
+- Box editoriali Magazine: immagini inline e layout responsive in abbinamento al plugin Opera+ Editorial Box.
 
 ## Installazione e configurazione
 

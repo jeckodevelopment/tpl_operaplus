@@ -1,3 +1,9 @@
+## [2.3.0] — 2026-12-05
+
+- Magazine: griglia 9+3 nella vista articolo con sidebar, homepage e altre viste 8+4, larghezza piena senza sidebar e impilamento fino a 900 px (PR #154).
+- JD Learn: consolidamento degli override pubblici di catalogo, dettaglio corso, aula e syllabus, docenti, quiz, attestati e Area Didattica; presentazione coerente del docente e dei progressi, rifiniture responsive e di leggibilità.
+- Rilascio stabile cumulativo del ciclo 2.3.0-rc, con cronologia dettagliata delle candidate conservata sotto. La versione del template non implica il rilascio stabile di JD Learn.
+
 ## [2.3.0-rc.44] — fallback chip docente nel corso recente
 
 - Se la versione frequentata non include uno snapshot docente, la dashboard riprende la proiezione della versione pubblicata del corso, come il catalogo.

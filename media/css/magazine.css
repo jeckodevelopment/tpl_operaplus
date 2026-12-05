@@ -13,6 +13,7 @@ body.operaplus.op-magazine.theme-dark{--mag-bg:#171316;--mag-ink:#f4ece4;--mag-m
 .op-magazine .op-mag-row:first-of-type{padding-top:0}
 .op-magazine .op-mag-row:last-child{border-bottom:0}
 .op-magazine .op-mag-row--full{grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){.op-magazine .op-mag-content--article{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}}
 .op-magazine .op-mag-row__main{min-width:0;grid-column:1}
 .op-magazine .op-mag-row__aside{min-width:0;grid-column:2;display:grid;gap:20px}
 .op-magazine .op-mag-row--full .op-mag-row__aside{grid-column:1}

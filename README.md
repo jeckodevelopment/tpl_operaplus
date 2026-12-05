@@ -2,7 +2,7 @@
 
 Template responsive per il sito di **Opera+**, progetto di divulgazione dell’opera lirica. Sviluppato da [Jecko Development](https://jeckodevelopment.com).
 
-**Versione:** 2.3.0-rc.1 (release candidate) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
+**Versione:** 2.3.0 (stabile) · **Piattaforma:** Joomla 6 · **Ambiente di riferimento:** staging.
 
 ## Funzionalità
 

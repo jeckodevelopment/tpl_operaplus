@@ -109,6 +109,7 @@ article="$(db "SELECT id FROM ci_content WHERE alias='ci-seo-article'")"
 home="$(db "SELECT id FROM ci_menu WHERE client_id=0 AND home=1 LIMIT 1")"
 curl -fsS "$url/index.php?option=com_content&view=article&id=$article&Itemid=$home&utm_source=ci" > "$page"
 contains 'CI public body'
+contains 'op-mag-content--article'
 assert_head article /images/article.jpg
 contains 'alt="CI portrait"'
 # Fallback uses native full-image markup and intro metadata, without saving a second image.
@@ -167,6 +168,7 @@ contains 'op-mag-articles--related-compact'
 # On the landing, the component/sidebar may be intentionally hidden.
 curl -fsSL "$url/index.php?Itemid=$home" > "$page"
 contains 'CI landing marker'
+absent 'op-mag-content--article'
 absent 'op-mag-articles--related-sidebar'
 absent 'op-mag-articles--related-compact'
 
@@ -181,6 +183,7 @@ for layout in grid list dossier; do
   db "UPDATE ci_menu SET link='index.php?option=com_content&view=category&layout=magazine-$layout&id=$catid',params=JSON_SET(params,'$.show_intro',0,'$.show_author',1,'$.show_category',1,'$.show_publish_date',1,'$.num_leading_articles',0,'$.num_intro_articles',1,'$.num_links',0,'$.show_pagination',1) WHERE id=$category_menu;"
   curl -fsSL "$url/index.php?option=com_content&view=category&layout=magazine-$layout&id=$catid&Itemid=$category_menu" > "$page"
   contains "op-mag-category--$layout"
+  absent 'op-mag-content--article'
   contains 'op-mag-category-info'
   absent 'op-mag-category-intro'
   contains 'pagination__wrapper'

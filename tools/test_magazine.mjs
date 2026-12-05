@@ -28,6 +28,9 @@ try{
    await nav.locator('.op-submenu-toggle').last().click();
    assert.ok(await nav.getByText('Lezione',{exact:true}).isVisible());
    const sidebar=page.locator('.op-mag-content aside.op-sidebar');
+   const articleGrid=await page.locator('.op-mag-content').evaluate(el=>{const m=el.firstElementChild.getBoundingClientRect();const a=el.querySelector('aside').getBoundingClientRect();return {main:m.width,aside:a.width,mainBottom:m.bottom,asideTop:a.top}});
+   if(width>900) assert.ok(Math.abs(articleGrid.main/articleGrid.aside-3)<.03,'Article not 9+3');
+   else assert.ok(articleGrid.asideTop>=articleGrid.mainBottom&&Math.abs(articleGrid.main-articleGrid.aside)<1,'Article sidebar not stacked');
    assert.equal(await sidebar.locator('ul.mod-menu').evaluate(el=>getComputedStyle(el).listStyleType),'none');
    assert.ok(await sidebar.locator('.op-side-toggle').count()>0,'Sidebar controller missing');
    const sideToggle=sidebar.locator('.op-side-toggle').first();
@@ -47,7 +50,14 @@ try{
    await page.goto(pathToFileURL(resolve('dist/magazine/empty.html')).href);
    assert.equal(await page.locator('aside').count(),0);
    const widths=await page.locator('.op-mag-content').evaluate(el=>[el.clientWidth,el.firstElementChild.clientWidth]);assert.ok(Math.abs(widths[0]-widths[1])<=1);
+   await page.goto(pathToFileURL(resolve('dist/magazine/generic.html')).href);
+   const genericGrid=await page.locator('.op-mag-content').evaluate(el=>[el.firstElementChild.getBoundingClientRect().width,el.querySelector('aside').getBoundingClientRect().width]);
+   if(width>900) assert.ok(Math.abs(genericGrid[0]/genericGrid[1]-2)<.02,'Other internal views no longer 8+4');
+   await page.goto(pathToFileURL(resolve('dist/magazine/empty-article.html')).href);
+   assert.equal(await page.locator('aside').count(),0);
+   const articleWidths=await page.locator('.op-mag-content').evaluate(el=>[el.clientWidth,el.firstElementChild.clientWidth]);
+   assert.ok(Math.abs(articleWidths[0]-articleWidths[1])<=1,'Empty article not full width');
   }
  }
- console.log('Magazine 8+4 alignment, responsive and collapsed sidebar checks passed.');
+ console.log('Magazine 8+4 home and internal views, 9+3 articles, responsive and collapsed sidebar checks passed.');
 }finally{await browser.close();}

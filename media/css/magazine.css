@@ -1,4 +1,4 @@
-/* Magazine only. The 1.x shell and its 7+5 editorial grid are untouched. */
+/* Magazine only; Standard untouched. */
 body.operaplus.op-magazine{--mag-bg:#faf8f5;--mag-ink:#241c1d;--mag-muted:#665b58;--mag-accent:#632b3a;--mag-rule:#d9cec4;--mag-gap:clamp(16px,2.3vw,28px);background:var(--mag-bg);color:var(--mag-ink)}
 body.operaplus.op-magazine.theme-dark{--mag-bg:#171316;--mag-ink:#f4ece4;--mag-muted:#cdbcb3;--mag-accent:#e4b9a5;--mag-rule:#56444a}
 .op-magazine .op-mag-masthead{position:relative;isolation:isolate;overflow:hidden;background:#421724;color:#fff}
@@ -30,6 +30,7 @@ body.operaplus.op-magazine .op-header a,body.operaplus.op-magazine .op-header .o
 body.operaplus.op-magazine .op-header .op-navigation :is(.current,.active)>a,body.operaplus.op-magazine .op-header .op-navigation a:hover{color:var(--mag-accent)}
 body.operaplus.op-magazine .op-header .op-navigation li ul{background:var(--mag-bg);color:var(--mag-ink);border-color:var(--mag-rule);--op-text:var(--mag-ink);--op-panel:var(--mag-bg);--op-line:var(--mag-rule)}
 @media(min-width:901px){
+.op-magazine .op-mag-content--article{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
 body.operaplus.op-magazine .op-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;min-height:0;padding-top:12px}
 body.operaplus.op-magazine .op-header-actions{grid-column:2;grid-row:1}
 body.operaplus.op-magazine .op-navigation{grid-column:1/-1;width:100%;margin:10px 0 0;border-top:1px solid var(--mag-rule)}

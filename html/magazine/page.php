@@ -29,6 +29,9 @@ if ($magazineLanding) {
 $magHasAside = (bool) array_filter($magRows, static fn ($row) => $row[2] !== '');
 $magShowComponent = !$magazineLanding || !$magRows || (bool) $this->params->get('magazineShowComponent', 0);
 $magSidebar = $magShowComponent ? $position('magazine-sidebar') . $position('sidebar-right') : '';
+$magInput = ($app ?? null)?->getInput();
+$magArticle = !$magazineLanding && $magInput?->getCmd('option') === 'com_content'
+    && $magInput?->getCmd('view') === 'article';
 $magBreadcrumb = $position('breadcrumb');
 $magTop = $position('main-top');
 $magBottom = $position('main-bottom');
@@ -68,7 +71,7 @@ if ($magInternal) {
         </div>
     <?php endforeach; ?>
     <?php if ($magShowComponent) : ?>
-        <div class="op-mag-row op-mag-content<?php echo $magSidebar === '' ? ' op-mag-row--full' : ''; ?>">
+        <div class="op-mag-row op-mag-content<?php echo $magSidebar === '' ? ' op-mag-row--full' : ($magArticle ? ' op-mag-content--article' : ''); ?>">
             <div class="op-mag-row__main op-content"><jdoc:include type="component" /></div>
             <?php if ($magSidebar !== '') : ?><aside class="op-mag-row__aside op-sidebar" aria-label="<?php echo $e(Text::_('TPL_OPERAPLUS_MAG_SIDEBAR')); ?>"><?php echo $magSidebar; ?></aside><?php endif; ?>
         </div>

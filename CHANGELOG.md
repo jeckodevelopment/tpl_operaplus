@@ -1,3 +1,8 @@
+## [2.4.0] — 2026-12-05
+
+- Magazine: immagini inline nei box editoriali con larghezza massima pari allo spazio interno, proporzioni preservate, nessun ingrandimento forzato e didascalie responsive (PR #157).
+- In abbinamento a Opera+ Extensions 2.4.0; grafica, griglia e box esistenti invariati. Collaudo positivo dichiarato dal referente il 5 dicembre 2026.
+
 ## [2.3.0] — 2026-12-05
 
 - Magazine: griglia 9+3 nella vista articolo con sidebar, homepage e altre viste 8+4, larghezza piena senza sidebar e impilamento fino a 900 px (PR #154).

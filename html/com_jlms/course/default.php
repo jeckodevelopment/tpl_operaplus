@@ -123,9 +123,6 @@ $difficultyLabels = [
     'intermediate' => 'COM_JLMS_COURSE_INTERMEDIATE',
     'advanced' => 'COM_JLMS_COURSE_ADVANCED',
 ];
-$accessLabel = $this->hasContentAccess
-    ? 'COM_JLMS_CONTENT_ACCESS_ALLOWED'
-    : 'COM_JLMS_CONTENT_ACCESS_REQUIRED';
 $canResume = $this->enrollmentState !== null
     && $this->enrollmentState['access'] === 'available'
     && (int) $course->delivery_enabled === 1;
@@ -135,7 +132,6 @@ $canRequestApproval = $this->hasContentAccess && $this->canStartWindow
     && $course->enrollment_mode === 'approval';
 $isWindowClosed = $this->hasContentAccess && !$this->canStartWindow;
 $pendingLabel = Text::_('COM_JLMS_ENROLLMENT_MODE_PENDING');
-$accessText = Text::_($accessLabel);
 $previewActionLabel = Text::_('COM_JLMS_OPEN_PUBLIC_PREVIEW');
 $materialActionLabel = Text::_('COM_JLMS_MATERIAL_PREVIEW_DOWNLOAD');
 $materialPaging = $this->item['public_materials'] ?? [];
@@ -214,7 +210,7 @@ foreach ([1, 2, 3] as $position) {
  <div id="jlms-course-main" class="jlms-course-main">
  <?php if (!empty($presentation['description'])) : ?>
  <section id="jlms-course-description" class="jlms-course-description"><h2><?=
-     Text::_('COM_JLMS_COURSE_DESCRIPTION') ?></h2><div><?=
+     Text::_('TPL_OPERAPLUS_JDLEARN_DESCRIPTION') ?></h2><div><?=
      $presentation['description'] /* Strictly allowlisted by CoursePresentation::fromSnapshot. */ ?></div></section>
  <?php endif; ?>
 <section id="jlms-course-outline"><h2><?= Text::_('COM_JLMS_CURRICULUM') ?></h2>
@@ -382,7 +378,8 @@ endif; ?>
  </section>
  <?php endif; ?>
 
- <aside id="jlms-course-access" class="jlms-course-access"><p><?= $accessText ?></p><?php if ($this->isGuest) : ?>
+ <?php if ($this->isGuest || $this->enrollmentState !== null || $this->pendingApproval || $this->hasContentAccess) : ?>
+ <aside id="jlms-course-access" class="jlms-course-access"><?php if ($this->isGuest) : ?>
   <a id="jlms-course-login" href="<?= Route::_('index.php?option=com_users&view=login&return=' .
     base64_encode('index.php?option=com_jlms&view=course&id=' .
     (int) $course->id)) ?>"><?= Text::_('COM_JLMS_LOGIN_TO_LEARN') ?></a>
@@ -422,6 +419,7 @@ endif; ?>
                                                               <?php elseif ($this->hasContentAccess) :
                                                                     ?><p><?= $pendingLabel ?></p><?php
                                                               endif; ?></aside>
+ <?php endif; ?>
 
  
  </div></div>

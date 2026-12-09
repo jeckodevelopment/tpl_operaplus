@@ -1652,3 +1652,14 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 
 #jlms-dashboard-progress.jlms-dashboard-progress--unavailable #jlms-dashboard-resume{grid-row:1}
+
+/* Native JD Learn menu introduction and optional catalog navigation. */
+#jlms-catalog-header:not(:has(.op-jdlearn-catalog-hero__aside)){grid-template-columns:minmax(0,1fr)}
+#jlms-courses .jlms-catalog-intro{
+ min-width:0;max-width:100%;margin:0 0 1.5rem;
+ color:inherit;line-height:1.65;overflow-wrap:anywhere;
+}
+#jlms-courses .jlms-catalog-intro>:first-child{margin-block-start:0}
+#jlms-courses .jlms-catalog-intro>:last-child{margin-block-end:0}
+#jlms-courses .jlms-catalog-intro :is(img,video,iframe){max-width:100%;height:auto}
+#jlms-courses .jlms-catalog-intro table{max-width:100%;table-layout:fixed;overflow-wrap:anywhere}

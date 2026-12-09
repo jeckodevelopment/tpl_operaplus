@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-- JD Learn: corretta la larghezza del box temporizzazione quiz e la disposizione del testo della scadenza, anche su mobile.
+- JD Learn: corretta la larghezza del box temporizzazione quiz; conto alla rovescia grande e separato dalla scadenza localizzata, date leggibili anche su mobile.
 - JD Learn: aula con programma sempre visibile, navigazione lezioni prima dei materiali con pulsanti più evidenti (successiva primaria, precedente secondaria), rimozione dei docenti ripetuti e intestazione del corso più leggibile.
 - JD Learn: titolo Descrizione nella scheda corso e rimozione dei messaggi generici sul livello di accesso; azioni e avvisi operativi invariati.
 - JD Learn: rimossa l'indicazione di iscrizione automatica dalle card del catalogo, mantenendo gli stati di approvazione, avanzamento e accesso.

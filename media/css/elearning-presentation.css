@@ -980,7 +980,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  align-items:start;
  gap:1.25rem;
 }
-#jlms-quiz-sidebar{gap:.75rem}
+#jlms-quiz-sidebar{gap:.75rem;min-width:0;grid-template-columns:minmax(0,1fr)}
 #jlms-quiz-sidebar #jlms-quiz-timing,
 #jlms-quiz-sidebar #jlms-quiz-rules,
 #jlms-quiz-sidebar #jlms-quiz-result{
@@ -989,6 +989,10 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  border-radius:9px;
  background:#fff;
  padding:1rem;
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+ overflow-wrap:anywhere;
  box-shadow:0 8px 22px #251a1808;
 }
 #jlms-quiz-timing .jlms-quiz-timing__label{
@@ -1000,12 +1004,36 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  text-transform:uppercase;
 }
 #jlms-quiz-timing #jlms-quiz-timer{
+ position:static;
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ max-width:100%;
  min-height:2.3rem;
  margin:.35rem 0 .7rem;
+ border-radius:6px;
+ padding:.6rem .7rem;
  color:#632b3a;
- font:400 2rem/1.1 Georgia,"Times New Roman",serif;
+ font-family:inherit;
+ font-size:1rem;
+ font-weight:600;
+ line-height:1.45;
+ white-space:normal;
+ overflow-wrap:anywhere;
  font-variant-numeric:tabular-nums;
 }
+#jlms-quiz-timing #jlms-quiz-timer[hidden],
+#jlms-quiz-timing #op-quiz-timer-display[hidden]{display:none!important}
+#jlms-quiz-timing #jlms-quiz-timer:empty{display:none}
+#jlms-quiz-timing #op-quiz-timer-display{min-width:0;max-width:100%;margin:.35rem 0 .7rem}
+#jlms-quiz-timing .op-quiz-countdown{
+ margin:0 0 .6rem;color:#632b3a;
+ font:400 2rem/1.1 Georgia,"Times New Roman",serif;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#jlms-quiz-timing .op-quiz-deadline{margin:0;color:#71696a;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+#jlms-quiz-timing .op-quiz-deadline span,#jlms-quiz-timing .op-quiz-deadline time{display:block}
+#jlms-quiz-timing .op-quiz-deadline time{color:#302126;font-weight:600;font-size:.9rem}
 #jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer):empty{display:none}
 #jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer){
  margin:.45rem 0 0;

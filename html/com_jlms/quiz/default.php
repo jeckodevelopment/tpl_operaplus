@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
 $i = $this->item;
+$app = Factory::getApplication();
+$quizTimezone = (string) ($app->getIdentity()->getParam('timezone') ?: $app->get('offset', 'UTC'));
+$formatQuizDate = fn ($timestamp): string => $this->escape(HTMLHelper::_('date', gmdate('Y-m-d H:i:s', (int) $timestamp), 'j M Y H:i'));
+
 $attempt = $i['attempt'];
 $open = $attempt && $attempt['state'] === 'open';
 $reviewFeedbackAvailable = $attempt && !$open && $i['feedback_available'];
@@ -24,7 +30,7 @@ $feedbackLabel = Text::_(match ($i['feedback_policy']) {
     default => 'COM_JLMS_QUIZ_FEEDBACK_DEFAULT',
 });
 $availabilitySummary = Text::_('COM_JLMS_QUIZ_NEXT') . ': '
-    . $this->escape(gmdate('Y-m-d H:i:s', $i['next_attempt_at'])) . ' UTC · '
+    . $formatQuizDate($i['next_attempt_at']) . ' · '
     . Text::_('COM_JLMS_QUIZ_FEEDBACK') . ': ' . $feedbackLabel;
 $timeAllowanceSummary = Text::_('COM_JLMS_QUIZ_TIME_EXTRA') . ': '
     . (int) $i['extra_time_seconds'] . ' s · '
@@ -33,7 +39,7 @@ $timeAllowanceSummary = Text::_('COM_JLMS_QUIZ_TIME_EXTRA') . ': '
 $windowEndSummary = '';
 if (!$open && $i['start_window_close_at'] !== null) {
     $windowEndSummary = Text::_('COM_JLMS_QUIZ_WINDOW_END') . ': '
-        . $this->escape(gmdate('Y-m-d H:i:s', (int) $i['start_window_close_at'])) . ' UTC';
+        . $formatQuizDate($i['start_window_close_at']);
 }
 $attemptResultSummary = '';
 if ($attempt && !$open) {
@@ -67,6 +73,11 @@ $bestScoreSummary = $i['best']
  <section id="jlms-quiz-timing">
   <p class="jlms-quiz-timing__label"><?= Text::_('TPL_OPERAPLUS_QUIZ_REMAINING_TIME') ?></p>
   <p id="jlms-quiz-timer" role="timer" aria-live="off"></p>
+  <div id="op-quiz-timer-display" data-timezone="<?= $this->escape($quizTimezone) ?>" hidden>
+   <p class="op-quiz-countdown" role="timer" aria-live="off"></p>
+   <p class="op-quiz-deadline"><span><?= Text::_('COM_JLMS_QUIZ_EXTEND_DEADLINE') ?></span>
+    <time></time></p>
+  </div>
   <p id="jlms-quiz-availability"><?= $availabilitySummary ?></p>
   <p id="jlms-quiz-time-allowance"><?= $timeAllowanceSummary ?></p>
   <p id="jlms-quiz-extension"

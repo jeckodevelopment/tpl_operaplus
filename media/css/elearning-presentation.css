@@ -316,6 +316,7 @@
 #jlms-courses .jlms-course-card__status{min-width:0;color:#817a73}
 #jlms-courses .jlms-course-card__status>p{margin:0;background:transparent;padding:0;color:#817a73;font-size:.82rem;line-height:1.4}
 #jlms-courses .jlms-course-card__action,#jlms-courses .jlms-course-card__action:hover{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:.45rem;min-height:0;margin:0;border:0;border-radius:0;background:transparent;padding:.25rem 0;color:#86663a!important;font-size:.9rem;font-weight:700;text-decoration:none;white-space:normal}
+#jlms-courses .jlms-course-card__footer>.jlms-course-card__action:only-child{margin-inline-start:auto}
 #jlms-courses .jlms-course-card__action::after{content:"→";font-size:1.2rem;line-height:1}
 #jlms-courses .jlms-course-card__resume::after{content:"→"}
 @media(max-width:48rem){

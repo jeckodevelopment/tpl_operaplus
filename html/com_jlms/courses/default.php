@@ -295,21 +295,21 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
             }
             $hasPendingApproval = $enrollment === null
                 && !empty($this->cardPendingApprovals[(int) $item->id]);
-            $canEnroll = $enrollment === null
+            $requiresApproval = $enrollment === null
                 && !$hasPendingApproval
                 && (int) $item->admissions_open === 1
                 && (int) $item->delivery_enabled === 1
-                && in_array((string) $item->enrollment_mode, ['auto', 'approval'], true);
+                && (string) $item->enrollment_mode === 'approval';
             ?>
     <div class="jlms-course-card__footer">
-                <?php if ($enrollment !== null || $hasPendingApproval || $canEnroll) : ?>
+                <?php if ($enrollment !== null || $hasPendingApproval || $requiresApproval) : ?>
      <div class="jlms-course-card__status">
                 <?php if ($enrollment !== null) : ?>
       <p class="jlms-course-card__learning-state"><?= Text::_($learningLabel) ?><?php if ($enrollment['access'] !== 'available') : ?> · <?= Text::_($accessLabel) ?><?php endif; ?></p>
                 <?php elseif ($hasPendingApproval) : ?>
       <p class="jlms-course-card__pending" role="status"><?= Text::_('COM_JLMS_COURSE_APPROVAL_PENDING') ?></p>
-                <?php elseif ($canEnroll) : ?>
-      <p class="jlms-course-card__admission"><?= Text::_($item->enrollment_mode === 'approval' ? 'COM_JLMS_CATALOG_APPROVAL_REQUIRED' : 'COM_JLMS_CATALOG_AUTO_ENROLLMENT') ?></p>
+                <?php elseif ($requiresApproval) : ?>
+      <p class="jlms-course-card__admission"><?= Text::_('COM_JLMS_CATALOG_APPROVAL_REQUIRED') ?></p>
                 <?php endif; ?>
      </div>
                 <?php endif; ?>

@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- JD Learn: rimossa l'indicazione di iscrizione automatica dalle card del catalogo, mantenendo gli stati di approvazione, avanzamento e accesso.
 - JD Learn: etichetta docente visibile in maiuscolo nelle card del catalogo, sopra il nome e accanto alla foto, in coerenza con il dettaglio corso.
 
 ## [2.4.0] — 2026-12-05

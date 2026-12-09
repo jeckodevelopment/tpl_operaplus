@@ -1022,6 +1022,18 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  overflow-wrap:anywhere;
  font-variant-numeric:tabular-nums;
 }
+#jlms-quiz-timing #jlms-quiz-timer[hidden],
+#jlms-quiz-timing #op-quiz-timer-display[hidden]{display:none!important}
+#jlms-quiz-timing #jlms-quiz-timer:empty{display:none}
+#jlms-quiz-timing #op-quiz-timer-display{min-width:0;max-width:100%;margin:.35rem 0 .7rem}
+#jlms-quiz-timing .op-quiz-countdown{
+ margin:0 0 .6rem;color:#632b3a;
+ font:400 2rem/1.1 Georgia,"Times New Roman",serif;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#jlms-quiz-timing .op-quiz-deadline{margin:0;color:#71696a;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+#jlms-quiz-timing .op-quiz-deadline span,#jlms-quiz-timing .op-quiz-deadline time{display:block}
+#jlms-quiz-timing .op-quiz-deadline time{color:#302126;font-weight:600;font-size:.9rem}
 #jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer):empty{display:none}
 #jlms-quiz-timing>p:not(.jlms-quiz-timing__label):not(#jlms-quiz-timer){
  margin:.45rem 0 0;

@@ -891,6 +891,30 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  padding:.62rem .9rem;
  font-size:.78rem;
 }
+/* Lesson navigation: secondary previous action, prominent next action. */
+#jlms-lesson-navigation{gap:.85rem;margin-block:1.5rem .5rem}
+#jlms-lesson-navigation .jlms-lesson-navigation__item{min-width:0}
+#jlms-lesson-navigation .jlms-lesson-navigation__link,
+#jlms-lesson-navigation .jlms-lesson-navigation__unavailable{
+ display:flex;flex-direction:column;justify-content:center;gap:.35rem;
+ box-sizing:border-box;min-height:4.75rem;height:100%;
+ border:1px solid #632b3a;border-radius:7px;padding:.9rem 1rem;
+ overflow-wrap:anywhere;line-height:1.35;text-decoration:none;
+}
+#jlms-lesson-navigation .jlms-lesson-navigation__link{background:#fff;color:#632b3a}
+#jlms-lesson-navigation .jlms-lesson-navigation__label{font-size:.85rem;letter-spacing:.025em;color:inherit}
+#jlms-lesson-navigation .jlms-lesson-navigation__title{font-size:.95rem;font-weight:600;color:inherit}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--previous .jlms-lesson-navigation__link:hover{background:#f5ecee;color:#49202b}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link{background:#632b3a;color:#fff}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link:hover{background:#49202b;border-color:#49202b;color:#fff}
+#jlms-lesson-navigation .jlms-lesson-navigation__link:focus-visible{outline:3px solid #a47737;outline-offset:3px}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--previous .jlms-lesson-navigation__link .jlms-lesson-navigation__label::before{content:"←";margin-inline-end:.45em}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link .jlms-lesson-navigation__label::after{content:"→";margin-inline-start:.45em}
+#jlms-lesson-navigation .jlms-lesson-navigation__unavailable{border-color:#e7ded8;background:#f5f2ee;color:#716a62;opacity:1}
+#jlms-lesson-navigation .jlms-lesson-navigation__reason{font-size:.8rem}
+@media(max-width:48rem){
+ #jlms-lesson-navigation .jlms-lesson-navigation__item:empty{display:none}
+}
 #jlms-material-groups{
  display:grid;
  gap:.75rem;

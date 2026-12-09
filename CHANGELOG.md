@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- JD Learn: introduzione del catalogo a larghezza piena; etichetta docente non cliccabile, collegamenti mantenuti su fotografia e nome.
 - JD Learn: il catalogo rispetta la visibilità di categorie e percorsi configurata nella voce di menu e mostra l'introduzione formattata; conservato il contesto dei filtri.
 - JD Learn: corretta la larghezza del box temporizzazione quiz; conto alla rovescia grande e separato dalla scadenza localizzata, date leggibili anche su mobile.
 - JD Learn: aula con programma sempre visibile, navigazione lezioni prima dei materiali con pulsanti più evidenti (successiva primaria, precedente secondaria), rimozione dei docenti ripetuti e intestazione del corso più leggibile.

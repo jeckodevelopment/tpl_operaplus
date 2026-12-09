@@ -284,15 +284,19 @@ parse_str(
                         }
                     }
                     ?>
-     <a class="jlms-course-card__teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
+     <span class="jlms-course-card__teacher">
+                    <?php $teacherUrl = Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']); ?>
                     <?php if ($teacherImage !== '') : ?>
-      <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>" alt="" loading="lazy" decoding="async">
+      <a class="jlms-course-card__teacher-photo" href="<?= $teacherUrl ?>"
+        aria-label="<?= $this->escape((string) $teacher['title']) ?>">
+       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>" alt="" loading="lazy" decoding="async">
+      </a>
                     <?php endif; ?>
       <span class="jlms-course-card__teacher-identity">
        <span class="jlms-course-card__teacher-label"><?= Text::_('COM_JLMS_TEACHER') ?></span>
-       <span><?= $this->escape((string) $teacher['title']) ?></span>
+       <a class="jlms-course-card__teacher-name" href="<?= $teacherUrl ?>"><?= $this->escape((string) $teacher['title']) ?></a>
       </span>
-     </a>
+     </span>
                 <?php endforeach; ?>
     </p>
             <?php endif; ?>

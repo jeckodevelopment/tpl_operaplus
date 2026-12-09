@@ -434,6 +434,8 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 /* Classroom syllabus aligned with the approved Opera+ course-room mockup. */
 #jlms-classroom-layout{
  grid-template-columns:minmax(0,1fr) minmax(17rem,20rem)!important;
+ grid-template-areas:none!important;
+ grid-template-rows:auto!important;
  align-items:start!important;
  gap:1.25rem!important;
 }
@@ -463,20 +465,6 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  color:#302126;
  font:400 1.15rem/1.2 Georgia,"Times New Roman",serif;
 }
-#jlms-classroom-outline-toggle{
- grid-column:auto!important;
- grid-row:auto!important;
- float:none!important;
- width:auto!important;
- min-height:2.25rem;
- border:0;
- border-radius:5px;
- background:#f2eee8;
- padding:.45rem .7rem;
- color:#632b3a;
- font-size:.75rem;
- font-weight:700;
-}
 #jlms-classroom-syllabus #jlms-classroom-outline{
  display:block;
  grid-column:auto!important;
@@ -496,7 +484,6 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  background:transparent;
  padding:0 .9rem .35rem;
 }
-#jlms-classroom-syllabus #jlms-classroom-outline[hidden]{display:none!important}
 #jlms-classroom-outline .jlms-classroom-module{
  margin:0;
  border:0;
@@ -594,9 +581,9 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 #jlms-classroom-outline .jlms-classroom-lesson a[aria-current="page"]{color:#632b3a;font-weight:700}
 #jlms-lesson-content{
+ grid-area:auto!important;
  grid-column:1!important;
  grid-row:1!important;
- grid-area:auto!important;
  float:none!important;
  width:auto!important;
  min-width:0!important;
@@ -613,7 +600,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 #jlms-video-region #jlms-player:not(:empty){overflow:hidden;border-radius:9px;background:#171316}
 @media(max-width:48rem){
- #jlms-classroom-layout{grid-template-columns:minmax(0,1fr)!important;gap:1rem!important}
+ #jlms-classroom-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:1rem!important}
  #jlms-classroom-syllabus{
   grid-column:1!important;
   grid-row:1!important;
@@ -904,6 +891,30 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  padding:.62rem .9rem;
  font-size:.78rem;
 }
+/* Lesson navigation: secondary previous action, prominent next action. */
+#jlms-lesson-navigation{gap:.85rem;margin-block:1.5rem .5rem}
+#jlms-lesson-navigation .jlms-lesson-navigation__item{min-width:0}
+#jlms-lesson-navigation .jlms-lesson-navigation__link,
+#jlms-lesson-navigation .jlms-lesson-navigation__unavailable{
+ display:flex;flex-direction:column;justify-content:center;gap:.35rem;
+ box-sizing:border-box;min-height:4.75rem;height:100%;
+ border:1px solid #632b3a;border-radius:7px;padding:.9rem 1rem;
+ overflow-wrap:anywhere;line-height:1.35;text-decoration:none;
+}
+#jlms-lesson-navigation .jlms-lesson-navigation__link{background:#fff;color:#632b3a}
+#jlms-lesson-navigation .jlms-lesson-navigation__label{font-size:.85rem;letter-spacing:.025em;color:inherit}
+#jlms-lesson-navigation .jlms-lesson-navigation__title{font-size:.95rem;font-weight:600;color:inherit}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--previous .jlms-lesson-navigation__link:hover{background:#f5ecee;color:#49202b}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link{background:#632b3a;color:#fff}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link:hover{background:#49202b;border-color:#49202b;color:#fff}
+#jlms-lesson-navigation .jlms-lesson-navigation__link:focus-visible{outline:3px solid #a47737;outline-offset:3px}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--previous .jlms-lesson-navigation__link .jlms-lesson-navigation__label::before{content:"←";margin-inline-end:.45em}
+#jlms-lesson-navigation .jlms-lesson-navigation__item--next .jlms-lesson-navigation__link .jlms-lesson-navigation__label::after{content:"→";margin-inline-start:.45em}
+#jlms-lesson-navigation .jlms-lesson-navigation__unavailable{border-color:#e7ded8;background:#f5f2ee;color:#716a62;opacity:1}
+#jlms-lesson-navigation .jlms-lesson-navigation__reason{font-size:.8rem}
+@media(max-width:48rem){
+ #jlms-lesson-navigation .jlms-lesson-navigation__item:empty{display:none}
+}
 #jlms-material-groups{
  display:grid;
  gap:.75rem;
@@ -931,45 +942,9 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 
 
-/* Compact teacher identity in the classroom header. */
-#jlms-lesson-content .jlms-lesson-content__teachers{
- display:flex;
- flex-wrap:wrap;
- gap:.45rem;
- margin:.5rem 0 0;
-}
-#jlms-lesson-content .jlms-classroom-teacher{
- display:inline-flex;
- align-items:center;
- gap:.5rem;
- min-height:2.45rem;
- border:1px solid #e8e4dc;
- border-radius:999px;
- background:#fff;
- padding:.2rem .75rem .2rem .25rem;
- color:#5f5759;
- font-size:.82rem;
- font-weight:500;
- text-decoration:none;
- transition:border-color .15s ease,background-color .15s ease;
-}
-#jlms-lesson-content .jlms-classroom-teacher:hover{
- border-color:#c3a66d;
- background:#fcfaf6;
- color:#632b3a;
-}
-#jlms-lesson-content .jlms-classroom-teacher img{
- display:block;
- width:2rem;
- height:2rem;
- flex:0 0 2rem;
- border:1px solid #efe8dc;
- border-radius:50%;
- object-fit:cover;
- background:#f2eee8;
-}
-#jlms-classroom-header .jlms-classroom-header__title-row{font-size:.84rem}
-#jlms-classroom-header h1{font-size:.92rem!important}
+#jlms-classroom-header .jlms-classroom-header__title-row{font-size:.95rem}
+#jlms-classroom-header h1{font-size:1.05rem!important}
+#jlms-classroom-lesson-position{font-size:.9rem}
 #jlms-course-completed{font-size:.82rem;line-height:1.45}
 
 /* Quiz hierarchy: question work, timing and rules, then a clearly separate history. */

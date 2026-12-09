@@ -25,6 +25,9 @@ $opJlmsHeroTitle = $opJlmsPageHeading !== '' ? $opJlmsPageHeading : Text::_('COM
 $opJlmsMenuTitle = trim((string) ($opJlmsActiveMenu->title ?? ''));
 $opJlmsHeroEyebrow = $opJlmsMenuTitle !== '' && $opJlmsMenuTitle !== $opJlmsHeroTitle
     ? $opJlmsMenuTitle : '';
+$opJlmsShowCategoriesLink = $this->showCategoriesLink ?? true;
+$opJlmsShowPathwaysLink = $this->showPathwaysLink ?? true;
+$opJlmsCatalogIntro = $this->catalogIntro ?? '';
 $opJlmsFilterContext = Text::_('COM_JLMS_ALL_COURSES');
 if ($this->categoryChoice > 0) {
     foreach ($this->categories as $opJlmsFilterCategory) {
@@ -51,14 +54,22 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
    <?php endif; ?>
    <h1><?= $this->escape($opJlmsHeroTitle) ?></h1>
   </div>
+  <?php if ($opJlmsShowCategoriesLink || $opJlmsShowPathwaysLink) : ?>
   <div class="op-jdlearn-catalog-hero__aside">
-   
    <nav aria-label="<?= Text::_('COM_JLMS_COURSES') ?>">
+    <?php if ($opJlmsShowCategoriesLink) : ?>
     <a id="jlms-catalog-categories" href="<?= Route::_('index.php?option=com_jlms&view=categories') ?>"><?= Text::_('COM_JLMS_CATEGORIES') ?></a>
+    <?php endif; ?>
+    <?php if ($opJlmsShowPathwaysLink) : ?>
     <a id="jlms-catalog-pathways" href="<?= Route::_('index.php?option=com_jlms&view=pathways') ?>"><?= Text::_('COM_JLMS_PATHWAYS') ?></a>
+    <?php endif; ?>
    </nav>
   </div>
+  <?php endif; ?>
  </header>
+ <?php if ($opJlmsCatalogIntro !== '') : ?>
+ <div class="jlms-catalog-intro"><?= $opJlmsCatalogIntro /* Sanitised by CoursePresentation::html in the component. */ ?></div>
+ <?php endif; ?>
  <?php if ($this->loadFailed) : ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">
   <p><?= Text::_('COM_JLMS_CATALOG_LOAD_ERROR') ?></p>
@@ -68,9 +79,22 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
  </div>
  <?php else : ?>
 <?php if ($this->showFilters || $this->showOrder) : ?>
-<form id="jlms-catalog-filters" method="get" action="<?=
-     Route::_('index.php?option=com_jlms&view=courses' . ($this->categoryId ? '&catid=' . $this->categoryId : '')) ?>">
+<?php
+$opJlmsFilterAction = Route::_('index.php?option=com_jlms&view=courses'
+    . ($this->categoryId ? '&catid=' . (int) $this->categoryId : ''));
+parse_str(
+    (string) parse_url(html_entity_decode($opJlmsFilterAction, ENT_QUOTES, 'UTF-8'), PHP_URL_QUERY),
+    $opJlmsFilterRoute
+);
+?>
+<form id="jlms-catalog-filters" method="get" action="<?= $opJlmsFilterAction ?>">
   <input type="hidden" name="option" value="com_jlms"><input type="hidden" name="view" value="courses">
+  <?php if (!empty($opJlmsFilterRoute['Itemid'])) : ?>
+  <input type="hidden" name="Itemid" value="<?= (int) $opJlmsFilterRoute['Itemid'] ?>">
+  <?php endif; ?>
+  <?php if (isset($opJlmsFilterRoute['lang']) && is_string($opJlmsFilterRoute['lang'])) : ?>
+  <input type="hidden" name="lang" value="<?= $this->escape($opJlmsFilterRoute['lang']) ?>">
+  <?php endif; ?>
             <?php if ($this->categoryId) :
                 ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
             endif; ?>

@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- JD Learn: aula con programma sempre visibile, navigazione lezioni prima dei materiali, rimozione dei docenti ripetuti e intestazione del corso più leggibile.
 - JD Learn: titolo Descrizione nella scheda corso e rimozione dei messaggi generici sul livello di accesso; azioni e avvisi operativi invariati.
 - JD Learn: rimossa l'indicazione di iscrizione automatica dalle card del catalogo, mantenendo gli stati di approvazione, avanzamento e accesso.
 - JD Learn: etichetta docente visibile in maiuscolo nelle card del catalogo, sopra il nome e accanto alla foto, in coerenza con il dettaglio corso.

@@ -581,9 +581,9 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 #jlms-classroom-outline .jlms-classroom-lesson a[aria-current="page"]{color:#632b3a;font-weight:700}
 #jlms-lesson-content{
+ grid-area:auto!important;
  grid-column:1!important;
  grid-row:1!important;
- grid-area:auto!important;
  float:none!important;
  width:auto!important;
  min-width:0!important;

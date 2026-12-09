@@ -242,7 +242,7 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
     <p class="jlms-course-card__summary"><?= $this->escape(\Joomla\String\StringHelper::substr((string) $item->summary, 0, 300)) ?></p>
             <?php endif; ?>
             <?php if (!empty($this->cardTeachers[(int) $item->id])) : ?>
-    <p class="jlms-course-card__teachers"><span class="visually-hidden"><?= Text::_('COM_JLMS_TEACHERS') ?>:</span>
+    <p class="jlms-course-card__teachers">
                 <?php foreach ($this->cardTeachers[(int) $item->id] as $teacher) :
                     $teacherImage = '';
                     foreach (['contact_image', 'image'] as $imageField) {
@@ -264,7 +264,10 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
                     <?php if ($teacherImage !== '') : ?>
       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>" alt="" loading="lazy" decoding="async">
                     <?php endif; ?>
-      <span><?= $this->escape((string) $teacher['title']) ?></span>
+      <span class="jlms-course-card__teacher-identity">
+       <span class="jlms-course-card__teacher-label"><?= Text::_('COM_JLMS_TEACHER') ?></span>
+       <span><?= $this->escape((string) $teacher['title']) ?></span>
+      </span>
      </a>
                 <?php endforeach; ?>
     </p>

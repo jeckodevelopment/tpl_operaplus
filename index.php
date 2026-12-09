@@ -42,6 +42,10 @@ if ($isJlms) {
         }
         $wa->useStyle($name);
     }
+    if ($app->input->getCmd('view') === 'quiz') {
+        $wa->registerScript('template.operaplus.quiz-timer', Uri::root() . 'media/templates/site/operaplus/js/quiz-timer.js', [], ['defer' => true]);
+        $wa->useScript('template.operaplus.quiz-timer');
+    }
 }
 $isMagazine = $this->params->get('presentationMode', 'standard') === 'magazine';
 // Preserve the legacy saved value 'google', but never connect to a font provider.

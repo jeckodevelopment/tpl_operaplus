@@ -6,65 +6,8 @@ declare(strict_types=1);
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
-use Joomla\Database\DatabaseInterface;
-use Jlms\Component\Jlms\Administrator\Application\CourseArtwork;
 $item = $this->item;
 $selected = $item['lesson'];
-
-$classroomTeachers = $item['teachers'] ?? [];
-$classroomTeacherIds = array_values(array_unique(array_filter(
-    array_map(static fn(array $teacher): int => (int) ($teacher['id'] ?? 0), $classroomTeachers),
-    static fn(int $id): bool => $id > 0
-)));
-$contactTeacherImages = [];
-if ($classroomTeacherIds) {
-    $db = Factory::getContainer()->get(DatabaseInterface::class);
-    $app = Factory::getApplication();
-    $viewLevels = array_map('intval', $app->getIdentity()->getAuthorisedViewLevels());
-    if ($viewLevels) {
-        $language = $app->getLanguage()->getTag();
-        $levelList = implode(',', $viewLevels);
-        $contactQuery = $db->createQuery()
-            ->select('t.id AS teacher_id, c.image')
-            ->from('#__jlms_teachers AS t')
-            ->innerJoin('#__contact_details AS c ON c.user_id = t.user_id')
-            ->innerJoin('#__categories AS cat ON cat.id = c.catid')
-            ->whereIn('t.id', $classroomTeacherIds)
-            ->where('t.user_id > 0')
-            ->where('t.state = 1')
-            ->where('c.published = 1')
-            ->where('c.access IN (' . $levelList . ')')
-            ->where('cat.published = 1')
-            ->where("cat.extension = 'com_contact'")
-            ->where(
-                'NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE ' .
-                'ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND ' .
-                '(ancestor.published <> 1 OR ancestor.access NOT IN (' . $levelList . ')))'
-            )
-            ->where("(c.language = '*' OR c.language = :contactLanguage)")
-            ->bind(':contactLanguage', $language)
-            ->where(
-                "NOT EXISTS (SELECT 1 FROM #__categories AS ancestor WHERE " .
-                "ancestor.lft <= cat.lft AND ancestor.rgt >= cat.rgt AND ancestor.level > 0 AND " .
-                "ancestor.language <> '*' AND ancestor.language <> :contactCategoryLanguage)"
-            )
-            ->bind(':contactCategoryLanguage', $language)
-            ->order('t.id, c.id');
-        foreach ($db->setQuery($contactQuery, 0, 500)->loadObjectList() as $contact) {
-            $teacherId = (int) $contact->teacher_id;
-            if (isset($contactTeacherImages[$teacherId]) || trim((string) $contact->image) === '') {
-                continue;
-            }
-            try {
-                $contactTeacherImages[$teacherId] = CourseArtwork::path((string) $contact->image);
-            } catch (\InvalidArgumentException) {
-                // Invalid contact media falls back to the JD Learn teacher profile image.
-            }
-        }
-    }
-}
 
 $completionRule = (string) ($selected->completion_rule
     ?? ((string) ($selected->kind ?? '') === 'video' ? 'video_coverage' : 'manual'));
@@ -142,14 +85,6 @@ foreach ($item['outline'] as $entry) {
  <aside id="jlms-classroom-syllabus" class="jlms-classroom-syllabus">
   <header class="jlms-classroom-syllabus__header">
    <h2><?= Text::_('TPL_OPERAPLUS_CLASSROOM_SYLLABUS_TITLE') ?></h2>
-   <button id="jlms-classroom-outline-toggle"
-     class="jlms-classroom-outline-toggle"
-     type="button"
-     aria-controls="jlms-classroom-outline"
-     aria-expanded="true"
-     data-show-label="<?= $this->escape(Text::_('COM_JLMS_SHOW_CURRICULUM')) ?>"
-     data-hide-label="<?= $this->escape(Text::_('COM_JLMS_HIDE_CURRICULUM')) ?>" hidden><?=
-          Text::_('COM_JLMS_SHOW_CURRICULUM') ?></button>
   </header>
  <nav id="jlms-classroom-outline" aria-label="<?= Text::_('COM_JLMS_CURRICULUM') ?>">
   <p class="jlms-classroom-syllabus__summary"><?=
@@ -277,27 +212,6 @@ foreach ($item['outline'] as $entry) {
   </section>
       <?php endif; ?>
   <h2 id="jlms-lesson-title"><?= $this->escape($selected->title) ?></h2>
-   <?php if ($classroomTeachers) : ?>
-    <div class="jlms-lesson-content__teachers">
-     <?php foreach ($classroomTeachers as $teacher) :
-         $teacherImage = $contactTeacherImages[(int) $teacher['id']] ?? '';
-         if ($teacherImage === '' && trim((string) ($teacher['image'] ?? '')) !== '') {
-             try {
-                 $teacherImage = CourseArtwork::path((string) $teacher['image']);
-             } catch (\InvalidArgumentException) {
-                 $teacherImage = '';
-             }
-         } ?>
-     <a class="jlms-classroom-teacher" href="<?= Route::_('index.php?option=com_jlms&view=teacher&id=' . (int) $teacher['id']) ?>">
-      <?php if ($teacherImage !== '') : ?>
-       <img src="<?= $this->escape(Uri::root() . implode('/', array_map('rawurlencode', explode('/', $teacherImage)))) ?>"
-         alt="" loading="lazy" decoding="async">
-      <?php endif; ?>
-      <span><?= $this->escape($teacher['title']) ?></span>
-     </a>
-     <?php endforeach; ?>
-    </div>
-   <?php endif; ?>
   <p id="jlms-lesson-progress-status" role="status" aria-live="polite"></p>
   <?php if (!empty($selected->schedule_blocked)) : ?>
   <div id="jlms-lesson-schedule-notice" class="alert alert-info" role="status">
@@ -387,6 +301,42 @@ foreach ($item['outline'] as $entry) {
   </form>
           <?php endif; ?>
       <?php endif; ?>
+   <?php endif; ?>
+  <nav id="jlms-lesson-navigation"
+    class="jlms-lesson-navigation"
+    aria-label="<?= $this->escape(Text::_('COM_JLMS_LESSON_NAVIGATION')) ?>">
+   <?php foreach (['previous' => $previousLesson, 'next' => $nextLesson] as $direction => $adjacent) : ?>
+    <div class="jlms-lesson-navigation__item jlms-lesson-navigation__item--<?= $direction ?>">
+        <?php if ($adjacent !== null) :
+            $label = Text::_($direction === 'previous' ? 'COM_JLMS_PREVIOUS_LESSON' : 'COM_JLMS_NEXT_LESSON');
+            $available = $adjacent->schedule_state === 'available' && empty($adjacent->prerequisite_blocked);
+            $adjacentReasonKey = !empty($adjacent->prerequisite_blocked)
+                ? 'COM_JLMS_PREREQUISITES_INCOMPLETE'
+                : ($adjacent->schedule_state === 'closed'
+                    ? 'COM_JLMS_LESSON_CLOSED'
+                    : 'COM_JLMS_LESSON_NOT_YET_AVAILABLE');
+            ?>
+            <?php if ($available) : ?>
+       <a class="jlms-lesson-navigation__link"
+         rel="<?= $direction === 'previous' ? 'prev' : 'next' ?>"
+         href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' .
+            (int) $item['enrollment_id'] . '&lesson_id=' . (int) $adjacent->id) ?>">
+        <span class="jlms-lesson-navigation__label"><?= $this->escape($label) ?></span>
+        <span class="jlms-lesson-navigation__title"><?= $this->escape($adjacent->title) ?></span>
+       </a>
+            <?php else : ?>
+       <span class="jlms-lesson-navigation__unavailable">
+        <span class="jlms-lesson-navigation__label"><?= $this->escape($label) ?></span>
+        <span class="jlms-lesson-navigation__title"><?= $this->escape($adjacent->title) ?></span>
+        <span class="jlms-lesson-navigation__reason"><?=
+             Text::_($adjacentReasonKey) ?></span>
+       </span>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+   <?php endforeach; ?>
+  </nav>
+   <?php if (empty($selected->schedule_blocked) && empty($selected->prerequisite_blocked)) : ?>
  <div id="jlms-material-groups">
       <?php foreach ($materialRegions as $scope => $region) :
             $files = $this->materials[$scope]; ?>
@@ -443,40 +393,6 @@ foreach ($item['outline'] as $entry) {
  </nav></section>
       <?php endforeach; ?></div>
   <?php endif; ?>
-  <nav id="jlms-lesson-navigation"
-    class="jlms-lesson-navigation"
-    aria-label="<?= $this->escape(Text::_('COM_JLMS_LESSON_NAVIGATION')) ?>">
-   <?php foreach (['previous' => $previousLesson, 'next' => $nextLesson] as $direction => $adjacent) : ?>
-    <div class="jlms-lesson-navigation__item jlms-lesson-navigation__item--<?= $direction ?>">
-        <?php if ($adjacent !== null) :
-            $label = Text::_($direction === 'previous' ? 'COM_JLMS_PREVIOUS_LESSON' : 'COM_JLMS_NEXT_LESSON');
-            $available = $adjacent->schedule_state === 'available' && empty($adjacent->prerequisite_blocked);
-            $adjacentReasonKey = !empty($adjacent->prerequisite_blocked)
-                ? 'COM_JLMS_PREREQUISITES_INCOMPLETE'
-                : ($adjacent->schedule_state === 'closed'
-                    ? 'COM_JLMS_LESSON_CLOSED'
-                    : 'COM_JLMS_LESSON_NOT_YET_AVAILABLE');
-            ?>
-            <?php if ($available) : ?>
-       <a class="jlms-lesson-navigation__link"
-         rel="<?= $direction === 'previous' ? 'prev' : 'next' ?>"
-         href="<?= Route::_('index.php?option=com_jlms&view=classroom&id=' .
-            (int) $item['enrollment_id'] . '&lesson_id=' . (int) $adjacent->id) ?>">
-        <span class="jlms-lesson-navigation__label"><?= $this->escape($label) ?></span>
-        <span class="jlms-lesson-navigation__title"><?= $this->escape($adjacent->title) ?></span>
-       </a>
-            <?php else : ?>
-       <span class="jlms-lesson-navigation__unavailable">
-        <span class="jlms-lesson-navigation__label"><?= $this->escape($label) ?></span>
-        <span class="jlms-lesson-navigation__title"><?= $this->escape($adjacent->title) ?></span>
-        <span class="jlms-lesson-navigation__reason"><?=
-             Text::_($adjacentReasonKey) ?></span>
-       </span>
-            <?php endif; ?>
-        <?php endif; ?>
-    </div>
-   <?php endforeach; ?>
-  </nav>
  </article></div>
  <a id="jlms-classroom-back"
    href="<?= Route::_('index.php?option=com_jlms&view=course&id=' . (int) $item['course_id']) ?>"><?=

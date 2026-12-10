@@ -28,7 +28,7 @@ Questa specifica traduce il prototipo approvato `jdlearn-operaplus-mockup-altre-
 
 ## Aula didattica
 
-Il componente fornisce l’intero DOM dell’aula: form e token, destinazioni delle azioni, regole di completamento, controlli del player, avvisi e apertura del programma. Opera+ usa CSS sugli ID e sugli stati nativi, senza ridefinirli. Il file di compatibilità richiama direttamente il layout installato di JD Learn, così durante un aggiornamento sovrascrive anche l’override legacy. Non copiarvi markup o logica dal componente. Per i cambiamenti funzionali intervenire in JD Learn e usare la stessa versione per il confronto con e senza Opera+.
+Conservare il programma e il contatore Opera+, la navigazione prima dei materiali e le omissioni deliberate del layout. L’override non deve introdurre azioni alternative, aggirare regole di disponibilità o cambiare i criteri di completamento. Il form invia `lesson.complete` del componente alla rotta Joomla della lezione selezionata, con token, identificativi e chiave di idempotenza nativi. Per un video l’azione manuale compare una sola volta e soltanto quando la lezione la prevede. Verificare assieme il layout e il comportamento quando cambia JD Learn.
 
 ## Adozione
 

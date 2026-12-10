@@ -2,7 +2,7 @@
 """Basic static gate for the Opera+ Joomla template release; no runtime guarantees."""
 from pathlib import Path
 from datetime import date
-import json, re, sys, xml.etree.ElementTree as ET
+import json, re, subprocess, sys, xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 manifest = ET.parse(root / 'templateDetails.xml').getroot()
 version = manifest.findtext('version')
@@ -127,12 +127,4 @@ assert font.startswith(b'wOF2') and 10000 < len(font) < 100000
 assert 'SIL OPEN FONT LICENSE Version 1.1' in (root / 'media/fonts/OFL-Manrope.txt').read_text()
 assert "url('../fonts/manrope-variable.woff2')" in (root / 'media/css/manrope.css').read_text()
 
-
-# No copied classroom markup or behaviors: use the installed JD Learn view.
-classroom = (root / 'html/com_jlms/classroom/default.php').read_text()
-classroom = re.sub(r'(?m)^//[^\n]*', '', classroom)
-assert re.sub(r'\s+', '', classroom) == (
-    r"<?phpdeclare(strict_types=1);\defined('_JEXEC')ordie;"
-    r"requireJPATH_SITE.'/components/com_jlms/tmpl/classroom/default.php';"
-), 'The template classroom must only delegate to the native JD Learn layout'
-print('Opera+ classroom delegates to the installed JD Learn layout')
+subprocess.run(['php', str(root / 'tools/test_jdlearn_classroom.php')], check=True)

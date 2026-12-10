@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-- JD Learn: l’aula usa il layout nativo del componente. Il template applica soltanto gli stili, senza duplicare form, controlli o regole di avanzamento.
+- JD Learn: il completamento manuale ritorna alla lezione selezionata senza passare dalla scheda del corso. Rimossi il duplicato del form video e il pulsante manuale sui video a completamento automatico. Layout e CSS dell’aula Opera+ invariati.
 
 - JD Learn: introduzione del catalogo a larghezza piena; etichetta docente non cliccabile, collegamenti mantenuti su fotografia e nome.
 - JD Learn: il catalogo rispetta la visibilità di categorie e percorsi configurata nella voce di menu e mostra l'introduzione formattata; conservato il contesto dei filtri.

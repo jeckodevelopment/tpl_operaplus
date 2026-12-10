@@ -74,4 +74,42 @@ try {
  assert.equal(await nojs.locator('#op-navigation').getByText('Lezione',{exact:true}).isVisible(),true);
  assert.equal(await nojs.locator('.op-menu-toggle').isVisible(),false);
  console.log('Keyboard Escape scope, focus restoration, sidebar and no-JS mobile navigation passed.');
+ // Check the completed-video CTA against the actual template link and button styles.
+ const styles = ['template', 'elearning', 'elearning-fidelity', 'elearning-presentation'];
+ const css = await Promise.all(styles.map(name => fs.readFile(resolve('media/css', name + '.css'), 'utf8')));
+ const luminance = (color) => {
+  const values = color.match(/\d+/g).slice(0, 3).map(n => Number(n) / 255)
+   .map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
+  return .2126 * values[0] + .7152 * values[1] + .0722 * values[2];
+ };
+ for (const theme of ['light', 'dark']) {
+  await page.setContent(`<body class="operaplus theme-${theme} is-internal">
+   <main class="op-main"><div class="op-content">
+    <section id="jlms-classroom" class="op-jdlearn-page">
+     <div id="jlms-video-region">
+      <div id="jlms-youtube-finish" class="jlms-youtube-finish" role="status">
+       <a class="btn btn-primary jlms-youtube-finish__next" href="#next">Lezione successiva</a>
+      </div>
+     </div>
+    </section>
+   </div></main></body>`);
+  for (const content of css) await page.addStyleTag({content});
+  const next = page.getByRole('link', {name: 'Lezione successiva'});
+  const checkContrast = async (state) => {
+   const [fg, bg] = (await next.evaluate(el => {
+    const css = getComputedStyle(el);
+    return [css.color, css.backgroundColor];
+   })).map(luminance);
+   const ratio = (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05);
+   assert.ok(ratio >= 4.5, `${theme} ${state}: next-lesson contrast ${ratio.toFixed(2)}:1`);
+  };
+  await page.mouse.move(0, 0);
+  await checkContrast('default');
+  await page.keyboard.press('Tab');
+  assert.equal(await next.evaluate(el => el.matches(':focus-visible')), true);
+  await checkContrast('keyboard focus');
+  await next.hover();
+  await checkContrast('hover');
+ }
+ console.log('Next-lesson button contrast passed in light and dark themes.');
 } finally {await browser.close();}

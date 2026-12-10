@@ -436,6 +436,11 @@
 body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="button"],input[type="submit"],input[type="reset"],a[role="button"],.jlms-course-card__action){border-radius:5px!important}
 
 
+/* The finished-video CTA is a button, not an ordinary content link. */
+body.operaplus #jlms-classroom .jlms-youtube-finish__next {
+ color: #fff;
+}
+
 /* Classroom syllabus aligned with the approved Opera+ course-room mockup. */
 #jlms-classroom-layout{
  grid-template-columns:minmax(0,1fr) minmax(17rem,20rem)!important;

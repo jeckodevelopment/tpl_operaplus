@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Nell’aula JD Learn, la conferma manuale invia il modulo alla lezione invece che alla scheda del corso. Regole di completamento e token Joomla invariati.
+
 - JD Learn: introduzione del catalogo a larghezza piena; etichetta docente non cliccabile, collegamenti mantenuti su fotografia e nome.
 - JD Learn: il catalogo rispetta la visibilità di categorie e percorsi configurata nella voce di menu e mostra l'introduzione formattata; conservato il contesto dei filtri.
 - JD Learn: corretta la larghezza del box temporizzazione quiz; conto alla rovescia grande e separato dalla scadenza localizzata, date leggibili anche su mobile.

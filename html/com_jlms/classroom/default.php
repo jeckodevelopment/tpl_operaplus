@@ -8,6 +8,9 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\HTML\HTMLHelper;
 $item = $this->item;
 $selected = $item['lesson'];
+// Manual completion posts back to the lesson, not the public course page.
+$completeAction = Route::_('index.php?option=com_jlms&view=classroom&id=' . (int) $item['enrollment_id']
+    . '&lesson_id=' . (int) $selected->id);
 
 $completionRule = (string) ($selected->completion_rule
     ?? ((string) ($selected->kind ?? '') === 'video' ? 'video_coverage' : 'manual'));
@@ -247,7 +250,7 @@ foreach ($item['outline'] as $entry) {
   </dl>
       <?php endif; ?>
             <?php if ($selected->kind === 'video' && $item['progress_applicable'] && $completionRule === 'manual') : ?>
-   <form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+   <form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -274,7 +277,7 @@ foreach ($item['outline'] as $entry) {
                   </details><?php
           endif; ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
     <input type="hidden" name="task" value="lesson.complete">
     <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
     <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">
@@ -289,9 +292,9 @@ foreach ($item['outline'] as $entry) {
     href="<?= Route::_('index.php?option=com_jlms&view=quiz&id=' . (int)$item['enrollment_id'] .
     '&lesson_id=' . (int)$selected->id) ?>"><?=
          Text::_('COM_JLMS_QUIZ_OPEN') ?></a>
-      <?php else : ?>
+      <?php elseif ($selected->kind !== 'video') : ?>
           <?php if ($item['progress_applicable']) :
-                ?><form id="jlms-complete-form" method="post" action="<?= Route::_('index.php?option=com_jlms') ?>">
+                ?><form id="jlms-complete-form" method="post" action="<?= $completeAction ?>">
    <input type="hidden" name="task" value="lesson.complete">
    <input type="hidden" name="jform[enrollment_id]" value="<?= (int) $item['enrollment_id'] ?>">
    <input type="hidden" name="jform[lesson_id]" value="<?= (int) $selected->id ?>">

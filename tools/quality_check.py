@@ -2,7 +2,7 @@
 """Basic static gate for the Opera+ Joomla template release; no runtime guarantees."""
 from pathlib import Path
 from datetime import date
-import json, re, sys, xml.etree.ElementTree as ET
+import json, re, subprocess, sys, xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 manifest = ET.parse(root / 'templateDetails.xml').getroot()
 version = manifest.findtext('version')
@@ -126,3 +126,5 @@ font = (root / 'media/fonts/manrope-variable.woff2').read_bytes()
 assert font.startswith(b'wOF2') and 10000 < len(font) < 100000
 assert 'SIL OPEN FONT LICENSE Version 1.1' in (root / 'media/fonts/OFL-Manrope.txt').read_text()
 assert "url('../fonts/manrope-variable.woff2')" in (root / 'media/css/manrope.css').read_text()
+
+subprocess.run(['php', str(root / 'tools/test_jdlearn_classroom.php')], check=True)

@@ -58,6 +58,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/preview"
           git archive 8905b91d7e680d9d9333feda547ea6b887187605 | tar -x -C "$RUNNER_TEMP/preview"
           python3 tools/package_template.py "$RUNNER_TEMP/preview"
+      - name: Fetch and verify the previous stable template
+        run: |
+          curl --fail --location --retry 3 --max-time 120 -o "$RUNNER_TEMP/tpl_operaplus-2.4.0.zip" 'https://github.com/jeckodevelopment/tpl_operaplus/releases/download/v2.4.0/tpl_operaplus-2.4.0.zip'
+          echo "944ec5a376bb8a782b9355167f85e6074577d2bdd99d0b2f1f31117909946228  $RUNNER_TEMP/tpl_operaplus-2.4.0.zip" | sha256sum --check
       - name: Generate disposable Joomla test credentials
         run: |
           password="CiTest-$(openssl rand -hex 16)!"

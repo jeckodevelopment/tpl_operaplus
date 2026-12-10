@@ -77,3 +77,21 @@ echo 'Latest preview upgrade, legacy test cleanup, custom files and stable-only 
 # Exercise the real Joomla form field filter, not the submitted hidden value.
 php "$root/tools/test_style_mode.php" "$JOOMLA_ROOT" "$standard" "$mid"
 php "$root/tools/test_admin_language.php" "$JOOMLA_ROOT"
+
+# Also exercise a direct upgrade from the previous public stable package.
+id="$(db "SELECT extension_id FROM ci_extensions WHERE element='operaplus' AND type='template' AND client_id=0")"
+db "UPDATE ci_menu SET template_style_id=0 WHERE client_id=0 AND template_style_id IN (SELECT id FROM ci_template_styles WHERE template='operaplus')"
+(cd "$JOOMLA_ROOT" && php cli/joomla.php extension:remove "$id" --no-interaction)
+install "$RUNNER_TEMP/tpl_operaplus-2.4.0.zip"
+mid="$(magazine)"
+standard="$(db "SELECT id FROM ci_template_styles WHERE template='operaplus' AND id<>$mid LIMIT 1")"
+[[ "$mid" =~ ^[0-9]+$ && "$standard" =~ ^[0-9]+$ ]]
+db "UPDATE ci_template_styles SET title='CI 2.4.0 custom Magazine',params=JSON_SET(params,'$.magazineTitle','Keep custom title') WHERE id=$mid; UPDATE ci_menu SET template_style_id=$standard WHERE client_id=0 AND home=1;"
+before="$(styles)"
+menus="$(db "SELECT id,template_style_id FROM ci_menu ORDER BY id")"
+install "$root/dist/tpl_operaplus-$version.zip"
+test "$(styles)" = "$before"
+test "$(db "SELECT id,template_style_id FROM ci_menu ORDER BY id")" = "$menus"
+test "$(global_defaults)" = "$defaults"
+test "$(db "SELECT JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version')) FROM ci_extensions WHERE element='operaplus' AND type='template' AND client_id=0")" = "$version"
+echo "Public stable 2.4.0 upgrades to $version with unchanged styles and menu assignments."

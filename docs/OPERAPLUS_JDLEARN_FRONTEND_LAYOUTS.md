@@ -26,6 +26,10 @@ Questa specifica traduce il prototipo approvato `jdlearn-operaplus-mockup-altre-
 | Anteprima lezione | Avviso Joomla; contenuto/player della lezione a sinistra; corso e materiali pubblici a destra. | Si usa il body lezione pubblicato, senza generare un player separato; solo materiali pubblici e link nativi. |
 | Preferenze | Titolo e pannello singolo, con stato consenso e relativa azione. | Al momento JD Learn espone il consenso alle email di corso. Le schede Profilo/Notifiche/Accessibilità del prototipo non sono aggiunte senza dati e funzioni reali. |
 
+## Aula didattica
+
+Il componente fornisce l’intero DOM dell’aula: form e token, destinazioni delle azioni, regole di completamento, controlli del player, avvisi e apertura del programma. Opera+ usa CSS sugli ID e sugli stati nativi, senza ridefinirli. Il file di compatibilità richiama direttamente il layout installato di JD Learn, così durante un aggiornamento sovrascrive anche l’override legacy. Non copiarvi markup o logica dal componente. Per i cambiamenti funzionali intervenire in JD Learn e usare la stessa versione per il confronto con e senza Opera+.
+
 ## Adozione
 
 Le viste usano override Joomla in `html/com_jlms`; lo stile si carica dopo gli asset JD Learn del template. Gli ID e le classi pubbliche del componente restano invariati salvo wrapper semantici necessari alle griglie. Il CSS è responsive e non modifica il core del componente.

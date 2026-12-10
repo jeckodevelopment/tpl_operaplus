@@ -436,58 +436,27 @@
 body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="button"],input[type="submit"],input[type="reset"],a[role="button"],.jlms-course-card__action){border-radius:5px!important}
 
 
-/* Classroom syllabus aligned with the approved Opera+ course-room mockup. */
+/* Style the native classroom. JD Learn owns the markup and the disclosure state. */
 #jlms-classroom-layout{
  grid-template-columns:minmax(0,1fr) minmax(17rem,20rem)!important;
- grid-template-areas:none!important;
- grid-template-rows:auto!important;
+ grid-template-areas:"lesson toggle" "lesson outline"!important;
+ grid-template-rows:auto 1fr!important;
  align-items:start!important;
- gap:1.25rem!important;
+ gap:.75rem 1.25rem!important;
 }
-#jlms-classroom-syllabus{
- grid-column:2!important;
- grid-row:1!important;
- position:sticky!important;
- top:1rem!important;
- min-width:0;
- max-height:min(78vh,52rem);
+#jlms-classroom-layout:has(>#jlms-classroom-outline[hidden]){
+ grid-template-columns:minmax(0,1fr) auto!important;
+}
+#jlms-classroom-outline-toggle{grid-area:toggle;justify-self:start}
+#jlms-classroom-outline[hidden]{display:none!important}
+#jlms-classroom-outline{
+ grid-area:outline!important;
  overflow:auto;
  border:1px solid #e7ded8;
  border-radius:9px;
  background:#fff;
  box-shadow:0 10px 28px #251a180b;
-}
-#jlms-classroom-syllabus .jlms-classroom-syllabus__header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:.75rem;
- padding:1rem 1rem .85rem;
- border-bottom:1px solid #e7ded8;
-}
-#jlms-classroom-syllabus .jlms-classroom-syllabus__header h2{
- margin:0;
- color:#302126;
- font:400 1.15rem/1.2 Georgia,"Times New Roman",serif;
-}
-#jlms-classroom-syllabus #jlms-classroom-outline{
- display:block;
- grid-column:auto!important;
- grid-row:auto!important;
- float:none!important;
- width:auto!important;
- min-width:0!important;
- max-width:none;
- max-height:none;
- overflow:visible;
- position:static!important;
- top:auto!important;
- align-self:auto!important;
- margin:0;
- border:0;
- border-radius:0;
- background:transparent;
- padding:0 .9rem .35rem;
+ padding:.35rem .85rem;
 }
 #jlms-classroom-outline .jlms-classroom-module{
  margin:0;
@@ -521,13 +490,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  transition:transform .18s ease;
 }
 #jlms-classroom-outline .jlms-classroom-module[open]>.jlms-classroom-module__summary::after{transform:rotate(225deg)}
-#jlms-classroom-outline .jlms-classroom-module__summary small{
- margin-left:auto;
- color:#89847b;
- font-size:.68rem;
- font-weight:400;
- white-space:nowrap;
-}
+
 #jlms-classroom-outline .jlms-classroom-module ol{
  display:grid;
  gap:.15rem;
@@ -537,11 +500,9 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 }
 #jlms-classroom-outline .jlms-classroom-lesson{
  display:grid;
- grid-template-columns:1rem minmax(0,1fr);
+ grid-template-columns:minmax(0,1fr) auto;
  align-items:start;
- gap:.55rem;
- margin:0;
- border:0;
+ gap:.2rem .55rem;
  border-radius:6px;
  padding:.6rem .5rem;
  color:#625f58;
@@ -549,134 +510,39 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
  line-height:1.45;
  list-style:none;
 }
-#jlms-classroom-outline .jlms-classroom-lesson--current{
- border-left:2px solid #b78e63;
+#jlms-classroom-outline .jlms-classroom-lesson:has(>[aria-current="page"]){
+ border-inline-start:2px solid #b78e63;
  background:#f5f1e8;
- color:#312e28;
 }
-#jlms-classroom-outline .jlms-classroom-lesson__status{
- display:inline-flex;
- min-width:1rem;
- justify-content:center;
- color:#9d8b66;
- font-size:.76rem;
- font-weight:700;
- line-height:1.45;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__status--completed{color:#80623d}
-#jlms-classroom-outline .jlms-classroom-lesson__status--current{color:#632b3a}
-#jlms-classroom-outline .jlms-classroom-lesson__status--notice{
+#jlms-classroom-outline .jlms-classroom-lesson>[data-jlms-state-display]{
  grid-column:1/-1;
- max-width:100%;
- justify-content:flex-start;
- color:#766b67;
- font-size:.68rem;
- font-weight:500;
- overflow-wrap:anywhere;
+ grid-row:2;
+ font-size:.72rem;
 }
-#jlms-classroom-outline .jlms-classroom-lesson a{
- min-width:0;
- color:inherit;
- text-decoration:none;
-}
-#jlms-classroom-outline .jlms-classroom-lesson a:hover{
- color:#632b3a;
- text-decoration:underline;
- text-underline-offset:3px;
-}
+#jlms-classroom-outline .jlms-classroom-lesson a{color:inherit;text-decoration:none}
+#jlms-classroom-outline .jlms-classroom-lesson a:hover{color:#632b3a;text-decoration:underline}
 #jlms-classroom-outline .jlms-classroom-lesson a[aria-current="page"]{color:#632b3a;font-weight:700}
 #jlms-lesson-content{
- grid-area:auto!important;
- grid-column:1!important;
- grid-row:1!important;
+ grid-area:lesson!important;
  float:none!important;
  width:auto!important;
  min-width:0!important;
  max-width:100%;
  border:0;
- border-radius:0;
  background:transparent;
  padding:0;
 }
-#jlms-lesson-title{
- margin:1.2rem 0 .4rem;
- font-size:clamp(1.35rem,2.1vw,1.8rem)!important;
- line-height:1.2;
-}
 #jlms-video-region #jlms-player:not(:empty){overflow:hidden;border-radius:9px;background:#171316}
-@media(max-width:48rem){
- #jlms-classroom-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:1rem!important}
- #jlms-classroom-syllabus{
-  grid-column:1!important;
-  grid-row:1!important;
-  position:static!important;
-  max-height:none;
-  overflow:visible;
+@container jlms-classroom (max-width:48rem){
+ #jlms-classroom-layout,#jlms-classroom-layout:has(>#jlms-classroom-outline[hidden]){
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"toggle" "outline" "lesson"!important;
+  grid-template-rows:auto auto auto!important;
+  row-gap:0!important;
  }
- #jlms-lesson-content{grid-column:1!important;grid-row:2!important}
- #jlms-classroom-syllabus #jlms-classroom-outline{max-height:none;overflow:visible}
+ #jlms-classroom-outline{position:static!important;max-height:none;margin-block-end:.75rem}
+ #jlms-classroom-outline-toggle:not([hidden]){margin-block-end:.75rem}
 }
-
-/* Keep lesson-state icons stable when JD Learn updates the status text in place. */
-#jlms-classroom-syllabus .jlms-classroom-syllabus__summary{
- margin:0;
- border-bottom:1px solid #f0ede8;
- padding:.7rem 1rem;
- color:#777168;
- font-size:.72rem;
-}
-#jlms-classroom-outline .jlms-classroom-lesson{
- grid-template-columns:1rem minmax(0,1fr) auto;
-}
-#jlms-classroom-outline .jlms-classroom-lesson a{grid-column:2;grid-row:1}
-#jlms-classroom-outline .jlms-classroom-lesson__status:not(.jlms-classroom-lesson__status--notice){
- font-size:0;
- color:transparent;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__status--current:not(.jlms-classroom-lesson__status--notice)::before{
- content:"▶";
- color:#632b3a;
- font-size:.66rem;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__status--started:not(.jlms-classroom-lesson__status--notice)::before{
- content:"▶";
- color:#9d8b66;
- font-size:.66rem;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__status--completed:not(.jlms-classroom-lesson__status--current):not(.jlms-classroom-lesson__status--notice)::before{
- content:"✓";
- color:#80623d;
- font-size:.82rem;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__status--notice{
- grid-column:1/-1;
- grid-row:auto;
- justify-content:flex-start;
- color:#766b67;
- font-size:.68rem;
- font-weight:500;
-}
-#jlms-classroom-outline .jlms-classroom-lesson__completion{
- grid-column:3;
- grid-row:1;
- color:#80623d;
- font-size:.76rem;
- font-weight:700;
-}
-
-/* Number the syllabus modules as in the approved classroom mockup. */
-#jlms-classroom-outline .jlms-classroom-module__summary{
- justify-content:flex-start;
- gap:.55rem;
-}
-#jlms-classroom-outline .jlms-classroom-module__number{
- color:#80623d;
- font-size:.72rem;
- font-weight:700;
-}
-#jlms-classroom-outline .jlms-classroom-module__title{min-width:0}
-#jlms-classroom-outline .jlms-classroom-module__summary small{margin-left:auto}
-
 
 /* Classroom lesson order and type scale follow the approved mockup. */
 #jlms-classroom-header h1{
@@ -820,7 +686,7 @@ body.operaplus [id^="jlms-"] :is(button,.btn,.btn-primary,.button,input[type="bu
 
 
 /* Compact the classroom top edge and refine the lesson controls and content. */
-#jlms-classroom.op-jdlearn-page--classroom{
+#jlms-classroom{
  margin-block-start:0!important;
  padding-block-start:0!important;
 }

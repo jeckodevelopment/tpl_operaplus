@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-- Nell’aula JD Learn, la conferma manuale invia il modulo alla lezione invece che alla scheda del corso. Regole di completamento e token Joomla invariati.
+- JD Learn: l’aula usa il layout nativo del componente. Il template applica soltanto gli stili, senza duplicare form, controlli o regole di avanzamento.
 
 - JD Learn: introduzione del catalogo a larghezza piena; etichetta docente non cliccabile, collegamenti mantenuti su fotografia e nome.
 - JD Learn: il catalogo rispetta la visibilità di categorie e percorsi configurata nella voce di menu e mostra l'introduzione formattata; conservato il contesto dei filtri.

@@ -130,3 +130,6 @@ assert 'SIL OPEN FONT LICENSE Version 1.1' in (root / 'media/fonts/OFL-Manrope.t
 assert "url('../fonts/manrope-variable.woff2')" in (root / 'media/css/manrope.css').read_text()
 
 subprocess.run(['php', str(root / 'tools/test_jdlearn_classroom.php')], check=True)
+
+# Native layout fallback is a security contract, not just a visual preference.
+subprocess.run(['php', str(root / 'tools/test_native_override_access.php')], check=True)

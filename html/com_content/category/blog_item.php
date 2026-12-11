@@ -21,7 +21,8 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 /** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
 // Keep the native item layout for Standard and the course catalogue.
 if (Factory::getApplication()->getTemplate(true)->params->get('presentationMode', 'standard') !== 'magazine'
-    || strtolower((string) ($this->category->alias ?? '')) === 'corsi') {
+    || strtolower((string) ($this->category->alias ?? '')) === 'corsi'
+    || !$this->item->params->get('access-view', false)) {
     require JPATH_SITE . '/components/com_content/tmpl/category/blog_item.php';
     return;
 }
@@ -93,7 +94,7 @@ $isUnpublished = ($this->item->state == ContentComponent::CONDITION_UNPUBLISHED 
         else :
             $menu = Factory::getApplication()->getMenu();
             $active = $menu->getActive();
-            $itemId = $active->id;
+            $itemId = (int) ($active->id ?? 0);
             $link = new Uri(Route::_('index.php?option=com_users&view=login&Itemid=' . $itemId, false));
             $link->setVar('return', base64_encode(RouteHelper::getArticleRoute($this->item->slug, $this->item->catid, $this->item->language)));
         endif; ?>

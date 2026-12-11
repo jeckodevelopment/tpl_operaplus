@@ -94,6 +94,8 @@ runpy.run_path(str(root / 'tools/verify_acceptance.py'))
 
 # Dual navigation: one native module rendering, guarded by Magazine mode.
 header = (root / 'index.php').read_text()
+assert "$wa->addInlineStyle($themeCss" in header, 'Theme CSS must use native Joomla asset API'
+assert '<style>' not in header, 'Template must not bypass native inline asset handling'
 assert manifest.find("./positions/position[.='magazine-topnav']") is not None
 assert "$isMagazine && $this->countModules('magazine-topnav')" in header
 assert header.count("getBuffer('modules', 'magazine-topnav'") == 1

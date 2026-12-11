@@ -1,12 +1,12 @@
-name: Publish stable 2.4.1
+name: Publish stable 2.4.2
 on:
   push:
     branches: [main]
-    paths: ['docs/releases/2.4.1-approved.md']
+    paths: ['docs/releases/2.4.2-approved.md']
 permissions:
   contents: read
 concurrency:
-  group: operaplus-stable-2.4.1
+  group: operaplus-stable-2.4.2
   cancel-in-progress: false
 jobs:
   quality:
@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: operaplus-template-installable
           path: dist
@@ -31,10 +31,10 @@ jobs:
           set -euo pipefail
           version="$(python3 -c 'import xml.etree.ElementTree as E;print(E.parse("templateDetails.xml").getroot().findtext("version"))')"
           test "$GITHUB_REF" = refs/heads/main
-          test "$version" = 2.4.1
-          test -f docs/releases/2.4.1-approved.md
+          test "$version" = 2.4.2
+          test -f docs/releases/2.4.2-approved.md
           (cd dist && sha256sum --check "tpl_operaplus-$version.zip.sha256")
-          approved_sha="$(sed -nE 's/^SHA-256: ([0-9a-f]{64})$/\1/p' docs/releases/2.4.1-approved.md)"
+          approved_sha="$(sed -nE 's/^SHA-256: ([0-9a-f]{64})$/\1/p' docs/releases/2.4.2-approved.md)"
           test -n "$approved_sha"
           built_sha="$(sha256sum "dist/tpl_operaplus-$version.zip" | cut -d' ' -f1)"
           test "$built_sha" = "$approved_sha"
@@ -43,18 +43,18 @@ jobs:
             exit 1
           fi
           test -z "$(git ls-remote --tags origin "refs/tags/v$version")"
-          gh release create "v$version" "dist/tpl_operaplus-$version.zip" "dist/tpl_operaplus-$version.zip.sha256" --target "$GITHUB_SHA" --latest --title "Opera+ Template $version" --notes-file docs/releases/2.4.1-approved.md
+          gh release create "v$version" "dist/tpl_operaplus-$version.zip" "dist/tpl_operaplus-$version.zip.sha256" --target "$GITHUB_SHA" --latest --title "Opera+ Template $version" --notes-file docs/releases/2.4.2-approved.md
       - name: Verify public ZIP and generate stable feed
         run: |
           set -euo pipefail
-          version=2.4.1
+          version=2.4.2
           curl --fail --location --retry 5 --retry-all-errors --max-time 120 -o "$RUNNER_TEMP/public.zip" "https://github.com/jeckodevelopment/tpl_operaplus/releases/download/v$version/tpl_operaplus-$version.zip"
           curl --fail --location --retry 5 --retry-all-errors --max-time 120 -o "$RUNNER_TEMP/public.sha256" "https://github.com/jeckodevelopment/tpl_operaplus/releases/download/v$version/tpl_operaplus-$version.zip.sha256"
           cmp "$RUNNER_TEMP/public.zip" "dist/tpl_operaplus-$version.zip"
           cmp "$RUNNER_TEMP/public.sha256" "dist/tpl_operaplus-$version.zip.sha256"
           python3 - <<'PY'
           import hashlib, pathlib, xml.etree.ElementTree as ET
-          version = '2.4.1'
+          version = '2.4.2'
           filename = f'tpl_operaplus-{version}.zip'
           digest = hashlib.sha256((pathlib.Path('dist') / filename).read_bytes()).hexdigest()
           root = ET.Element('updates')

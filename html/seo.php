@@ -108,6 +108,17 @@ function opSeoArticle($doc, $item, string $root): void
         }
     }
 }
+// Keep template-generated public metadata away from account and learning views.
+function opSeoPrivateView(string $option, string $view): bool
+{
+    if ($option === 'com_users') {
+        return true;
+    }
+    return $option === 'com_jlms' && in_array($view, [
+        'dashboard', 'mycourses', 'mycertificates', 'preferences', 'lessonpreview',
+        'teacheredit', 'classroom', 'quiz', 'mailconsentrevoke',
+    ], true);
+}
 function opSeoCanonical(string $root,string $request): string
 {
     $parts = parse_url($request);
@@ -118,10 +129,11 @@ function opSeoCanonical(string $root,string $request): string
     foreach (explode('&',$parts['query'] ?? '') as $pair) {
         $key = strtolower(urldecode(explode('=',$pair,2)[0]));
         $baseKey = preg_replace('/\[.*$/', '', $key);
-        // Joomla form tokens are 32 hexadecimal characters; do not publish them.
-        $sensitive = preg_match('/^[a-f0-9]{32}$/D', $baseKey)
-            || in_array($baseKey, ['token','csrf_token','session','session_id','sessionid','sid','password','passwd','access_token','refresh_token','id_token','authorization','auth','api_key','apikey','secret','code','state','return'], true);
-        if ($pair !== '' && !$sensitive && !str_starts_with($key,'utm_') && !in_array($key,['gclid','fbclid','msclkid','dclid','ttclid','mc_cid','mc_eid'],true)) {
+        // Only known public routing, archive and pagination keys are published.
+        // Unknown extension parameters, tracking data and nested values are omitted.
+        $allowed = ['option','view','id','catid','itemid','lang','layout','start','limit',
+            'limitstart','page','year','month','filter','tag','tag_id','filter_order','filter_order_dir'];
+        if ($pair !== '' && $key === $baseKey && in_array($key, $allowed, true)) {
             $query[]=$pair;
         }
     }

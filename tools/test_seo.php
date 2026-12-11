@@ -54,3 +54,13 @@ foreach (['//example.net/catalog', 'https://example.net/catalog', '/\example.net
 }
 check(opSeoLocalRequest($root, '/sub/catalog?filter=opera&start=20') === 'https://example.invalid/sub/catalog?filter=opera&start=20', 'Local retry preserves filters');
 echo "Local retry URL security checks passed.\n";
+
+check(opSeoCanonical($root,'/sub/article?id=4&Itemid=7&new_extension_secret=sample&custom%5Bvalue%5D=sample&filter%5Bsearch%5D=sample') === 'https://example.invalid/sub/article?id=4&Itemid=7','Unknown and nested parameters must not become canonical metadata');
+foreach (['dashboard','mycourses','mycertificates','preferences','lessonpreview','teacheredit','classroom','quiz','mailconsentrevoke'] as $view) {
+    check(opSeoPrivateView('com_jlms', $view), 'Private learning route');
+}
+foreach (['courses','course','teacher','teachers','pathways','pathway'] as $view) {
+    check(!opSeoPrivateView('com_jlms', $view), 'Public learning route');
+}
+check(opSeoPrivateView('com_users','login') && !opSeoPrivateView('com_content','article'),'Account and editorial routes');
+echo "Private route and canonical allowlist tests passed.\n";

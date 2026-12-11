@@ -102,7 +102,12 @@ $activeMenu = $menu->getActive();
 $defaultMenu = $menu->getDefault();
 $seoMenuParams = $activeMenu ? $activeMenu->getParams() : null;
 $seoMenuImage = $seoMenuParams ? ($seoMenuParams->get('og_image', '') ?: $seoMenuParams->get('menu_image', '')) : '';
-opSeoComplete($this, $siteRoot, Uri::getInstance()->toString(['path','query']), (string) $this->params->get('brandText','Opera+'), (string) $this->language, [$seoMenuImage, $this->params->get('defaultOgImage','')]);
+if (opSeoPrivateView($app->input->getCmd('option'), $app->input->getCmd('view'))) {
+    // Core components own access and response caching. Never add public SEO metadata here.
+    $this->setMetaData('robots', 'noindex, nofollow');
+} else {
+    opSeoComplete($this, $siteRoot, Uri::getInstance()->toString(['path','query']), (string) $this->params->get('brandText','Opera+'), (string) $this->language, [$seoMenuImage, $this->params->get('defaultOgImage','')]);
+}
 $hasLeftSidebar = (bool) $this->countModules('sidebar-left');
 $hasRightSidebar = (bool) $this->countModules('sidebar-right');
 require_once __DIR__ . '/html/magazine/context.php';

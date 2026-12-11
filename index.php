@@ -133,6 +133,16 @@ if ($isMagazine && ($magazineHome = $menu->getItem((int) $this->params->get('mag
     $brandHref = Route::_('index.php?Itemid=' . (int) $magazineHome->id, false);
 }
 $showMain = $isMagazine || !$isHome || $showHomeComponent || (bool) $this->countModules('breadcrumb or main-top or sidebar-left or sidebar-right or main-bottom');
+// Register validated theme declarations through Joomla so its CSP integration
+// can attach the configured nonce/hash to the generated style element.
+$themeCss = ':root{--op-accent:' . $accent . ';--op-bg:' . $background
+    . ';--op-max:' . $width . 'px;--op-mega-width:' . $megaWidth
+    . 'px;--op-mega-cols:' . $megaColumns . ';--op-burgundy:' . $burgundy
+    . ';--op-ivory:' . $ivory . ';';
+foreach ($titleSizes as $level => $size) {
+    $themeCss .= '--op-' . strtolower($level) . '-size:' . $size . 'px;';
+}
+$wa->addInlineStyle($themeCss . '}', ['name' => 'template.operaplus.theme-options'], [], ['template.operaplus']);
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 ?>
 <!doctype html>
@@ -142,7 +152,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <?php if ($faviconUrl !== '') : ?><link rel="icon" href="<?php echo $e($faviconUrl); ?>" type="<?php echo $e($faviconMime); ?>" /><?php endif; ?>
 <jdoc:include type="styles" />
 <jdoc:include type="scripts" />
-<style>:root{--op-accent:<?php echo $accent; ?>;--op-bg:<?php echo $background; ?>;--op-max:<?php echo $width; ?>px;--op-mega-width:<?php echo $megaWidth; ?>px;--op-mega-cols:<?php echo $megaColumns; ?>;--op-burgundy:<?php echo $burgundy; ?>;--op-ivory:<?php echo $ivory; ?>;<?php foreach (['h1','h2','h3','h4','h5','heroH1'] as $level) : ?>--op-<?php echo strtolower($level); ?>-size:<?php echo $titleSizes[$level]; ?>px;<?php endforeach; ?>}</style>
+
 </head>
 <body id="top" data-op-menu-mode="<?php echo $menuMode; ?>" class="operaplus<?php echo $isMagazine ? ' op-magazine ' . $magazineClasses : ''; ?> <?php echo $isHome ? 'is-home' : 'is-internal'; ?> theme-<?php echo $pageTheme; ?> <?php echo $this->params->get('stickyHeader', 1) ? 'sticky-header' : ''; ?>">
 <a class="skip-link" href="<?php echo $showMain ? '#main-content' : ($this->countModules('hero') ? '#home-hero' : '#site-footer'); ?>"><?php echo Text::_('TPL_OPERAPLUS_SKIP'); ?></a>

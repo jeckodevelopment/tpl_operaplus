@@ -6,10 +6,10 @@
     <element>operaplus</element>
     <type>template</type>
     <client>site</client>
-    <version>2.4.1</version>
-    <sha256>b09395612a7d25ae9fad8058d123e214047d2c9cab1c5ac35074626bacd2cade</sha256>
+    <version>2.4.2</version>
+    <sha256>1f969e10c569cd21229ba7005c8edcd00e186a0f264857df30e85897a63b4335</sha256>
     <downloads>
-      <downloadurl type="full" format="zip">https://github.com/jeckodevelopment/tpl_operaplus/releases/download/v2.4.1/tpl_operaplus-2.4.1.zip</downloadurl>
+      <downloadurl type="full" format="zip">https://github.com/jeckodevelopment/tpl_operaplus/releases/download/v2.4.2/tpl_operaplus-2.4.2.zip</downloadurl>
     </downloads>
     <targetplatform name="joomla" version="6\..*" />
     <php_minimum>8.3.0</php_minimum>

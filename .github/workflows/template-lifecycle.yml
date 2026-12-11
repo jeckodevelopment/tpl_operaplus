@@ -99,3 +99,16 @@ jobs:
           JOOMLA_ROOT: ${{ runner.temp }}/joomla
           MYSQL_PWD: ci-test-password
         run: bash tools/test_editorial_integration.sh
+
+  lifecycle-gate:
+    name: template-lifecycle-gate
+    if: ${{ always() }}
+    needs: [lifecycle]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every lifecycle matrix job to pass
+        env:
+          LIFECYCLE_RESULT: ${{ needs.lifecycle.result }}
+        run: |
+          test "$LIFECYCLE_RESULT" = success

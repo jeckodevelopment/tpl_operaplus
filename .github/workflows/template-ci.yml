@@ -27,6 +27,8 @@ jobs:
           php tools/render_magazine_fixture.php
           node tools/test_magazine.mjs
           node tools/test_navigation_accessibility.mjs
+          php tools/test_jdlearn_classroom.php
+          php tools/test_jdlearn_quiz_security.php
           php tools/test_seo.php
           php tools/test_footer.php
           php tools/test_magazine_content.php

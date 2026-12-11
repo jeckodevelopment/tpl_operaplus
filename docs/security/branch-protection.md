@@ -1,0 +1,10 @@
+# Required CI checks and branch protection
+
+The lifecycle workflow exposes the stable job name `template-lifecycle-gate`. It always runs after the matrix and fails unless the aggregate matrix result is success, including failure, cancellation or skip. This avoids coupling branch rules to matrix versions or checksums. Existing matrix jobs remain unchanged.
+
+Repository administrator acceptance (issue #182):
+
+- Require PRs for main, and prevent force pushes and deletion. Review bypass permissions and avoid requiring unavailable reviewers in a single-maintainer repository.
+- Select required checks from a successful PR run: `quality`, `template-lifecycle-gate`. 
+- Require branches to be up to date if compatible with the repository workflow; verify release and Dependabot compatibility. Confirm an unsuccessful PR is blocked and a successful PR can merge.
+- Ruleset settings are not applied by this code change. Record effective GitHub rule settings and validation evidence in the issue.

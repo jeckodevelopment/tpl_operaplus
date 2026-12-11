@@ -135,7 +135,7 @@ $bestScoreSummary = $i['best']
             ?><button type="button"
     class="btn btn-link jlms-quiz-clear"><?= Text::_('COM_JLMS_QUIZ_CLEAR') ?></button><?php
         endif; ?>
-        <?php if ($i['feedback_available']) :
+        <?php if ($reviewFeedbackAvailable) :
             ?><div class="jlms-quiz-question__feedback">
 <p><?= Text::_('COM_JLMS_QUIZ_CORRECT') ?>: <?php $correctLabels = [];
 foreach ($q['options'] as $o) {

@@ -46,6 +46,18 @@ function opSeoUrl($value, string $root): string
     }
     return rtrim($root, '/') . '/' . $value;
 }
+// A request-derived retry link must never become an external navigation.
+function opSeoLocalRequest(string $root, string $request): string
+{
+    if (!str_starts_with($request, '/') || str_starts_with($request, '//')) {
+        return '';
+    }
+    $parts = parse_url($request);
+    if (!is_array($parts) || isset($parts['scheme']) || isset($parts['host']) || isset($parts['fragment'])) {
+        return '';
+    }
+    return opSeoUrl($request, $root);
+}
 function opSeoSet($doc, string $key, string $value, string $attribute = 'property'): void
 {
     if ($value !== '' && !$doc->getMetaData($key, $attribute)) {

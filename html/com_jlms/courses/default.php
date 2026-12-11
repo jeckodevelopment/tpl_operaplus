@@ -70,11 +70,17 @@ $opJlmsFiltersOpen = trim((string) $this->search) !== ''
  <?php if ($opJlmsCatalogIntro !== '') : ?>
  <div class="jlms-catalog-intro"><?= $opJlmsCatalogIntro /* Sanitised by CoursePresentation::html in the component. */ ?></div>
  <?php endif; ?>
- <?php if ($this->loadFailed) : ?>
+ <?php if ($this->loadFailed) :
+    require_once __DIR__ . '/../../seo.php';
+    $opJlmsRetryUrl = opSeoLocalRequest(Uri::root(), Uri::getInstance()->toString(['path', 'query']));
+    if ($opJlmsRetryUrl === '') {
+        $opJlmsRetryUrl = Route::_('index.php?option=com_jlms&view=courses', false);
+    }
+    ?>
  <div id="jlms-catalog-load-error" class="alert alert-warning" role="alert">
   <p><?= Text::_('COM_JLMS_CATALOG_LOAD_ERROR') ?></p>
   <a id="jlms-catalog-retry" href="<?=
-      $this->escape(Uri::getInstance()->toString(['path', 'query'])) ?>"><?=
+      $this->escape($opJlmsRetryUrl) ?>"><?=
       Text::_('COM_JLMS_CATALOG_RETRY') ?></a>
  </div>
  <?php else : ?>
@@ -96,7 +102,7 @@ parse_str(
   <input type="hidden" name="lang" value="<?= $this->escape($opJlmsFilterRoute['lang']) ?>">
   <?php endif; ?>
             <?php if ($this->categoryId) :
-                ?><input type="hidden" name="catid" value="<?= $this->categoryId ?>"><?php
+                ?><input type="hidden" name="catid" value="<?= (int) $this->categoryId ?>"><?php
             endif; ?>
 <div id="jlms-catalog-toolbar">
  <p id="jlms-catalog-results-count"><?= Text::_('TPL_OPERAPLUS_JDLEARN_SHOWING') ?> <strong><?= $opJlmsCatalogTotal ?></strong> <?= Text::_('COM_JLMS_COURSES') ?></p>

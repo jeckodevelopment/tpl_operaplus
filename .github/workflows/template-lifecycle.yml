@@ -17,12 +17,12 @@ jobs:
         include:
           - joomla: '6.0.0'
             php: '8.3'
-            extensions_ref: 74e2bd02c4383ace61af0b56908d8797574d1b15
+            extensions_ref: ac315221a63c27299c570f8433ad41d5dbbc7e9e
             checksum: cbf61cbb5e0eacd9db1aed0da93a532d6accbb7d54c36662f3f7432a3e4b573d
             checksum_tool: sha256sum
           - joomla: '6.2.1'
             php: '8.5.13'
-            extensions_ref: 5b9ec833957be6a48e66db2f959faaa5a266f323
+            extensions_ref: ac315221a63c27299c570f8433ad41d5dbbc7e9e
             checksum: 1587c4ec74131ac4cbcf44bce20af22f364486c4169d5c569fb53cf8029c169c
             checksum_tool: sha256sum
     services:
@@ -41,7 +41,7 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -84,7 +84,7 @@ jobs:
           MYSQL_PWD: ci-test-password
         run: bash tools/test_template_styles.sh
       - name: Checkout pinned editorial extensions
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: jeckodevelopment/operaplus-extensions
           ref: ${{ matrix.extensions_ref }}

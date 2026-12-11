@@ -1,3 +1,9 @@
+## [2.4.2] — 2026-12-11 (candidato, non pubblicato)
+
+- Hardening di sicurezza: protezione del feedback quiz, URL e metadati privati, layout nativi Joomla, diagnostica e gestione CSS attraverso il Web Asset Manager.
+- CI: Actions vincolate a commit, verifica SHA-256, pacchetti riproducibili, gate lifecycle e verifica del trasferimento del pacchetto.
+- Collaudo staging e approvazione del rilascio ancora necessari; feed stabile invariato.
+
 ## [2.4.1]
 
 - JD Learn: testo bianco leggibile sul pulsante «Lezione successiva» dopo il completamento del video, in tema chiaro e scuro.

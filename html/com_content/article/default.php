@@ -13,7 +13,8 @@ if (!$isCourse && \Joomla\CMS\Factory::getApplication()->getTemplate(true)->para
 }
 require_once __DIR__ . '/../../seo.php';
 opSeoArticle($this->getDocument(), $item, \Joomla\CMS\Uri\Uri::root());
-if (!$isCourse || !$item->params->get('access-view', false)) {
+// Never reconstruct full article HTML from raw fields if Joomla has not prepared it.
+if (!$isCourse || !$item->params->get('access-view', false) || !is_string($item->text ?? null)) {
     $core = JPATH_SITE . '/components/com_content/tmpl/article/default.php';
     require $core;
     return;
@@ -39,6 +40,6 @@ $tags = $item->tags->itemTags ?? [];
  </header>
  <?php if ($cover !== '') : ?><img class="op-course-detail__image" src="<?php echo $escape($cover); ?>" alt="<?php echo $escape($alt); ?>" itemprop="image" /><?php endif; ?>
  <div class="op-course-detail__body" itemprop="articleBody">
-  <?php echo $item->text ?? (($item->introtext ?? '') . ($item->fulltext ?? '')); ?>
+  <?php echo $item->text; ?>
  </div>
 </article>

@@ -33,6 +33,7 @@ jobs:
           php tools/test_jdlearn_classroom.php
           php tools/test_jdlearn_quiz_security.php
           php tools/test_seo.php
+          php tools/test_error_privacy.php
           php tools/test_footer.php
           php tools/test_magazine_content.php
           php tools/render_article_layouts.php

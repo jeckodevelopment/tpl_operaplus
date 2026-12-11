@@ -48,3 +48,9 @@ $item->publish_down='0000-00-00 00:00:00';
 $d=new Doc;opSeoArticle($d,$item,$root);
 check($d->getMetaData('og:type','property')==='article','Legacy zero date is unset');
 echo "Additional canonical privacy, decoded URL and description tests passed.\n";
+
+foreach (['//example.net/catalog', 'https://example.net/catalog', '/\example.net/catalog', '/%5cexample.net/catalog', '/catalog/../other', '/catalog#section'] as $request) {
+    check(opSeoLocalRequest($root, $request) === '', 'Unsafe retry target rejected');
+}
+check(opSeoLocalRequest($root, '/sub/catalog?filter=opera&start=20') === 'https://example.invalid/sub/catalog?filter=opera&start=20', 'Local retry preserves filters');
+echo "Local retry URL security checks passed.\n";

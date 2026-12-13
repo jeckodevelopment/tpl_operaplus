@@ -15,7 +15,7 @@ $items = array_merge((array) ($this->lead_items ?? []), (array) ($this->intro_it
 $app = Factory::getApplication();
 $doc = $this->getDocument();
 $wa = $doc->getWebAssetManager();
-$wa->useStyle('template.operaplus.opera-tv')->useScript('template.operaplus.opera-tv');
+$wa->useStyle('template.operaplus.opera-tv')->useScript('template.operaplus.opera-tv-script');
 $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $styleParams = $app->getTemplate(true)->params;
 $configuredTags = array_filter(array_map('intval', (array) $styleParams->get('operaTvFilterTags', [])));

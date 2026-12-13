@@ -11,13 +11,15 @@ use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
 $category = $this->category ?? null;
 require_once __DIR__ . '/../../seo.php';
-$items = array_merge((array) ($this->lead_items ?? []), (array) ($this->intro_items ?? []));
+$items = array_merge((array) ($this->lead_items ?? []), (array) ($this->intro_items ?? []), (array) ($this->link_items ?? []));
 $app = Factory::getApplication();
 $doc = $this->getDocument();
 $wa = $doc->getWebAssetManager();
 $wa->useStyle('template.operaplus.opera-tv')->useScript('template.operaplus.opera-tv-script');
 $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $styleParams = $app->getTemplate(true)->params;
+$columnCount = (int) ($this->params->get('num_columns', 2) ?? 2);
+$columnCount = max(1, min(6, $columnCount ?: 2));
 $configuredTags = array_filter(array_map('intval', (array) $styleParams->get('operaTvFilterTags', [])));
 $tagIdFor = static fn($tag): int => (int) ($tag->tag_id ?? $tag->id ?? 0);
 $getVideoId = static function ($url) {
@@ -54,7 +56,7 @@ $getVideoId = static function ($url) {
     <?php foreach ($availableTags as $tagId => $title) : ?><button type="button" class="op-tv__filter" data-tv-filter="<?php echo (int) $tagId; ?>" aria-pressed="false"><?php echo $escape($title); ?></button><?php endforeach; ?>
   </nav>
   <?php endif; ?>
-  <div class="op-tv__grid">
+  <div class="op-tv__grid op-tv__grid--columns-<?php echo $columnCount; ?>">
   <?php foreach ($items as $item) :
       if (empty($item->params) || !$item->params->get('access-view', false)) continue;
       $fields = FieldsHelper::getFields('com_content.article', $item, false);

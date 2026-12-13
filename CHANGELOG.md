@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.6] — 2026-12-14 (Opera+ TV menu layout)
+
+- La griglia Opera+ TV rispetta le colonne e il numero di articoli per pagina configurati nella voce di menu; tutti gli articoli della pagina restano presentati come card.
+
 ## [2.4.5] — 2026-12-14 (Opera+ TV article player)
 
 - Corretto il contesto dell’articolo nel layout dedicato Opera+ TV: usa l’articolo fornito dalla vista Joomla, ripristinando titolo, contenuto e player senza modificare gli altri layout.

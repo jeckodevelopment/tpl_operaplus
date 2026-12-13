@@ -19,6 +19,7 @@ $wa->useStyle('template.operaplus.opera-tv')->useScript('template.operaplus.oper
 $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $styleParams = $app->getTemplate(true)->params;
 $configuredTags = array_filter(array_map('intval', (array) $styleParams->get('operaTvFilterTags', [])));
+$tagIdFor = static fn($tag): int => $tagIdFor($tag);
 $getVideoId = static function ($url) {
     $parts = parse_url(trim((string) $url));
     if (!$parts || strtolower((string) ($parts['scheme'] ?? '')) !== 'https') return '';
@@ -63,7 +64,7 @@ $getVideoId = static function ($url) {
       $thumb = $videoId ? 'https://i.ytimg.com/vi/' . $videoId . '/hqdefault.jpg' : opSeoUrl($images->image_intro ?? '', \Joomla\CMS\Uri\Uri::root());
       $tags = $item->tags->itemTags ?? [];
       $ids = [];
-      foreach ($tags as $tag) if (in_array((int) $tag->tag_id, $configuredTags, true)) $ids[] = (int) ($tag->tag_id ?? $tag->id ?? 0);
+      foreach ($tags as $tag) if (in_array($tagIdFor($tag), $configuredTags, true)) $ids[] = (int) ($tag->tag_id ?? $tag->id ?? 0);
       $url = Route::_(RouteHelper::getArticleRoute((int) $item->id, (int) $item->catid, (string) ($item->language ?? '*')));
       $until = !empty($item->publish_down) && $item->publish_down !== '0000-00-00 00:00:00' ? HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC4')) : '';
   ?>

@@ -19,7 +19,7 @@ $wa->useStyle('template.operaplus.opera-tv')->useScript('template.operaplus.oper
 $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $styleParams = $app->getTemplate(true)->params;
 $configuredTags = array_filter(array_map('intval', (array) $styleParams->get('operaTvFilterTags', [])));
-$tagIdFor = static fn($tag): int => $tagIdFor($tag);
+$tagIdFor = static fn($tag): int => (int) ($tag->tag_id ?? $tag->id ?? 0);
 $getVideoId = static function ($url) {
     $parts = parse_url(trim((string) $url));
     if (!$parts || strtolower((string) ($parts['scheme'] ?? '')) !== 'https') return '';
@@ -43,7 +43,8 @@ $getVideoId = static function ($url) {
   <?php
   $availableTags = [];
   foreach ($items as $item) foreach (($item->tags->itemTags ?? []) as $tag) {
-      if (in_array((int) ($tag->tag_id ?? $tag->id ?? 0), $configuredTags, true)) $availableTags[(int) ($tag->tag_id ?? $tag->id ?? 0)] = (string) $tag->title;
+      $tagId = $tagIdFor($tag);
+      if ($tagId > 0 && in_array($tagId, $configuredTags, true)) $availableTags[$tagId] = (string) ($tag->title ?? '');
   }
   asort($availableTags, SORT_NATURAL | SORT_FLAG_CASE);
   ?>
@@ -64,7 +65,10 @@ $getVideoId = static function ($url) {
       $thumb = $videoId ? 'https://i.ytimg.com/vi/' . $videoId . '/hqdefault.jpg' : opSeoUrl($images->image_intro ?? '', \Joomla\CMS\Uri\Uri::root());
       $tags = $item->tags->itemTags ?? [];
       $ids = [];
-      foreach ($tags as $tag) if (in_array($tagIdFor($tag), $configuredTags, true)) $ids[] = (int) ($tag->tag_id ?? $tag->id ?? 0);
+      foreach ($tags as $tag) {
+          $tagId = $tagIdFor($tag);
+          if ($tagId > 0 && in_array($tagId, $configuredTags, true)) $ids[] = $tagId;
+      }
       $url = Route::_(RouteHelper::getArticleRoute((int) $item->id, (int) $item->catid, (string) ($item->language ?? '*')));
       $until = !empty($item->publish_down) && $item->publish_down !== '0000-00-00 00:00:00' ? HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC4')) : '';
   ?>
@@ -75,7 +79,7 @@ $getVideoId = static function ($url) {
       </a>
       <div class="op-tv-card__body">
         <h2 class="op-tv-card__title"><a href="<?php echo $escape($url); ?>"><?php echo $escape($item->title); ?></a></h2>
-        <?php if ($tags) : ?><ul class="op-tv-card__tags" aria-label="<?php echo $escape(Text::_('TPL_OPERAPLUS_TV_FILTER_LABEL')); ?>"><?php foreach ($tags as $tag) : if ($configuredTags && !in_array((int) $tag->tag_id, $configuredTags, true)) continue; ?><li><?php echo $escape($tag->title); ?></li><?php endforeach; ?></ul><?php endif; ?>
+        <?php if ($tags) : ?><ul class="op-tv-card__tags" aria-label="<?php echo $escape(Text::_('TPL_OPERAPLUS_TV_FILTER_LABEL')); ?>"><?php foreach ($tags as $tag) : $tagId = $tagIdFor($tag); if ($configuredTags && !in_array($tagId, $configuredTags, true)) continue; ?><li><?php echo $escape($tag->title ?? ''); ?></li><?php endforeach; ?></ul><?php endif; ?>
         <?php if ($until !== '') : ?><p class="op-tv-card__until"><?php echo $escape(Text::sprintf('TPL_OPERAPLUS_TV_AVAILABLE_UNTIL', $until)); ?></p><?php endif; ?>
       </div>
     </article>

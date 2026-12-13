@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.7] — 2026-12-14 (Opera+ TV card typography)
+
+- La dimensione dei titoli delle card Opera+ TV segue il numero di colonne configurato nella voce di menu; tipografia e impaginazione delle altre sezioni restano invariate.
+
 ## [2.4.6] — 2026-12-14 (Opera+ TV menu layout)
 
 - La griglia Opera+ TV rispetta le colonne e il numero di articoli per pagina configurati nella voce di menu; tutti gli articoli della pagina restano presentati come card.

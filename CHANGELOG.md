@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.5] — 2026-12-14 (Opera+ TV article player)
+
+- Corretto il contesto dell’articolo nel layout dedicato Opera+ TV: usa l’articolo fornito dalla vista Joomla, ripristinando titolo, contenuto e player senza modificare gli altri layout.
+
 ## [2.4.4] — 2026-12-13 (Opera+ TV category fix)
 
 - Corretto il recupero degli ID tag nella vista Opera+ TV: evita l’errore PHP che interrompeva la pagina categoria e mantiene filtri e tag delle card.

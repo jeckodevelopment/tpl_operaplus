@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.4] — 2026-12-13 (Opera+ TV category fix)
+
+- Corretto il recupero degli ID tag nella vista Opera+ TV: evita l’errore PHP che interrompeva la pagina categoria e mantiene filtri e tag delle card.
+
 ## [2.4.3] — 2026-12-13 (Opera+ TV)
 
 - Aggiunta videoteca Opera+ TV configurabile per categoria.

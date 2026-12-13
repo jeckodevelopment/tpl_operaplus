@@ -53,11 +53,11 @@
       "dependencies": ["template.operaplus"]
     },
     {
-      "name": "template.operaplus.opera-tv",
+      "name": "template.operaplus.opera-tv-script",
       "type": "script",
       "uri": "opera-tv.js",
       "attributes": {"defer": true},
-      "dependencies": ["template.operaplus.opera-tv"]
+      "dependencies": ["template.operaplus"]
     },
     {
       "name": "template.operaplus.elearning",

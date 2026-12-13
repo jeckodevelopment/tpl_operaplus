@@ -27,7 +27,7 @@ $getVideoId = static function ($url) {
     if ($host === 'youtu.be') $id = trim((string) ($parts['path'] ?? ''), '/');
     elseif (in_array($host, ['youtube.com','www.youtube.com','m.youtube.com'], true)) {
         $path = trim((string) ($parts['path'] ?? ''), '/');
-        if ($path === 'watch') parse_str((string) ($parts['query'] ?? ''), $query); $id = $query['v'] ?? '';
+        if ($path === 'watch') { parse_str((string) ($parts['query'] ?? ''), $query); $id = $query['v'] ?? ''; }
         if (preg_match('~^(?:embed|shorts|live)/([A-Za-z0-9_-]{11})~', $path, $m)) $id = $m[1];
     }
     return preg_match('/^[A-Za-z0-9_-]{11}$/', (string) $id) ? $id : '';
@@ -41,7 +41,7 @@ $getVideoId = static function ($url) {
   <?php
   $availableTags = [];
   foreach ($items as $item) foreach (($item->tags->itemTags ?? []) as $tag) {
-      if (!$configuredTags || in_array((int) $tag->tag_id, $configuredTags, true)) $availableTags[(int) $tag->tag_id] = (string) $tag->title;
+      if (in_array((int) $tag->tag_id, $configuredTags, true)) $availableTags[(int) $tag->tag_id] = (string) $tag->title;
   }
   asort($availableTags, SORT_NATURAL | SORT_FLAG_CASE);
   ?>
@@ -59,10 +59,10 @@ $getVideoId = static function ($url) {
       foreach ($fields as $field) if (($field->name ?? '') === 'opera-tv-youtube') { $youtubeUrl = (string) ($field->value ?? ''); break; }
       $videoId = $getVideoId($youtubeUrl);
       $images = json_decode((string) ($item->images ?? '{}')) ?: new stdClass();
-      $thumb = $videoId ? 'https://i.ytimg.com/vi/' . $videoId . '/hqdefault.jpg' : (string) ($images->image_intro ?? '');
+      $thumb = $videoId ? 'https://i.ytimg.com/vi/' . $videoId . '/hqdefault.jpg' : opSeoUrl($images->image_intro ?? '', \Joomla\CMS\Uri\Uri::root());
       $tags = $item->tags->itemTags ?? [];
       $ids = [];
-      foreach ($tags as $tag) if (!$configuredTags || in_array((int) $tag->tag_id, $configuredTags, true)) $ids[] = (int) $tag->tag_id;
+      foreach ($tags as $tag) if (in_array((int) $tag->tag_id, $configuredTags, true)) $ids[] = (int) $tag->tag_id;
       $url = Route::_(RouteHelper::getArticleRoute((int) $item->id, (int) $item->catid, (string) ($item->language ?? '*')));
       $until = !empty($item->publish_down) && $item->publish_down !== '0000-00-00 00:00:00' ? HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC4')) : '';
   ?>

@@ -42,7 +42,7 @@ $getVideoId = static function ($url) {
   <?php
   $availableTags = [];
   foreach ($items as $item) foreach (($item->tags->itemTags ?? []) as $tag) {
-      if (in_array((int) $tag->tag_id, $configuredTags, true)) $availableTags[(int) $tag->tag_id] = (string) $tag->title;
+      if (in_array((int) ($tag->tag_id ?? $tag->id ?? 0), $configuredTags, true)) $availableTags[(int) ($tag->tag_id ?? $tag->id ?? 0)] = (string) $tag->title;
   }
   asort($availableTags, SORT_NATURAL | SORT_FLAG_CASE);
   ?>
@@ -63,7 +63,7 @@ $getVideoId = static function ($url) {
       $thumb = $videoId ? 'https://i.ytimg.com/vi/' . $videoId . '/hqdefault.jpg' : opSeoUrl($images->image_intro ?? '', \Joomla\CMS\Uri\Uri::root());
       $tags = $item->tags->itemTags ?? [];
       $ids = [];
-      foreach ($tags as $tag) if (in_array((int) $tag->tag_id, $configuredTags, true)) $ids[] = (int) $tag->tag_id;
+      foreach ($tags as $tag) if (in_array((int) $tag->tag_id, $configuredTags, true)) $ids[] = (int) ($tag->tag_id ?? $tag->id ?? 0);
       $url = Route::_(RouteHelper::getArticleRoute((int) $item->id, (int) $item->catid, (string) ($item->language ?? '*')));
       $until = !empty($item->publish_down) && $item->publish_down !== '0000-00-00 00:00:00' ? HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC4')) : '';
   ?>

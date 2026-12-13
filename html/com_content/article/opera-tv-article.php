@@ -5,6 +5,11 @@ defined('_JEXEC') or die;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
+$item = $this->item ?? null;
+if (!$item) {
+    return;
+}
+
 $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $this->getDocument()->getWebAssetManager()->useStyle('template.operaplus.opera-tv');
 $tags = $item->tags->itemTags ?? [];

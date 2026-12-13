@@ -11,7 +11,7 @@ $category = $this->category ?? null;
 $isCourses = $category && strtolower((string) ($category->alias ?? '')) === 'corsi';
 $styleParams = Factory::getApplication()->getTemplate(true)->params;
 $operaTvCategory = (int) $styleParams->get('operaTvCategory', 0);
-if (!$isCourses && $category && $operaTvCategory > 0 && (int) ($category->id ?? 0) === $operaTvCategory) {
+if (!$isCourses && $category && $styleParams->get('presentationMode', 'standard') === 'standard' && $operaTvCategory > 0 && (int) ($category->id ?? 0) === $operaTvCategory) {
     require __DIR__ . '/opera-tv.php';
     return;
 }

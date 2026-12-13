@@ -10,6 +10,7 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
 $category = $this->category ?? null;
+require_once __DIR__ . '/../../seo.php';
 $items = array_merge((array) ($this->lead_items ?? []), (array) ($this->intro_items ?? []));
 $app = Factory::getApplication();
 $doc = $this->getDocument();
@@ -67,7 +68,7 @@ $getVideoId = static function ($url) {
       $until = !empty($item->publish_down) && $item->publish_down !== '0000-00-00 00:00:00' ? HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC4')) : '';
   ?>
     <article class="op-tv-card" data-tv-tags="<?php echo $escape(implode(',', $ids)); ?>">
-      <a class="op-tv-card__cover" href="<?php echo $escape($url); ?>">
+      <a class="op-tv-card__cover" href="<?php echo $escape($url); ?>" aria-label="<?php echo $escape(Text::sprintf('TPL_OPERAPLUS_TV_OPEN_VIDEO', $item->title)); ?>">
         <?php if ($thumb !== '') : ?><img src="<?php echo $escape($thumb); ?>" alt="" loading="lazy" /><?php endif; ?>
         <span class="op-tv-card__play" aria-hidden="true">▶</span>
       </a>

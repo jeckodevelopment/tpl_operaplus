@@ -60,3 +60,6 @@ Per il Magazine, consulta il [piano](docs/magazine/PROJECT_PLAN.md), la [matrice
 
 Guide operative Magazine: [amministratore](docs/magazine/ADMIN_GUIDE.md) · [redattore](docs/magazine/EDITOR_GUIDE.md).
 Rilascio 2.1.1: [note e checklist](docs/releases/2.1.1-approved.md). Gli aggiornamenti automatici seguono esclusivamente il canale stabile; nessun aggiornamento RC automatico. Verificare SHA-256 e installare su staging prima della produzione.
+
+
+Opera+ TV: la videoteca si configura per categoria nello stile del template. Vedi [docs/OPERA_TV.md](docs/OPERA_TV.md).

@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <extension type="template" client="site" method="upgrade">
   <name>operaplus</name>
-  <version>2.4.2</version>
-  <creationDate>2026-12-11</creationDate>
+  <version>2.4.3</version>
+  <creationDate>2026-12-13</creationDate>
   <author>Jecko Development</author>
   <authorUrl>https://jeckodevelopment.com</authorUrl>
   <copyright>Copyright (C) Opera+</copyright>
@@ -143,6 +143,10 @@
         <field name="magazineOverlay" type="list" label="TPL_OPERAPLUS_MAG_OVERLAY" default="classic" validate="options" showon="presentationMode:magazine"><option value="classic">TPL_OPERAPLUS_MAG_OVERLAY_CLASSIC</option><option value="strong">TPL_OPERAPLUS_MAG_OVERLAY_STRONG</option></field>
         <field name="magazineSeparators" type="radio" label="TPL_OPERAPLUS_MAG_SEPARATORS" default="1" validate="options" showon="presentationMode:magazine"><option value="1">JYES</option><option value="0">JNO</option></field>
         <field name="magazineTintFirst" type="radio" label="TPL_OPERAPLUS_MAG_TINT_FIRST" default="0" showon="presentationMode:magazine"><option value="1">JYES</option><option value="0">JNO</option></field>
+      </fieldset>
+      <fieldset name="operaTv" label="TPL_OPERAPLUS_TV" showon="presentationMode:standard">
+        <field name="operaTvCategory" type="category" extension="com_content" label="TPL_OPERAPLUS_TV_CATEGORY" description="TPL_OPERAPLUS_TV_CATEGORY_DESC" />
+        <field name="operaTvFilterTags" type="tag" mode="nested" multiple="true" label="TPL_OPERAPLUS_TV_FILTER_TAGS" description="TPL_OPERAPLUS_TV_FILTER_TAGS_DESC" />
       </fieldset>
       <fieldset name="typography" label="TPL_OPERAPLUS_ADMIN_TYPOGRAPHY">
         <field name="h1Size" type="list" label="TPL_OPERAPLUS_ADMIN_H1_SIZE" default="48">

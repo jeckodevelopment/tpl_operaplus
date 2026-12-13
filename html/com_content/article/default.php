@@ -13,6 +13,12 @@ if (!$isCourse && \Joomla\CMS\Factory::getApplication()->getTemplate(true)->para
 }
 require_once __DIR__ . '/../../seo.php';
 opSeoArticle($this->getDocument(), $item, \Joomla\CMS\Uri\Uri::root());
+$styleParams = \Joomla\CMS\Factory::getApplication()->getTemplate(true)->params;
+$operaTvCategory = (int) $styleParams->get('operaTvCategory', 0);
+if (!$isCourse && $operaTvCategory > 0 && (int) ($item->catid ?? 0) === $operaTvCategory && $item->params->get('access-view', false) && is_string($item->text ?? null)) {
+    require __DIR__ . '/opera-tv-article.php';
+    return;
+}
 // Never reconstruct full article HTML from raw fields if Joomla has not prepared it.
 if (!$isCourse || !$item->params->get('access-view', false) || !is_string($item->text ?? null)) {
     $core = JPATH_SITE . '/components/com_content/tmpl/article/default.php';

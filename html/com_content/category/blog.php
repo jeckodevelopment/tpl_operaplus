@@ -9,7 +9,13 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 
 $category = $this->category ?? null;
 $isCourses = $category && strtolower((string) ($category->alias ?? '')) === 'corsi';
-if (!$isCourses && Factory::getApplication()->getTemplate(true)->params->get('presentationMode', 'standard') === 'magazine') {
+$styleParams = Factory::getApplication()->getTemplate(true)->params;
+$operaTvCategory = (int) $styleParams->get('operaTvCategory', 0);
+if (!$isCourses && $category && $styleParams->get('presentationMode', 'standard') === 'standard' && $operaTvCategory > 0 && (int) ($category->id ?? 0) === $operaTvCategory) {
+    require __DIR__ . '/opera-tv.php';
+    return;
+}
+if (!$isCourses && $styleParams->get('presentationMode', 'standard') === 'magazine') {
     $opContentMode = 'grid';
     require __DIR__ . '/_magazine.php';
     return;

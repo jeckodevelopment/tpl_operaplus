@@ -1,3 +1,9 @@
+# Changelog
+
+## [2.4.3] — 2026-12-13 (Opera+ TV)
+
+- Aggiunta videoteca Opera+ TV configurabile per categoria.
+
 ## [2.4.2] — 2026-12-11 (candidato, non pubblicato)
 
 - Hardening di sicurezza: protezione del feedback quiz, URL e metadati privati, layout nativi Joomla, diagnostica e gestione CSS attraverso il Web Asset Manager.

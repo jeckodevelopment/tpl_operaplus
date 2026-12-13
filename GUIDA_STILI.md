@@ -163,3 +163,8 @@ Quando la pagina usa il componente JD Learn (com_jlms), il template carica gli a
 Il template contiene override Joomla per tutte le viste frontend principali di JD Learn: catalogo e categorie, scheda corso, aula, dashboard e area personale, percorsi, docenti, attestati, preferenze, quiz, anteprima pubblica e revoca del consenso. Ogni radice conserva gli ID e le classi originali del componente e aggiunge una classe Opera+ `.op-jdlearn-page--<vista>` per personalizzazioni mirate. I layout includono anche i frammenti dashboard usati dai template tramite `require`; questi non sono layout Joomla indipendenti.
 
 Nel catalogo corsi e nelle categorie, i form `#jlms-catalog-filters` e `#jlms-category-catalog-filters` sono avvolti in `details/summary` nativi, inizialmente compatti e aperti se una selezione è attiva. La struttura funziona senza JavaScript. Filtri, nomi dei parametri, routing, ACL, invio GET, paginazione, iscrizioni e tracciamento restano gestiti da JD Learn. Le classi e gli ID pubblici del componente sono mantenuti: gli override vanno riallineati ai template upstream quando JD Learn modifica il markup.
+
+
+## Opera+ TV
+
+Per la videoteca seleziona la categoria Opera+ TV e i tag dei filtri nello stile template assegnato alla sezione. La vista di categoria usa descrizione Joomla, copertina YouTube e card responsive; l'articolo della categoria usa un override con player ampio. Le classi sono prefissate `op-tv` e gli asset vengono caricati solo in queste viste. Il campo URL e il segnaposto del player sono forniti dal pacchetto Opera+ Extensions.

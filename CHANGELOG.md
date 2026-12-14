@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.13] — 2026-12-14 (Opera+ TV category title alignment)
+
+- Il titolo della categoria Opera+ TV parte alla stessa quota superiore dei moduli sidebar-right nei dettagli TV. Rimossi solo il margine del messaggio Joomla vuoto e il padding superiore della vista categoria.
+
 ## [2.4.12] — 2026-12-14 (Opera+ TV title and sidebar alignment)
 
 - Nei dettagli TV su desktop, il titolo si allinea al bordo superiore dei moduli sidebar-right rimuovendo solo il margine del contenitore Joomla vuoto e il padding superiore dell'articolo. La categoria e gli altri breakpoint restano invariati rispetto alla 2.4.11.

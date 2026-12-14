@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.9] — 2026-12-14 (Opera+ TV gallery width)
+
+- La vista categoria Opera+ TV riconosce il proprio contenitore e nasconde solo la sidebar destra, usando tutta la larghezza del corpo pagina.
+- Aumentata ancora di poco la dimensione del titolo delle card nella griglia a tre colonne; la regola si applica solo alle card Opera+ TV.
+
 ## [2.4.8] — 2026-12-14 (Opera+ TV category layout)
 
 - Aumentata leggermente la dimensione dei titoli delle card nella griglia a tre colonne.

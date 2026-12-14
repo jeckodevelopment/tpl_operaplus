@@ -1,6 +1,6 @@
 .op-tv,.op-tv-article{max-width:var(--op-container-width,1200px);margin-inline:auto;padding:clamp(1rem,3vw,2.5rem)}
 .op-tv__header{margin-bottom:2rem}.op-tv__header h1,.op-tv-article h1{margin:0 0 1rem}
-.op-tv__description{max-width:76ch}.op-tv__filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.5rem}
+.op-tv__description{max-width:none}body.operaplus .op-tv__description p{max-width:none}.op-tv__filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.5rem}
 .op-tv__filter{border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;padding:.5rem 1rem;cursor:pointer}
 .op-tv__filter.is-active{background:var(--op-burgundy,#632b3a);border-color:var(--op-burgundy,#632b3a);color:#fff}
 .op-tv__grid{display:grid;gap:1.5rem}.op-tv__grid--columns-1{grid-template-columns:repeat(1,minmax(0,1fr))}.op-tv__grid--columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}.op-tv__grid--columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}.op-tv__grid--columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}.op-tv__grid--columns-5{grid-template-columns:repeat(5,minmax(0,1fr))}.op-tv__grid--columns-6{grid-template-columns:repeat(6,minmax(0,1fr))}

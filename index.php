@@ -109,7 +109,15 @@ if (opSeoPrivateView($app->input->getCmd('option'), $app->input->getCmd('view'))
     opSeoComplete($this, $siteRoot, Uri::getInstance()->toString(['path','query']), (string) $this->params->get('brandText','Opera+'), (string) $this->language, [$seoMenuImage, $this->params->get('defaultOgImage','')]);
 }
 $hasLeftSidebar = (bool) $this->countModules('sidebar-left');
-$hasRightSidebar = (bool) $this->countModules('sidebar-right');
+$activeMenuParams = $activeMenu ? $activeMenu->getParams() : null;
+$isOperaTvCategory = $app->input->getCmd('option') === 'com_content'
+    && $app->input->getCmd('view') === 'category'
+    && (
+        $app->input->getCmd('layout') === 'opera-tv'
+        || (string) ($activeMenu->query['layout'] ?? '') === 'opera-tv'
+        || (string) ($activeMenuParams?->get('layout', '') ?? '') === 'opera-tv'
+    );
+$hasRightSidebar = !$isOperaTvCategory && (bool) $this->countModules('sidebar-right');
 require_once __DIR__ . '/html/magazine/context.php';
 $isHome = opMagazineLanding($activeMenu, $defaultMenu, 0, $app->getInput());
 if (!$isMagazine && $isHome) {
@@ -207,7 +215,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <div class="op-content-grid<?php echo $isJlms ? ' op-jdlearn-layout' : ''; ?> <?php echo ($hasLeftSidebar && $hasRightSidebar ? 'has-both-sidebars' : ($hasLeftSidebar ? 'has-left-sidebar' : ($hasRightSidebar ? 'has-right-sidebar' : ''))); ?>">
 <?php if ($this->countModules('sidebar-left')) : ?><aside class="op-sidebar"><jdoc:include type="modules" name="sidebar-left" style="html5" /></aside><?php endif; ?>
 <div class="op-content"><jdoc:include type="message" /><?php if (!$isHome || $showHomeComponent) : ?><jdoc:include type="component" /><?php endif; ?></div>
-<?php if ($this->countModules('sidebar-right')) : ?><aside class="op-sidebar"><jdoc:include type="modules" name="sidebar-right" style="html5" /></aside><?php endif; ?>
+<?php if ($hasRightSidebar) : ?><aside class="op-sidebar"><jdoc:include type="modules" name="sidebar-right" style="html5" /></aside><?php endif; ?>
 </div>
 <?php if ($this->countModules('main-bottom')) : ?><jdoc:include type="modules" name="main-bottom" style="card" /><?php endif; ?>
 </div></main>

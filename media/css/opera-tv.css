@@ -10,7 +10,7 @@
 .op-tv-card__body{padding:1rem 1.1rem 1.2rem}.op-tv-card__title{font-size:1.2rem;margin:0 0 .8rem}.op-tv-card__title a{color:inherit;text-decoration:none}
 body.operaplus .op-tv__grid--columns-1 .op-tv-card__title{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.15}
 body.operaplus .op-tv__grid--columns-2 .op-tv-card__title{font-size:clamp(1.25rem,1.8vw,1.55rem);line-height:1.18}
-body.operaplus .op-tv__grid--columns-3 .op-tv-card__title{font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.2}
+body.operaplus .op-tv__grid--columns-3 .op-tv-card__title{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.2}
 body.operaplus :is(.op-tv__grid--columns-4,.op-tv__grid--columns-5,.op-tv__grid--columns-6) .op-tv-card__title{font-size:clamp(.95rem,1vw,1.15rem);line-height:1.22}
 .op-tv-card__tags,.op-tv-article__tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.6rem 0}.op-tv-card__tags li,.op-tv-article__tags li{padding:.2rem .55rem;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent);font-size:.82rem}
 .op-tv-card__until,.op-tv-article__until{font-size:.9rem;font-weight:600;margin:.8rem 0 0}.op-tv__empty{margin:2rem 0}

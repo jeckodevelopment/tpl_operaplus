@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.10] — 2026-12-14 (Opera+ TV category description width)
+
+- La descrizione della categoria Opera+ TV usa tutta la larghezza disponibile, senza i limiti tipografici generali applicati ai paragrafi delle altre sezioni.
+
 ## [2.4.9] — 2026-12-14 (Opera+ TV gallery width)
 
 - La vista categoria Opera+ TV riconosce il proprio contenitore e nasconde solo la sidebar destra, usando tutta la larghezza del corpo pagina.

@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.4.8] — 2026-12-14 (Opera+ TV category layout)
+
+- Aumentata leggermente la dimensione dei titoli delle card nella griglia a tre colonne.
+- Nascosta la sidebar destra soltanto nella categoria con layout Opera+ TV, mantenendola negli articoli video e nelle altre viste.
+
 ## [2.4.7] — 2026-12-14 (Opera+ TV card typography)
 
 - La dimensione dei titoli delle card Opera+ TV segue il numero di colonne configurato nella voce di menu; tipografia e impaginazione delle altre sezioni restano invariate.

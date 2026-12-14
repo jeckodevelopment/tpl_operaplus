@@ -114,7 +114,7 @@ $isOperaTvCategory = $app->input->getCmd('option') === 'com_content'
     && $app->input->getCmd('view') === 'category'
     && (
         $app->input->getCmd('layout') === 'opera-tv'
-        || (string) ($activeMenu->query['layout'] ?? '') === 'opera-tv'
+        || (string) ($activeMenu?->query['layout'] ?? '') === 'opera-tv'
         || (string) ($activeMenuParams?->get('layout', '') ?? '') === 'opera-tv'
     );
 $hasRightSidebar = !$isOperaTvCategory && (bool) $this->countModules('sidebar-right');

@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.11] — 2026-12-14 (Opera+ TV title spacing)
+
+- Ridotto a 16 px lo spazio superiore tra fascia di navigazione e titolo, solo nelle viste categoria e articolo Opera+ TV.
+
 ## [2.4.10] — 2026-12-14 (Opera+ TV category description width)
 
 - La descrizione della categoria Opera+ TV usa tutta la larghezza disponibile, senza i limiti tipografici generali applicati ai paragrafi delle altre sezioni.

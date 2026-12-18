@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.14] — 2026-12-18 (Opera+ TV pagination)
+
+- Corretti contrasto, dimensioni e allineamento dei pulsanti di paginazione esclusivamente nella categoria Opera+ TV (PR #207).
+- Nessuna modifica ai layout delle altre sezioni o al comportamento Joomla.
+
+
 ## [2.4.13] — 2026-12-14 (Opera+ TV category title alignment)
 
 - Il titolo della categoria Opera+ TV parte alla stessa quota superiore dei moduli sidebar-right nei dettagli TV. Rimossi solo il margine del messaggio Joomla vuoto e il padding superiore della vista categoria.

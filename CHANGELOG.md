@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.15] — 2026-12-19 (Opera+ TV pagination arrows)
+
+- Ripristinati i quattro simboli di navigazione della paginazione Opera+ TV (« ‹ › ») senza dipendenza dai font icone Joomla (PR #211).
+- Modifica circoscritta al layout categoria Opera+ TV.
+
+
 ## [2.4.14] — 2026-12-18 (Opera+ TV pagination)
 
 - Corretti contrasto, dimensioni e allineamento dei pulsanti di paginazione esclusivamente nella categoria Opera+ TV (PR #207).

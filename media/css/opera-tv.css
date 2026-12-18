@@ -31,3 +31,13 @@ body.operaplus .op-tv .op-tv__pagination .page-item.active .page-link{background
 body.operaplus .op-tv .op-tv__pagination .page-item.disabled .page-link{background:#f2efed;border-color:#d6d0ce;color:#756e70;opacity:1;cursor:default}
 body.operaplus .op-tv .op-tv__pagination a.page-link:hover{background:#f5ecef;border-color:var(--op-burgundy,#632b3a);color:var(--op-burgundy,#632b3a)}
 body.operaplus .op-tv .op-tv__pagination a.page-link:focus-visible{outline:2px solid var(--op-burgundy,#632b3a);outline-offset:2px}
+
+/* Native Joomla chevrons may be missing when the icon font is unavailable.
+   Draw the four navigation symbols as text only within the Opera+ TV category. */
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:is(:first-child,:nth-child(2),:nth-last-child(2),:last-child) .page-link{font-size:0}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:is(:first-child,:nth-child(2),:nth-last-child(2),:last-child) .page-link > :is(span,i,svg){display:none}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:is(:first-child,:nth-child(2),:nth-last-child(2),:last-child) .page-link::after{font-size:1.35rem;font-family:inherit;font-weight:600;line-height:1}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:first-child .page-link::after{content:'«'}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:nth-child(2) .page-link::after{content:'‹'}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:nth-last-child(2) .page-link::after{content:'›'}
+body.operaplus .op-tv .op-tv__pagination .pagination > .page-item:last-child .page-link::after{content:'»'}

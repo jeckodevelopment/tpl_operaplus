@@ -21,3 +21,13 @@ body.operaplus :is(.op-tv__grid--columns-4,.op-tv__grid--columns-5,.op-tv__grid-
 .op-tv-player{width:100%;max-width:1100px;margin:1.5rem auto;aspect-ratio:16/9;background:#000}.op-tv-player iframe{display:block;width:100%;height:100%;border:0}
 @media(min-width:901px){body.operaplus .op-content:has(> .op-tv-article) > #system-message-container:empty{margin-bottom:0}.op-tv-article{padding-top:0}}
 @media(max-width:600px){.op-tv__grid{grid-template-columns:1fr}.op-tv-card__body{padding:.85rem}.op-tv-article{padding:1rem}.op-tv-player{margin:1rem auto}}
+
+/* Opera+ TV category pagination only: keep Joomla's pagination styles elsewhere unchanged. */
+body.operaplus .op-tv .op-tv__pagination{margin-top:1.75rem}
+body.operaplus .op-tv .op-tv__pagination .pagination{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:0;margin:0;list-style:none}
+body.operaplus .op-tv .op-tv__pagination .page-item{margin:0;padding:0;list-style:none}
+body.operaplus .op-tv .op-tv__pagination .page-link{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem;padding:.4rem .65rem;border:1px solid #cfc8c8;border-radius:.4rem;background:#fff;color:var(--op-burgundy,#632b3a);font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:none}
+body.operaplus .op-tv .op-tv__pagination .page-item.active .page-link{background:var(--op-burgundy,#632b3a);border-color:var(--op-burgundy,#632b3a);color:#fff}
+body.operaplus .op-tv .op-tv__pagination .page-item.disabled .page-link{background:#f2efed;border-color:#d6d0ce;color:#756e70;opacity:1;cursor:default}
+body.operaplus .op-tv .op-tv__pagination a.page-link:hover{background:#f5ecef;border-color:var(--op-burgundy,#632b3a);color:var(--op-burgundy,#632b3a)}
+body.operaplus .op-tv .op-tv__pagination a.page-link:focus-visible{outline:2px solid var(--op-burgundy,#632b3a);outline-offset:2px}
